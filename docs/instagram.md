@@ -1,8 +1,8 @@
 # Instagram
 
-How to build everything on Hale's Instagram account, `hale.mtu`: grid posts, carousels, stories, highlights, reel covers and the profile itself. The plan — what to post, in what order, with which captions — is the *Hale MTÜ — Instagram launch kit*. This document is the kit's visual rules made exact with this system's tokens (`tokens/brand.css`, `tokens/typography.css`, `tokens/shape.css`, `tokens/spacing.css`, `tokens/motion.css`), marks (`assets/brand/`) and components. Where the kit and the app's own copy rules differ, the kit wins on Instagram, and the difference is named below.
+How to build everything on Hale's Instagram account, `hale.mtu`: grid posts, carousels, stories, highlights, reel covers and the profile itself. The plan — what to post, in what order, with which captions — is the *Hale MTÜ — Instagram launch kit*. This document is the kit's visual rules made exact with this system's tokens (`tokens/brand.css`, `tokens/typography.css`, `tokens/shape.css`, `tokens/spacing.css`, `tokens/motion.css`), marks (`assets/brand/`) and components. Where the kit and the app's own copy rules differ, the kit wins on Instagram, and the difference is named below — except on names, where this document wins.
 
-**The account has one job:** anyone who lands on it should understand in ten seconds that Hale is a real, active nonprofit building a health app that keeps data on the phone.
+**The account is Hale's**, the association, not the app's. It has one job: anyone who lands on it should understand in ten seconds that Hale is a real, active nonprofit building OpenVitals, a health app that keeps data on the phone.
 
 **One-line message:** Your health data belongs on your device, not on someone's server.
 
@@ -24,7 +24,7 @@ Every slide is one of these two. Nothing else is designed per post.
 
 **1. Text slide** — a brand-colour background and large type.
 
-- Ground: one solid colour. `--hale-deep` is the default; `--hale-pale` is the alternate, for the second voice in a pair (claim and proof, old name and new name) and for relief inside a long carousel; `--hale-teal` only for a single-image post.
+- Ground: one solid colour. `--hale-deep` is the default; `--hale-pale` is the alternate, for the second voice in a pair (claim and proof) and for relief inside a long carousel; `--hale-teal` only for a single-image post.
 - Text pairs that pass, and no others:
 
 | Ground | Text | Contrast |
@@ -73,8 +73,8 @@ Roboto only. The wordmark is an image and is never typed.
 | Kit item | Template | Notes |
 |---|---|---|
 | Carousel (the default format) | Text slides, screenshot slides, then the closing slide | One ground across the text slides of a carousel; one idea per slide. |
-| Single image ("No account. No ads. No cloud.", "OpenVitals is now Hale") | Text slide | Three lines of title on `--hale-deep`; for old name → new name, the old name in `--hale-pale` and the new in white. |
-| Reel ("30 seconds inside Hale") | Screen recording in the device frame on `--ov-background`; cover is a pinned-cover layout | Captions burned in, in `.ov-title-lg`, `--hale-deep`, outside the safe areas. |
+| Single image ("No account. No ads. No cloud.") | Text slide | Three lines of title on `--hale-deep`. |
+| Reel (30 seconds inside OpenVitals) | Screen recording in the device frame on `--ov-background`; cover is a pinned-cover layout | Captions burned in, in `.ov-title-lg`, `--hale-deep`, outside the safe areas. |
 | Highlight slide | Text slide, or one sentence over a screenshot slide | One sentence per slide; each highlight stays under ten slides. |
 | Story formats (build log, release day, privacy myth, ask us, receipts, thank you) | Screenshot slide for anything shown, text slide for anything said | Leave the lower-middle of the canvas free where a sticker will sit. |
 
@@ -86,7 +86,7 @@ Roboto only. The wordmark is an image and is never typed.
 - **Be literal:** every claim on a slide or in the bio must be true of the current release.
 - **Honesty about data:** when a number is an estimate, keep the hedge ("Estimated", "low confidence").
 - **No emoji**, in the image or the caption. Arrows and the middle dot are type, and are fine ("Get it on Android ↓", "Open source · No account").
-- **Name:** on Instagram the kit presents the app as Hale, with "Hale (formerly OpenVitals)" in the bio and one pinned post for the first two to three months. The organisation is Hale MTÜ where the legal name is needed.
+- **Name:** the account is **Hale**, the association; the app is **OpenVitals**. Hale builds OpenVitals: never "Hale OpenVitals", never "Hale (formerly OpenVitals)", and never Hale as the name of the app. Write Hale MTÜ where the legal name is needed. Where the launch kit calls the app Hale or describes a rename, this rule replaces it.
 - **Hashtags:** three to five, at the end of the caption. Every post: `#privacy #opensource #healthdata`. Product: `#android #healthtracking #fdroid #healthconnect`. Mission: `#digitalrights #dataprivacy #foss #nonprofit`.
 - **Alt text** on every image, stating what the slide says, numbers included.
 
