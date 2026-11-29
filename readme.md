@@ -221,9 +221,18 @@ one element around it; the association's own mark stands apart.
 - These are **brand colours, not UI colours.** App screens take their colours
   from the app's theme. The teal is the one value both share
   (`--hale-teal` = `--ov-brand-blue` = the app's static primary).
-- **Coral is never text** and never a fill larger than the dot. The app's own
+- **Text on the brand colours.** Only these pairs carry body text: white on
+  `--hale-deep` (9.1:1), `--hale-pale` on `--hale-deep` and `--hale-deep` on
+  `--hale-pale` (7.0:1), `--hale-deep` on white (9.1:1), white on `--hale-teal`
+  (5.8:1). `--hale-pale` with `--hale-teal` reaches 4.46:1 either way: text of
+  24px and up only.
+- **Coral is never text** (3.1:1 on white at best) and never a fill larger than the dot. The app's own
   `--ov-brand-coral` (`#9B4438`) is a different, deeper colour that can carry
   text; do not swap one for the other.
+- **The lockups are the only pairings** of the mark and the wordmark
+  (`hale-lockup-horizontal*`, `hale-lockup-stacked*`). Do not assemble another.
+- **The OpenVitals heartbeat runs past the disc** in `--hale-pale`, so
+  `openvitals-logo` goes on white or `--hale-deep`, never on `--hale-pale`.
 - **The marks are supplied assets.** Every SVG uses the Android adaptive-icon
   canvas (108 × 108, content inside the 66-unit safe circle), so a vector
   drawable is a direct transcription of its paths. Do not redraw, re-space or
@@ -244,7 +253,6 @@ one element around it; the association's own mark stands apart.
 - `docs/iconography.md` — outlined-only rule, metric glyph registry
 - `docs/accessibility.md` — contrast, 48dp targets, 200% type, semantics, motion
 - `docs/components-map.md` — this system ↔ Compose composable reconciliation
-- `docs/instagram.md` — the Instagram account: canvas, the two slide templates, type, marks, fixed slides, words
 
 **Foundations**
 - `styles.css` — global entry point (import this one file)
