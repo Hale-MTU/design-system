@@ -1,4 +1,4 @@
-**Card** — the flat tonal surface behind every OpenVitals card. Depth comes from surface-container tone, not shadow. 16px radius by default.
+**Card** — the flat tonal surface behind every OpenVitals card. Depth comes from surface-container tone, not shadow. 12px radius (`md`) by default.
 
 ```jsx
 <Card padding={16}>…</Card>

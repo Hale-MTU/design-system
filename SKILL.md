@@ -4,7 +4,7 @@ description: Use this skill to generate well-branded interfaces and assets for H
 user-invocable: true
 ---
 
-Read the README.md file within this skill, and explore the other available files. The binding standards live in `docs/` — audit-2 (current findings and backlog; audit-1 is the retained Flutter-era record), iconography (outlined-only, glyph registry), accessibility (floors: 3:1/4.5:1 contrast, 48dp targets, 200% type), components-map (which widgets exist where).
+Read the README.md file within this skill, and explore the other available files. The binding standards live in `docs/` — audit-2 (current findings and backlog; audit-1 is the retained Flutter-era record), iconography (outlined-only, glyph registry), accessibility (floors: 3:1/4.5:1 contrast, 48dp targets, 200% type), components-map (which widgets exist where). For anything posted to Instagram, `docs/instagram.md` is the rule book: two slide templates, one typeface in two sizes, design at 360px and export at 3×.
 
 If creating visual artifacts (slides, mocks, throwaway prototypes, etc), copy assets out and create static HTML files for the user to view. If working on production code, you can copy assets and read the rules here to become an expert in designing with this brand.
 

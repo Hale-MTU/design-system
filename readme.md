@@ -244,6 +244,7 @@ one element around it; the association's own mark stands apart.
 - `docs/iconography.md` — outlined-only rule, metric glyph registry
 - `docs/accessibility.md` — contrast, 48dp targets, 200% type, semantics, motion
 - `docs/components-map.md` — this system ↔ Compose composable reconciliation
+- `docs/instagram.md` — the Instagram account: canvas, the two slide templates, type, marks, fixed slides, words
 
 **Foundations**
 - `styles.css` — global entry point (import this one file)

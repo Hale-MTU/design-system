@@ -3,7 +3,7 @@ import type { CardProps } from './Card.d';
 
 /**
  * OpenVitalsCard — the base surface for every dashboard/detail card.
- * Flat (0 elevation), 16px (medium) radius, sits on a surface-container tone.
+ * Flat (0 elevation), 12px (md) radius, sits on a surface-container tone.
  * Depth comes from tone steps, not shadow. Mirrors OpenVitalsCard in
  * ui/components/DetailCards.kt with its style variants.
  */
