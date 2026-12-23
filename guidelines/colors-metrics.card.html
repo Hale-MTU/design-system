@@ -17,13 +17,14 @@
 <div class="grid" id="g"></div>
 <script>
   const metrics = [
-    ['Steps','#3F9A63'],['Distance','#3B7DD8'],['Sleep','#6C5CD6'],['Heart','#D2497B'],
-    ['Vitals','#C4453E'],['Weight','#BE7A2C'],['Calories','#DD5F3E'],['Hydration','#2E97C9'],
-    ['Nutrition','#5C9E4B'],['Workout','#2AA0A0'],['Body fat','#8A6A55'],['Floors','#A8881F'],
-    ['Active cal','#DE6C39'],['Elevation','#6E9440'],['Wheelchair','#2E8C7F'],['Mindful','#8A6E9C'],
-    ['Cycle','#BE5C85'],['Recording','#FFB300'],
+    ['Steps','metric-steps'],['Distance','metric-distance'],['Sleep','metric-sleep'],['Heart','metric-heart'],
+    ['Vitals','metric-vitals'],['Weight','metric-weight'],['Calories','metric-calories'],['Hydration','metric-hydration'],
+    ['Nutrition','metric-nutrition'],['Workout','metric-workout'],['Body fat','metric-body-fat'],['Floors','metric-floors'],
+    ['Active cal','metric-active-calories'],['Elevation','metric-elevation'],['Wheelchair','metric-wheelchair'],['Mindful','metric-mindfulness'],
+    ['Cycle','metric-cycle'],['Recording','recording-accent'],
   ];
-  document.getElementById('g').innerHTML = metrics.map(([n,c]) =>
+  const css = getComputedStyle(document.documentElement);
+  document.getElementById('g').innerHTML = metrics.map(([n,k]) => [n, css.getPropertyValue(`--ov-${k}`).trim()]).map(([n,c]) =>
     `<div class="cell"><div class="dot" style="background:${c}"></div><div class="name">${n}</div><div class="hex">${c}</div></div>`
   ).join('');
 </script>

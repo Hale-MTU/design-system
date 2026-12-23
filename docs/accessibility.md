@@ -14,22 +14,24 @@
 
 **Measure against the surface the colour is drawn on.** An accent is drawn on the
 page (`surface`) *and* on a card (`surface-container`), and a card is closer to
-the accent than the page is, in both themes. All 17 metric accents clear 3:1 on
-the page. **Eight of them miss it on a card**, by as much as 2.72 for sleep, and
-cards are where nearly all of them are drawn. The values that clear all four
-surfaces are in [audit-3](audit-3.md) V1.
+the accent than the page is, in both themes. All 17 metric accents, the secondary
+data colours and the sleep stages clear 3:1 on all four surfaces, many of them by
+little. So draw them at full strength where the shape carries the value: a colour at
+3:1 is no longer that at 85% alpha.
 
 **An accent is not a text colour.** None of the 17 reaches 4.5:1 on every
 surface. It may colour a number of 24px or more, or 18.66px bold, where 3:1 is
 the floor. Anything smaller is `on-surface` or `on-surface-variant`, with the
-accent on the icon beside it.
+accent on the icon beside it. Where small text has to carry the accent, mix
+`on-surface` into it until it reads: `accentTextColor()` in OpenVitals.
 
 **Fading text is choosing a colour.** `on-surface-variant` at 60 or 70% alpha is
 under 4.5:1 on a dark card. Quiet text is `on-surface-variant` as it is.
 
 The palette's history is the warning: the original Material-500 swatches failed
 eight of seventeen (floors/gold measured 1.59:1). **Never brighten an accent
-without re-measuring it on both surfaces of both themes.** Dynamic colour
+without re-measuring it on both surfaces of both themes.** `MetricAccentContrastTest`
+in the app does. Dynamic colour
 re-tints chrome but not accents, so the static surfaces remain the binding
 constraint; AMOLED only increases contrast.
 
@@ -48,11 +50,11 @@ component that does. Nor does a Material component with a fixed size:
 
 The app must survive **200%** text scale. `ui/TextScalingSweepTest.kt` sweeps key
 screens at 2.0, but it needs a device and CI has none: run it by hand before a release.
-On 2026-12-23 it failed ([audit-3](audit-3.md) V16). Rules
+It passes since [OpenVitals #517](https://github.com/Hale-MTU/OpenVitals/pull/517). Rules
 that keep it true: no fixed-height containers around text; `Text` never wrapped
 in hard clips; rows that can't fit wrap or scroll, never truncate a value.
 
-What that means in a layout ([audit-3](audit-3.md) V16 has the places that miss it):
+What that means in a layout (OpenVitals' `isLargeText()` is the switch at 150%):
 
 - **Value and unit wrap as a pair.** The unit goes under the value; it is never
   squeezed to a letter per line, and a number never breaks inside itself.
@@ -73,7 +75,8 @@ ring.
 
 **No reading and zero are two different facts**, and a chart must not draw them
 alike. A day with no reading is `--ov-chart-empty-track`; a day whose reading is
-zero takes the lowest step of the scale. `PeriodHeatmap` here does this. The
+zero takes the lowest step of the scale. A line has a gap where there is no
+reading, and nothing for the days still to come. `PeriodHeatmap` here does this. The
 app's heatmap still paints both as empty: [audit-3](audit-3.md) V6.
 
 Related (audit F12): metric accents live only on data — icons, strokes, small
@@ -100,7 +103,8 @@ converging on an accent can't make a control impersonate a metric.
   draws stays silent.
 - **A setting that is a switch is one control.** The row toggles and reads its
   title with its state. A `Switch` beside a `Text` is announced as "switch, off",
-  with no name: use `SwitchRow`.
+  with no name: use `SwitchRow`. The same goes for a checkbox or a radio button in a
+  row (`CheckRow` and `RadioRow` in OpenVitals).
 
 ## Motion
 
@@ -117,7 +121,8 @@ so it is the kind this matters most for. Three loops exist in OpenVitals and all
 stop under reduced motion: the edit-mode wiggle (an affordance — it says a tile
 can be dragged), the mindfulness timer's breathing pulse and the loading
 skeleton. None is decorative, and nothing decorative is to be added. A loop that
-is not gated is a defect: the watch app has one ([audit-3](audit-3.md) V9).
+is not gated is a defect. The watch app has one loop, the icon of a running
+measurement; it stops with the system setting and with Wear OS' own reduced motion.
 
 ## Localization
 

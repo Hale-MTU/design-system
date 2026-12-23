@@ -10,7 +10,7 @@ function barGap(slots: number) {
 
 /**
  * MetricBarChart — accent bars for period summaries (weekly steps, daily
- * calories), from ui/charts/PeriodChart.kt. Bars are the accent at 85% with a
+ * calories), from ui/charts/PeriodChart.kt. Bars are the accent at full strength with a
  * corner of min(width / 2, 8px). The selected bar keeps its colour and its slot
  * gets a 16% wash; the others do not dim. Values can be written inside the bars.
  */

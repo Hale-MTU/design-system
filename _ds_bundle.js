@@ -450,7 +450,7 @@ function barGap(slots) {
 }
 /**
  * MetricBarChart — accent bars for period summaries (weekly steps, daily
- * calories), from ui/charts/PeriodChart.kt. Bars are the accent at 85% with a
+ * calories), from ui/charts/PeriodChart.kt. Bars are the accent at full strength with a
  * corner of min(width / 2, 8px). The selected bar keeps its colour and its slot
  * gets a 16% wash; the others do not dim. Values can be written inside the bars.
  */
@@ -544,7 +544,7 @@ function MetricLineChart({ data = [], accentColor = 'var(--ov-metric-workout)', 
                 react_1.default.createElement("line", { x1: padL, y1: y(t), x2: W - padR, y2: y(t), strokeWidth: "1", style: { stroke: accentColor, strokeOpacity: 'var(--ov-chart-grid-alpha)' } }),
                 react_1.default.createElement("text", { x: padL - 8, y: y(t) + 4, textAnchor: "end", fontFamily: "var(--ov-font-sans)", fontSize: "11", fontWeight: "500", fill: "var(--ov-on-surface-variant)" }, t)))),
             showArea && area ? react_1.default.createElement("path", { d: area, fill: `url(#${gid})` }) : null,
-            d ? react_1.default.createElement("path", { d: d, fill: "none", strokeLinecap: "round", strokeLinejoin: "round", style: { stroke: accentColor, strokeWidth: 'var(--ov-chart-line-stroke)' } }) : null,
+            d ? react_1.default.createElement("path", { d: d, fill: "none", strokeLinecap: "round", strokeLinejoin: "round", style: { stroke: accentColor, strokeWidth: 'var(--ov-chart-trace-stroke)' } }) : null,
             showDots ? pts.map(([px, py], i) => (react_1.default.createElement("circle", { key: i, cx: px, cy: py, r: "3.5", fill: accentColor }))) : null)));
 }
 },
@@ -1107,8 +1107,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SwitchRow = SwitchRow;
 const react_1 = __importDefault(require("react"));
 /**
- * SwitchRow — a setting that is a switch, as ONE control (OpenWatch's
- * SwitchRow, core/ui SettingRows.kt). The whole row toggles and a screen reader
+ * SwitchRow — a setting that is a switch, as ONE control (SwitchRow in
+ * OpenVitals and in OpenWatch). The whole row toggles and a screen reader
  * hears the title with the state; a bare switch beside a text is announced as
  * "switch, off" with no name.
  */
@@ -1214,7 +1214,7 @@ accentColor = 'var(--ov-metric-steps)', style, ...rest }) {
                 " of ",
                 target)) : react_1.default.createElement("span", null),
             status ? (react_1.default.createElement("span", { style: { font: 'var(--ov-weight-medium) var(--ov-label-md-size)/var(--ov-label-md-line) var(--ov-font-sans)',
-                    color: unlocked ? accentColor : 'var(--ov-on-surface-variant)' } }, status)) : null)));
+                    color: unlocked ? 'var(--ov-on-surface)' : 'var(--ov-on-surface-variant)' } }, status)) : null)));
 }
 },
 

@@ -22,7 +22,7 @@ exists here with no app counterpart.
 | — | `OpenVitalsSurface`, `DetailSectionCard`, `CollapsibleSectionCard` (same file) | app-only | An inset tinted section; a card with a heading; one that folds. |
 | `Icon` | Compose `Icon` | stock | See [iconography.md](iconography.md). |
 | `Button` | `OpenVitalsFilledButton`, `…TonalButton`, `…OutlinedButton`, `…TextButton` (`DetailCards.kt`) | match | Features call these, not Material's. 19 raw calls remain in features: 1 `Button`, 2 `OutlinedButton`, 16 `TextButton`, nearly all in dialogs. |
-| `IconButton` (plain/surface) | `OpenVitalsIconButton`, `OpenVitalsIconSurfaceButton` (`DetailCards.kt`) | match | This system asks for 48dp both ways. The app's plain one is `size(44.dp)`: [audit-3](audit-3.md) V8. |
+| `IconButton` (plain/surface) | `OpenVitalsIconButton`, `OpenVitalsIconSurfaceButton` (`DetailCards.kt`) | match | The plain one is 48dp to the touch, the filled one 52dp. |
 | `Dialog` | Material 3 `AlertDialog` | stock | 37 uses in OpenVitals, 21 in OpenWatch. |
 
 ## Navigation & flow
@@ -85,9 +85,9 @@ month. The web components take the same line as `label`.
 
 | This system | The apps | Status | Notes |
 |---|---|---|---|
-| `SegmentedButtons` | `SingleChoiceSegmentedButtonRow` | stock | Two to four short labels on one line. 17 uses in OpenVitals. |
+| `SegmentedButtons` | `SegmentedChoice` (`SegmentedChoice.kt`) in OpenVitals; Material's `SingleChoiceSegmentedButtonRow` in OpenWatch | match | Two to four short labels on one line. The app's measures its labels and becomes radio rows when they do not fit. Six unit pickers beside a number field are still Material's row. |
 | `FilterChip` | `FilterChip` | stock | Longer or more labels, wrapping. 31 uses in OpenVitals. Corner 12dp, from the app's `shapes.small`. |
-| `SwitchRow` | OpenWatch `SwitchRow`, `SwitchCard` (`core/ui`, `SettingRows.kt`) | match in OpenWatch | The whole row is the control. OpenVitals' `SettingsSwitchRow` should take this shape. |
+| `SwitchRow` | `SwitchRow` (`SwitchRow.kt`) in OpenVitals; `SwitchRow`, `SwitchCard` (`core/ui`, `SettingRows.kt`) in OpenWatch | match | The whole row is the control. `CheckRow` and `RadioRow` are the same for a checkbox and a radio button, in OpenVitals only. |
 | `Select` | `OptionDropdown` (`OptionDropdown.kt`) | match | `AppLanguageDropdown` and the unit pickers are not selects: each is an outlined `Button` with a trailing chevron that opens a menu. |
 | `Switch`, `Checkbox`, `RadioGroup`, `Slider`, `TextField` | Material 3 | stock | No contract the app must follow. |
 
@@ -96,13 +96,12 @@ month. The web components take the same line as `label`.
 **OpenWatch, phone.** `core/ui` holds its own copies: `OpenVitalsCard`, the
 button family, `ScreenAppBar`, `SectionHeader`, `EmptyState` and the theme.
 `ScreenAppBar.kt` is identical to OpenVitals'; the rest are near copies. What
-only OpenWatch has, and this system adopts or should: `SwitchRow` and
-`SwitchCard`, `InfoButton`, a section header with a rule, and `ScreenColumn`,
+only OpenWatch has, and OpenVitals could take: `SwitchCard`, `InfoButton`, a section header with a rule, and `ScreenColumn`,
 which caps a page at 640dp.
 
 **OpenWatch, watch.** Compose for Wear OS with its default type and shapes, on
 the scheme in `[data-theme="wear"]`. The watch is not a small phone: components
 from this file do not go on it.
 
-**OpenBridge.** Plain Material 3 with no theme of its own yet:
-[audit-3](audit-3.md) V15.
+**OpenBridge.** Stock Material 3 components on a copy of the scheme, light or dark as
+the phone is. `BridgeScaffold` (top bar) and `BridgeCard` are its only shared pieces.

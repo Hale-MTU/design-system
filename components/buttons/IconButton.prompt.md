@@ -5,4 +5,4 @@
 <IconButton icon="chevron_left" variant="surface" label="Previous day" />
 ```
 
-`plain` is a 44px bare target tinted `on-surface-variant`; `surface` is a 52px filled circle on `surface-container`. Pass a Material Symbols Outlined glyph name to `icon` and always set `label`.
+`plain` is a 48px bare target tinted `on-surface-variant`; `surface` is a 52px filled circle on `surface-container`. Pass a Material Symbols Outlined glyph name to `icon` and always set `label`.
