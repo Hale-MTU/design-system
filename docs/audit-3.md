@@ -18,6 +18,14 @@ What is left is listed here. **Status** says where the work is: *fixed here* mea
 this repository was wrong and is now right; *open* means an app deviates from a
 standard this system sets, and the fix belongs in that app.
 
+**The same evening the apps were fixed**, in
+[OpenVitals #517](https://github.com/Hale-MTU/OpenVitals/pull/517),
+[OpenWatch #184](https://github.com/Hale-MTU/OpenWatch/pull/184) and
+[OpenBridge #10](https://github.com/Hale-MTU/OpenBridge/pull/10). The findings are
+kept as they were measured, in the present tense of that morning, each with what
+became of it under **Now**. What is left is in the [backlog](#backlog). V5, V7, V11
+and V14 had mistakes of this audit in them; they are corrected, and say so.
+
 ## How it was measured
 
 - **On the Pixel:** OpenVitals in dark, light and 200% type; every capture kept with
@@ -34,7 +42,7 @@ standard this system sets, and the fix belongs in that app.
 
 ## Findings
 
-### V1 — Eight metric accents fail on a card · **high · open**
+### V1 — Eight metric accents fail on a card · **high · fixed in OpenVitals**
 
 `MetricAccentContrastTest` measures the accents against the page. The apps draw them
 on **cards**, which are lighter in dark and darker in light, and there eight of the
@@ -73,7 +81,12 @@ under 4.5:1; in light, 64 of 1,893. The repeat offenders:
 Empty states and source chips are the ones to fix first: they are not accents at all,
 just text at too low an emphasis, and they sit on almost every screen.
 
-### V2 — The secondary data colours were never audited · **high · open**
+**Now:** the proposed values ship, and the test measures the card too. Bars are drawn at
+full strength: 75 to 85% alpha undid the contrast. Small text in an accent goes
+through `accentTextColor()`, which mixes in the text colour until it reads; empty
+states and source chips are plain `on-surface-variant`.
+
+### V2 — The secondary data colours were never audited · **high · fixed in OpenVitals**
 
 Metrics outside the seventeen have a colour of their own in code. Six of them fail on
 a card:
@@ -92,27 +105,37 @@ Blood oxygen passes. Sleep stages fail as a set on the light card: only deep cle
 The vitals colours are also declared twice (`VitalsMeasurementEntryScreen.kt:94` and
 `HeartVitalsPresentation.kt:6`), so one can change without the other.
 
-`tokens/colors.css` now carries them all, with the shipped values.
+**Now:** the proposed values ship, all declared once in `Color.kt` and in the same test.
+The sleep stages have one lightness each and differ by hue. The hydration week uses
+the hydration accent.
 
-### V3 — The watch's sleep and zone colours disappear on black · **high · open**
+### V3 — The watch's sleep and zone colours disappear on black · **high · fixed in OpenWatch**
 
 On the watch's AMOLED scheme, deep sleep `#3B2F91` is at **2.00** on the background
 and **1.32** on a card: the stage people look for is the one that cannot be seen.
 Light sleep `#6C5CD6` is at 2.72 and zone 5 at 2.81 on a card.
 
-### V4 — White on the outdoor light accent · **medium · open**
+**Now:** the stages take the phone's colours, 3:1 or more on black and on a card, and
+zone 5 takes the new vitals red. A test measures every stage, zone and metric.
+
+### V4 — White on the outdoor light accent · **medium · fixed in OpenVitals**
 
 The outdoor light theme puts white on `#E65100`: **3.79**. It passes for the large
 recording numbers and fails for button labels, on the one screen read in full sun.
 
-### V5 — Five scheme roles are never set · **medium · open**
+**Now:** the accent is `#C24100`, 5.19 under white.
+
+### V5 — Five scheme roles are never set · **medium · fixed in OpenVitals and OpenWatch**
 
 `inverseSurface`, `inverseOnSurface`, `inversePrimary`, `surfaceBright` and
 `surfaceDim` are missing from every static scheme in OpenVitals and OpenWatch, so
-snackbars and tooltips come out in Material's default purple-grey. The values are in
-`tokens/colors.css`.
+snackbars and tooltips come out in Material's default purple-grey.
 
-### V6 — Zero looks like no data · **medium · open**
+**Now:** set in every scheme of the three apps; the watch's has no such roles. This finding
+said that the values were in `tokens/colors.css`. They were not; they are now, as
+`--ov-inverse-*` and `--ov-surface-bright` / `-dim`.
+
+### V6 — Zero looks like no data · **medium · half fixed**
 
 `PeriodHeatmap.kt` (`heatmapCellColor`) paints `value <= 0.0` with the empty-day
 colour, so a day with a reading of zero and a day with no reading are the same cell.
@@ -120,7 +143,11 @@ The other way round, the activities overview says "Total calories: No data" abov
 flat line drawn at zero, and draws the days still to come at zero too. A chart must
 say which one it is: no mark for no reading, a mark on the baseline for zero.
 
-### V7 — Solid glyphs under outlined names · **medium · open**
+**Now:** the overview draws a gap for a missing day and no chart when nothing was
+recorded. **The heatmap is open:** most of what feeds it turns "no reading" into 0
+first, so the readers have to keep the difference before the grid can show it.
+
+### V7 — Solid glyphs under outlined names · **medium · fixed in OpenVitals and OpenWatch**
 
 Chrome is outlined almost everywhere: OpenVitals uses `Icons.Outlined` 722 times and
 a filled one four times, two of which are the allowed taken-dose check. But some
@@ -129,9 +156,9 @@ glyphs in the outlined set are **drawn solid**, and the name hides it:
 | Glyph | Uses | Use instead |
 |---|---|---|
 | `Favorite` | 32 in OpenVitals, 5 in OpenWatch | `FavoriteBorder` |
-| `Star` | 18 | `StarBorder` |
-| `BatteryChargingFull` | 4 | an outlined battery |
-| `BatterySaver` | 1 | an outlined battery |
+| `Star` | 18 | `StarOutline` |
+| `BatteryChargingFull` | 4 | nothing in the set; keep it |
+| `BatterySaver` | 1 | nothing in the set; keep it |
 
 The heart rate screen shows it best: "High heart rate" has a solid heart, "Low heart
 rate" beside it an outlined one.
@@ -143,7 +170,13 @@ fork or a burger. Body energy is red on the dashboard and pink inside readiness,
 while its own screen colours it by score. The table in
 [iconography.md](iconography.md) decides.
 
-### V8 — Touch targets under 48dp · **high · open**
+**Now:** the hearts and stars are outlined, and a test keeps the solid ones out. Each
+metric has one glyph on the dashboard, its own screen and Add entry; blood
+pressure, HRV and blood oxygen still share the heart, because the set has nothing
+closer. This table first asked for `StarBorder` and an outlined battery, against
+[iconography.md](iconography.md), which had it right.
+
+### V8 — Touch targets under 48dp · **high · fixed in OpenVitals**
 
 - `OpenVitalsIconButton` is `size(44.dp)`, so every button built on it is 44dp wide:
   Achievements, the goal steppers on nine screens, Add drink, Export workout files.
@@ -154,13 +187,17 @@ while its own screen colours it by score. The table in
 
 OpenWatch's icon button is already 48dp.
 
-### V9 — The watch's pulse ignores reduced motion · **medium · open**
+**Now:** 48dp everywhere, and the rows are `CheckRow` and `RadioRow`, at least 48dp high.
+
+### V9 — The watch's pulse ignores reduced motion · **medium · fixed in OpenWatch**
 
 `PulsingIcon` in the watch's `MeasurementScreen.kt` runs an infinite scale animation
 with no gate. Every loop in OpenVitals (tile wiggle, mindfulness, skeletons) stops
 when the system's animator scale is off; this is the only one that does not.
 
-### V10 — Section headings on a double gutter · **low · open**
+**Now:** the icon keeps still when the watch reduces motion or has its animations off.
+
+### V10 — Section headings on a double gutter · **low · fixed in OpenVitals**
 
 On some screens a section heading sits 32dp from the edge instead of 16: "Entries" on
 Steps, "Heart rate checks", "Context" and "Statistics" on Heart rate. On Calories and
@@ -172,11 +209,14 @@ On Mindfulness a floating "Log session" button sits over the statistics, and the
 (`MetricDetailScaffold.kt`) ends with 24dp of room where the button needs 88, so the
 end of the page cannot be scrolled clear of it.
 
-### V11 — Copy and formats · **medium · open**
+**Now:** the headings take the gutter once, settings pages do not repeat their title, and
+a list under a floating button ends with 88dp. The mixed row starts in Activities
+settings are open.
 
-- **Title case** where the rule is sentence case: "Training Readiness", "Intensity
-  Minutes", "Stress Level" and the Apple Health import title in OpenVitals; seven
-  headers in OpenWatch (tiles, quick log, watch status). Label templates do it too:
+### V11 — Copy and formats · **medium · partly fixed**
+
+- **Title case** where the rule is sentence case: the Apple Health import title in
+  OpenVitals; seven headers in OpenWatch (tiles, quick log, watch status). Label templates do it too:
   "Add %1$s" with a metric's name gives "Add Blood pressure".
 - **Counts without plurals:** "1 drinks", "1 records", "1 blocks". Around sixteen
   strings use `%d` with a fixed plural although the app has 47 `<plurals>`. It is
@@ -186,10 +226,17 @@ end of the page cannot be scrolled clear of it.
   twice ("53 bpm-109 bpm"); 12-hour times under a 24-hour axis; "5 minutes" beside
   "15 min"; "deg C" for "°C"; a thousand with a separator in one list and without in
   another.
-- **Sentences:** "low confidence estimate." starts in lower case after a full stop;
-  a week's subtitle runs to a Sunday that has not happened.
+- **A week's subtitle** runs to a Sunday that has not happened.
 
-### V12 — Switches without a name · **high · open**
+**Now:** the titles, about twenty counts in all 18 languages, the percent and minus signs,
+"°C" and the ranges are done. **Open:** "Add Blood pressure", mixed date formats,
+12-hour times under a 24-hour axis, minutes written two ways, the thousands
+separator, the week's subtitle and a few less visible counts. Two entries were
+wrong and are gone. "Training Readiness", "Intensity Minutes" and "Stress Level" are
+Garmin's names and keep their capitals; and "low confidence estimate." is not a text
+of the app any more.
+
+### V12 — Switches without a name · **high · fixed in OpenVitals**
 
 `SettingsSwitchRow` (`SettingsCards.kt`) puts a bare `Switch` beside its text. A
 screen reader hears "switch, off" and nothing about what it switches, on seven
@@ -198,7 +245,9 @@ OpenWatch's `SwitchRow` does it right, with one `toggleable` row that carries th
 name; it is what this system's [`SwitchRow`](../components/forms/SwitchRow.prompt.md)
 describes, and OpenVitals should adopt it.
 
-### V13 — OpenWatch's phone app has drifted from its sibling · **medium · open**
+**Now:** `SwitchRow`, `CheckRow` and `RadioRow` in OpenVitals, and a test against bare ones.
+
+### V13 — OpenWatch's phone app has drifted from its sibling · **medium · fixed in OpenWatch**
 
 - `dynamicColor = true` is hard-coded in `MainActivity.kt` and
   `HealthConnectOnboardingActivity.kt`, so on Android 12 and later the app
@@ -211,16 +260,26 @@ describes, and OpenVitals should adopt it.
 Worth taking the other way, into OpenVitals: `SwitchRow`, `SwitchCard`, `InfoButton`
 and `ScreenColumn`, which caps the content at 640dp on wide screens.
 
-### V14 — Literals · **low · open**
+**Now:** both activities use the brand's colours, the bar is 56dp and a contrast test
+measures the scheme. OpenVitals took `SwitchRow`. **Open:** the emphasis steps in
+OpenWatch, a switch for wallpaper colours there if it is wanted, and `SwitchCard`,
+`InfoButton` and `ScreenColumn` in OpenVitals.
+
+### V14 — Literals · **low · partly fixed**
 
 OpenVitals has 2,070 `dp`, 69 `sp`, 139 `Color(0x…)` and 87 alpha literals. Most `dp`
 are honest one-off sizes; the colours are not. The strays are in the home widgets,
 the hydration week, the CoMaps card, vitals, nutrition and the sleep stages. Several
 tokens have no user at all (`LayoutMetrics.metricTileGap`, `ChartTokens.emptyTrack`,
-`heightSession`, `heightSchedule`), and `ChartTokens.lineStroke` says 3dp while the
-charts draw 2.
+`heightSession`, `heightSchedule`), and the charts write their strokes as numbers
+beside the tokens that say the same.
 
-### V15 — OpenBridge has no theme · **high · open**
+**Now:** the charts read their tokens, `metricTileGap` is gone, and outside the theme six
+hex colours are left, most of them scrims over maps. The app's own ratchets hold
+1,735 `dp` and 85 alphas, and only go down. This finding said that no chart draws
+`lineStroke`'s 3dp. Running totals do; readings draw 2dp, which is `traceStroke`.
+
+### V15 — OpenBridge has no theme · **high · fixed in OpenBridge**
 
 All three of its activities use a bare `MaterialTheme { }`: Material's purple, light
 only, whatever the phone is set to. With the phone in dark mode that breaks the
@@ -231,7 +290,10 @@ button), no icons (a typed "›" for a chevron), and its text is hard-coded in K
 developer-facing helper, but it is listed as part of the family. The least it needs
 is the shared colour scheme, a dark theme, a top bar, and its strings in resources.
 
-### V16 — At 200% type, numbers and actions break · **high · open**
+**Now:** one scheme, light and dark, a top bar on every screen, drawn icons and named
+switches. The strings had moved into resources, in 17 languages, the same day.
+
+### V16 — At 200% type, numbers and actions break · **high · fixed in OpenVitals**
 
 The app grows with the system's font size, which is right, but some layouts cannot
 hold what they are given. Seen on the Pixel (411dp wide) at 2.0:
@@ -268,7 +330,16 @@ latter fit to the eye; the phone's captures decide.) Nobody saw it because CI ha
 device and the instrumented tests are not part of a release. The sweep still misses the
 metric detail statistics, Add entry and Display settings.
 
-### V17 — Body fat averages nothing · **high · open (a bug, not a style)**
+**Now:** `TextScalingSweepTest` passes on all nine screens. Part of its failures were its
+own: it took any short word with room beside it for a cut one. From 150% tiles and
+buttons stack, axes leave out labels, and segments that do not fit become radio
+rows. The rules are in [accessibility.md](accessibility.md). **Open:** "Active
+calories" in the large dashboard chart tile ends in an ellipsis at normal size; six
+unit pickers beside a number field (body, glucose, medical, workout plans) are still
+hand-built, most at a fixed or shared width, and were not checked at 200%; and the
+reference images have to be recorded again on a Pixel 6 Pro.
+
+### V17 — Body fat averages nothing · **high · fixed in OpenVitals (a bug, not a style)**
 
 With no body fat reading in the period but an older one on record, the screen shows
 the old value on top and statistics of an empty list below: "**NaN %**" as the average,
@@ -278,6 +349,8 @@ opens on `summary.latestBodyFatPercent`, which falls back to an earlier reading,
 then calls `values.average()` on the period's own (`BodyMetricContent.kt:542`). Weight
 and FFMI guard for it; body fat does not. With no readings the statistics should not be
 drawn. BMI has the mild form: "Readings 0" beside a latest value.
+
+**Now:** a period without a reading has no statistics. BMI and the other body metrics too.
 
 ### V18 — What was wrong here · **high · fixed**
 
@@ -309,20 +382,19 @@ drawn. BMI has the mild form: "Readings 0" beside a latest value.
 - Type is set in `sp`, so the user's font size reaches every screen; V16 is about what
   the layouts do with it.
 
-## Backlog, in priority order
+## Backlog
 
-1. **V17** no statistics without readings. A few lines, and it shows people a wrong
-   number today.
-2. **V12** name the switches and make the row the target. One composable.
-3. **V16** the statistics tile first: it is on every metric screen. Then re-record the
-   sixteen reference images, so a failing device test means something again.
-4. **V8** 48dp for `OpenVitalsIconButton` and the cycle settings rows.
-5. **V1 / V2** the proposed accent values, empty states and source chips at a higher
-   emphasis, and a contrast test that also measures the card.
-6. **V15** a theme for OpenBridge, starting with the unreadable status bar.
-7. **V3** a deep sleep colour the watch can show.
-8. **V11** plurals, then title case, then formats.
-9. **V7** `Favorite` → `FavoriteBorder`, `Star` → `StarBorder`; one glyph per metric.
-10. **V13** the brand's colours on OpenWatch's phone app.
-11. **V5, V6, V9, V4** small and self-contained.
-12. **V10, V14** when a screen is being touched anyway.
+What the three pull requests leave, in priority order:
+
+1. **V16** record the reference images again on a Pixel 6 Pro, so a failing device
+   test means something. Six tests are faulty in themselves and need a look.
+2. **V6** a heatmap that tells no reading from zero. It starts in the readers.
+3. **V11** one date format, times that match their axis, the thousands separator, and
+   the remaining counts.
+4. **V16** "Active calories" in the large dashboard chart tile, and the six unit
+   pickers at 200%.
+5. **V13** `ScreenColumn`, `SwitchCard` and `InfoButton` into OpenVitals; the emphasis
+   steps into OpenWatch.
+6. **V10, V14** row starts in Activities settings and the remaining literals, when a
+   screen is being touched anyway.
+7. **Here:** take the reference screenshots again once the new colours are released.
