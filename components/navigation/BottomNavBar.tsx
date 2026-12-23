@@ -6,6 +6,9 @@ import type { BottomNavBarProps } from './BottomNavBar.d';
  * item is an icon over a label; the selected item gets a secondary-container
  * pill behind its icon and on-secondary-container tint. Controlled via
  * value/onChange over an items array.
+ *
+ * No app shows one today: OpenVitals has a single top-level destination, so its
+ * scaffold leaves the bar out. Do not draw it in a mock of the current product.
  */
 export function BottomNavBar({ items = [], value, onChange, style, ...rest }: BottomNavBarProps) {
   return (
@@ -19,14 +22,14 @@ export function BottomNavBar({ items = [], value, onChange, style, ...rest }: Bo
         const selected = it.value === value;
         return (
           <button key={it.value} type="button" onClick={() => onChange && onChange(it.value)}
-            aria-label={it.label} aria-current={selected}
+            aria-label={it.label} aria-current={selected ? 'page' : undefined}
             style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
               justifyContent: 'center', gap: 4, border: 'none', background: 'transparent',
               cursor: 'pointer', paddingTop: 12 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               width: 64, height: 32, borderRadius: 999,
               background: selected ? 'var(--ov-secondary-container)' : 'transparent',
-              transition: 'background 120ms ease' }}>
+              transition: 'background var(--ov-motion-press) ease' }}>
               <span className="material-symbols-outlined"
                 style={{ fontSize: 24, color: selected ? 'var(--ov-on-secondary-container)' : 'var(--ov-on-surface-variant)',
                   fontVariationSettings: `'FILL' ${selected ? 1 : 0}, 'wght' 500, 'opsz' 24` }}

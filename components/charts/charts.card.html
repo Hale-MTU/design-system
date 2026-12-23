@@ -24,26 +24,27 @@
     return (
       <>
         <div className="card">
-          <div className="h">Body Energy · daily timeline</div>
-          <MetricLineChart data={[62,64,68,74,78,80,83,83,84]} yTicks={[0,50,100]}
-            accentColor="var(--ov-metric-workout)" height={170} />
+          <div className="h">Heart rate · today</div>
+          <MetricLineChart data={[58,56,61,84,72,69,96,74,66]} yTicks={[40,80,120]}
+            accentColor="var(--ov-metric-heart)" height={150} label="Heart rate today, 56 to 96 bpm" />
         </div>
         <div className="card">
           <div className="h">Steps · this week</div>
           <MetricBarChart data={[6200,8100,7400,9000,12300,5100,14024]}
             labels={['M','T','W','T','F','S','S']} highlightIndex={6}
-            accentColor="var(--ov-metric-steps)" height={150} />
+            valueLabels={['6,200','8,100','7,400','9,000','12,300','5,100','14,024']}
+            accentColor="var(--ov-metric-steps)" label="Steps this week" />
         </div>
         <div className="card">
           <div className="row">
             <div className="h" style={{ margin: 0 }}>Resting HR trend</div>
-            <Sparkline data={[58,60,59,57,61,58,56,59]} accentColor="var(--ov-metric-heart)" width={120} height={30} />
+            <Sparkline data={[58,60,59,57,61,58,56,59]} accentColor="var(--ov-metric-heart)" width={96} height={48} label="Resting heart rate, last eight days" />
           </div>
         </div>
         <div className="card">
-          <PeriodHeatmap title="Steps" summary="June · 402,180 total" startWeekday={6}
+          <PeriodHeatmap title="Steps" summary="June · 402,180 total" startWeekday={6} goal={8000}
             accentColor="var(--ov-metric-steps)"
-            values={[6200,8100,7400,9000,12300,5100,14024,9800,7200,6400,11200,13400,8800,7600,9100,10200,6900,8300,12800,15600,7100,6200,9400,11800,13200,8100,7700,9900,10400,16200]} />
+            values={[6200,8100,null,9000,12300,5100,14024,9800,7200,6400,11200,13400,8800,7600,9100,10200,6900,8300,12800,15600,7100,6200,9400,11800,13200,8100,7700,9900,10400,16200]} />
         </div>
       </>
     );

@@ -4,29 +4,29 @@ import type { PeriodHeatmapProps } from './PeriodHeatmap.d';
 /**
  * PeriodHeatmap — the month calendar heatmap (ui/charts/PeriodHeatmap.kt ·
  * PeriodMonthHeatmap). A weekday header, a Mon-start grid of square cells
- * shaded by value (accent alpha 0.25→1.0), empty cells before the 1st, day
- * numbers inside, and a Less→More legend. Zero-value days use a faint
- * surface tone.
+ * shaded by value (accent 40% → 100%), 4px apart, day numbers inside, a 2px
+ * accent ring on a day that met the goal, and a Less→More legend. A day with no
+ * reading, or a reading of zero, is the empty-track grey, never a faint accent.
  */
 export function PeriodHeatmap({
   title,
   summary,
-  values = [],              // one number per day of the month (index 0 = day 1)
+  values = [],              // one per day of the month (index 0 = day 1); null = no reading
   startWeekday = 0,         // 0 = Monday … 6 = Sunday (leading empty cells)
+  goal,
   accentColor = 'var(--ov-metric-steps)',
   style,
   ...rest
 }: PeriodHeatmapProps) {
   const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const positives = values.filter((v) => v > 0);
+  const positives = values.filter((v): v is number => v != null && v > 0);
   const minPos = positives.length ? Math.min(...positives) : 0;
-  const maxVal = Math.max(1, ...values);
+  const maxVal = Math.max(1, ...positives);
 
   const cellColor = (v: number | null) => {
-    if (v == null) return 'transparent';
-    if (v <= 0) return 'color-mix(in srgb, var(--ov-surface-container-highest) 65%, transparent)';
+    if (v == null || v <= 0) return 'var(--ov-chart-empty-track)';
     const frac = maxVal <= minPos ? 1 : Math.max(0, Math.min(1, (v - minPos) / (maxVal - minPos)));
-    return `color-mix(in srgb, ${accentColor} ${Math.round((0.25 + 0.75 * frac) * 100)}%, transparent)`;
+    return `color-mix(in srgb, ${accentColor} ${Math.round((0.4 + 0.6 * frac) * 100)}%, transparent)`;
   };
 
   const cells: { day: number | null; value: number | null }[] = [];
@@ -43,13 +43,17 @@ export function PeriodHeatmap({
       {title ? <div style={{ font: 'var(--ov-weight-medium) var(--ov-title-sm-size)/var(--ov-title-sm-line) var(--ov-font-sans)', color: 'var(--ov-on-surface)' }}>{title}</div> : null}
       {summary ? <div style={{ marginTop: 4, font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) var(--ov-font-sans)', color: 'var(--ov-on-surface-variant)' }}>{summary}</div> : null}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 8, marginTop: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, marginTop: 16 }}>
         {weekdays.map((w) => (
           <div key={w} style={{ textAlign: 'center', font: 'var(--ov-weight-medium) var(--ov-label-sm-size)/var(--ov-label-sm-line) var(--ov-font-sans)', color: 'var(--ov-on-surface-variant)' }}>{w}</div>
         ))}
         {rows.flat().map((c, i) => (
           <div key={i} style={{ aspectRatio: '1 / 1', borderRadius: 'var(--ov-radius-sm)',
-            background: cellColor(c.value), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            background: c.day == null ? 'transparent' : cellColor(c.value), position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            {goal != null && c.value != null && c.value >= goal ? (
+              <span style={{ position: 'absolute', inset: 4, borderRadius: 'var(--ov-radius-xs)',
+                border: `2px solid ${accentColor}` }} />
+            ) : null}
             {c.day != null ? (
               <span style={{ font: 'var(--ov-weight-medium) var(--ov-label-sm-size)/1 var(--ov-font-sans)', color: 'var(--ov-on-surface)' }}>{c.day}</span>
             ) : null}

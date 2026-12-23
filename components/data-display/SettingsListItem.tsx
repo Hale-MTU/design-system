@@ -3,14 +3,19 @@ import type { SettingsListItemProps } from './SettingsListItem.d';
 
 /**
  * SettingsListItem — a tappable settings row on a card surface: leading glyph,
- * title + supporting text, trailing chevron. Matches the Settings screen rows
- * (Display, Activities, Sensors & devices…). Each row is its own card.
+ * title + supporting text, trailing chevron. The Settings screen's rows
+ * (SettingsCategoryCard): each row is its own card, 8px apart. OpenVitalsListRow,
+ * the app's other list row (medical records), differs in two things only: a
+ * medium-weight title and 4px under it instead of 2.
  */
 export function SettingsListItem({ icon, title, supportingText, onClick, trailing = 'chevron_right', style, ...rest }: SettingsListItemProps) {
+  const interactive = typeof onClick === 'function';
   return (
     <div
-      role="button"
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -20,7 +25,7 @@ export function SettingsListItem({ icon, title, supportingText, onClick, trailin
         padding: '16px 16px',
         cursor: onClick ? 'pointer' : 'default',
         boxSizing: 'border-box',
-        transition: 'filter 120ms ease',
+        transition: 'filter var(--ov-motion-press) ease',
         ...style,
       }}
       onMouseEnter={(e) => { if (onClick) e.currentTarget.style.filter = 'brightness(0.98)'; }}

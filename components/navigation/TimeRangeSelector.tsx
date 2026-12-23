@@ -15,14 +15,15 @@ export function TimeRangeSelector({
 }: TimeRangeSelectorProps) {
   const selected = value ?? options[0];
   return (
-    <div style={{ display: 'flex', gap: 4, ...style }} {...rest}>
+    <div role="tablist" style={{ display: 'flex', gap: 4, ...style }} {...rest}>
       {options.map((opt) => {
         const isSel = opt === selected;
         return (
-          <button key={opt} type="button" onClick={() => onChange && onChange(opt)}
+          <button key={opt} type="button" role="tab" aria-selected={isSel} onClick={() => onChange && onChange(opt)}
             style={{
               flex: 1,
               padding: '12px 8px',
+              minHeight: 'var(--ov-min-touch-target)',
               borderRadius: 'var(--ov-radius-lg)',
               border: 'none',
               cursor: 'pointer',
@@ -30,7 +31,7 @@ export function TimeRangeSelector({
               color: isSel ? 'var(--ov-on-primary-container)' : 'var(--ov-on-surface-variant)',
               font: `${isSel ? 'var(--ov-weight-semibold)' : 'var(--ov-weight-medium)'} var(--ov-label-lg-size)/var(--ov-label-lg-line) var(--ov-font-sans)`,
               letterSpacing: 'var(--ov-label-lg-tracking)',
-              transition: 'background 120ms ease',
+              transition: 'background var(--ov-motion-press) ease',
             }}>
             {opt}
           </button>

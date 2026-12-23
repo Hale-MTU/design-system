@@ -22,7 +22,9 @@ export function MetricCard({
   return (
     <div
       role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{
         background: 'var(--ov-surface-container)',
         borderRadius: 'var(--ov-radius-md)',
@@ -44,7 +46,7 @@ export function MetricCard({
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, marginTop: 12 }}>
         <span style={{
-          /* headline-MD. Measured 28px against assets/screens/06-activity-detail.png;
+          /* headline-MD. 28px, as the app draws it (measured on the activity detail screen);
              headline-sm was this file's guess and the app never drew it. */
           font: 'var(--ov-weight-bold) var(--ov-headline-md-size)/var(--ov-headline-md-line) var(--ov-font-sans)',
           color: 'var(--ov-on-surface)', fontFeatureSettings: "'tnum'",

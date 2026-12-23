@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x620" name="Insights & achievements" subtitle="Data confidence · cross-metric · sensor status · achievement badges" -->
+<!-- @dsCard group="Components" viewport="700x620" name="Insights & achievements" subtitle="Permission · cross-metric · data confidence · achievement badges" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,11 +16,12 @@
 <script src="../../_ds_bundle.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script type="text/babel">
-  const { DataConfidenceCard, AchievementBadge, CrossMetricInsightCard, SensorStatusCard } = window.OpenVitalsDesignSystem_626946;
+  const { DataConfidenceCard, AchievementBadge, CrossMetricInsightCard, PermissionCallout } = window.OpenVitalsDesignSystem_626946;
   function Demo() {
     return (
       <>
-        <SensorStatusCard batteryPercent={64} activeCount={2} connectedCount={1} onClick={() => {}} />
+        <PermissionCallout title="Heart rate access needed"
+          body="OpenVitals reads it to estimate body energy." onGrant={() => {}} onDismiss={() => {}} />
         <CrossMetricInsightCard title="Sleep and readiness" direction="positive" correlation={62}
           message="On nights you sleep longer, next-day readiness tends to be higher."
           pairedDays={21} accentColor="var(--ov-metric-sleep)" />
@@ -28,7 +29,7 @@
           samples="9 records" source="Source: Fitbit" valueKind="Estimated values"
           warnings={["Some buckets have sparse Health Connect data"]}
           accentColor="var(--ov-metric-workout)" />
-        <AchievementBadge icon="directions_walk" name="High Tops" unlocked
+        <AchievementBadge icon="directions_walk" name="High Tops"
           requirement="Walk 20,000 steps in a day" current="19,576" target="20,000"
           progress={0.98} status="Almost there" accentColor="var(--ov-metric-steps)" />
         <AchievementBadge icon="straighten" name="Marathon" unlocked

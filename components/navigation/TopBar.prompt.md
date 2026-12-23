@@ -1,9 +1,9 @@
-**TopBar** — the Material 3 top app bar. Use `large` with no `onBack` for the home screen ("OpenVitals" + trailing action icons); use a plain title with `onBack` for detail screens ("Daily Readiness").
+**TopBar** — the Material 3 top app bar. 56px tall with the same title style on every screen. Leave `onBack` out on the home screen ("OpenVitals" + trailing action icons); pass it on every other.
 
 ```jsx
-<TopBar large title="OpenVitals" actions={[
-  { icon: 'self_improvement', label: 'Mindfulness' },
+<TopBar title="OpenVitals" actions={[
+  { icon: 'workspace_premium', label: 'Achievements' },
   { icon: 'settings', label: 'Settings' },
 ]} />
-<TopBar title="Daily Readiness" onBack={() => {}} />
+<TopBar title="Body energy" onBack={() => {}} />
 ```

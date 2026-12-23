@@ -16,13 +16,13 @@ export function Switch({ checked = false, onChange, disabled = false, label, sty
         border: checked ? '2px solid transparent' : '2px solid var(--ov-outline)',
         background: checked ? 'var(--ov-primary)' : 'var(--ov-surface-container-highest)',
         cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.38 : 1,
-        transition: 'background 140ms ease', boxSizing: 'border-box', padding: 0,
+        transition: 'background var(--ov-motion-press) ease', boxSizing: 'border-box', padding: 0,
       }} {...rest}>
       <span style={{
         position: 'absolute', top: '50%', left: checked ? 26 : 6, transform: 'translate(-0%, -50%)',
         width: checked ? 22 : 14, height: checked ? 22 : 14, borderRadius: 999,
         background: checked ? 'var(--ov-on-primary)' : 'var(--ov-outline)',
-        transition: 'left 140ms ease, width 140ms ease, height 140ms ease',
+        transition: 'left var(--ov-motion-press) ease, width var(--ov-motion-press) ease, height var(--ov-motion-press) ease',
       }} />
     </button>
   );

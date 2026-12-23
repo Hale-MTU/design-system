@@ -2,19 +2,21 @@ import React from 'react';
 import type { ReadinessBannerProps } from './ReadinessBanner.d';
 
 /**
- * ReadinessBanner — the hero card on the Daily Readiness screen. An accent
- * (heart-pink) tinted card: leading chip + title + confidence line, a large
- * score at the top-right, an accent headline, and a body explanation. Children
- * render below the body (e.g. the Body Energy / Training Readiness sub-tiles).
+ * ReadinessBanner — the daily readiness card (DailyReadinessPanel in the app,
+ * on the Body energy screen): a 36px chip, title + confidence line and the score
+ * in one row, then an accent headline, what to do, and why. Children render
+ * below (the stress / training readiness tiles). A plain card: only the chip and
+ * the headline carry the accent.
  */
 export function ReadinessBanner({
   icon = 'self_improvement',
-  title = 'Daily Readiness',
+  title = 'Daily readiness',
   confidence,
   score,
   scoreLabel = 'Readiness',
   headline,
   body,
+  explanation,
   accentColor = 'var(--ov-metric-heart)',
   children,
   style,
@@ -22,16 +24,17 @@ export function ReadinessBanner({
 }: ReadinessBannerProps) {
   return (
     <div style={{
-      background: `color-mix(in srgb, ${accentColor} 9%, var(--ov-surface-container))`,
+      background: `color-mix(in srgb, ${accentColor} var(--ov-accent-tint-card), var(--ov-surface-container))`,
       borderRadius: 'var(--ov-radius-md)',
-      padding: 20,
+      padding: 'var(--ov-card-padding)',
+      display: 'flex', flexDirection: 'column', gap: 14,
       ...style,
     }} {...rest}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <div style={{ width: 48, height: 48, borderRadius: 'var(--ov-radius-full)', flex: '0 0 auto',
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 'var(--ov-radius-full)', flex: '0 0 auto',
           background: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
           display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span className="material-symbols-outlined" style={{ fontSize: 26, color: accentColor }} aria-hidden="true">{icon}</span>
+          <span className="material-symbols-outlined" style={{ fontSize: 21, color: accentColor }} aria-hidden="true">{icon}</span>
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/var(--ov-title-md-line) var(--ov-font-sans)',
@@ -43,24 +46,32 @@ export function ReadinessBanner({
         </div>
         {score != null ? (
           <div style={{ textAlign: 'right', flex: '0 0 auto' }}>
-            <div style={{ font: 'var(--ov-weight-medium) var(--ov-label-sm-size)/var(--ov-label-sm-line) var(--ov-font-sans)',
-              color: 'var(--ov-on-surface-variant)' }}>{scoreLabel}</div>
-            <div style={{ font: 'var(--ov-weight-bold) var(--ov-headline-md-size)/var(--ov-headline-md-line) var(--ov-font-sans)',
+            {scoreLabel ? (
+              <div style={{ font: 'var(--ov-weight-medium) var(--ov-label-sm-size)/var(--ov-label-sm-line) var(--ov-font-sans)',
+                color: 'var(--ov-on-surface-variant)' }}>{scoreLabel}</div>
+            ) : null}
+            <div style={{ font: 'var(--ov-weight-bold) var(--ov-title-lg-size)/var(--ov-title-lg-line) var(--ov-font-sans)',
               color: accentColor, fontFeatureSettings: "'tnum'" }}>{score}</div>
           </div>
         ) : null}
       </div>
-      {headline ? (
-        <div style={{ marginTop: 14,
-          font: 'var(--ov-weight-bold) var(--ov-headline-sm-size)/var(--ov-headline-sm-line) var(--ov-font-sans)',
-          color: accentColor }}>{headline}</div>
+      {headline || body || explanation ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {headline ? (
+            <div style={{ font: 'var(--ov-weight-semibold) var(--ov-headline-sm-size)/var(--ov-headline-sm-line) var(--ov-font-sans)',
+              color: accentColor }}>{headline}</div>
+          ) : null}
+          {body ? (
+            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-lg-size)/var(--ov-body-lg-line) var(--ov-font-sans)',
+              color: 'var(--ov-on-surface)' }}>{body}</div>
+          ) : null}
+          {explanation ? (
+            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/var(--ov-body-md-line) var(--ov-font-sans)',
+              color: 'var(--ov-on-surface-variant)' }}>{explanation}</div>
+          ) : null}
+        </div>
       ) : null}
-      {body ? (
-        <div style={{ marginTop: 8,
-          font: 'var(--ov-weight-regular) var(--ov-body-lg-size)/var(--ov-body-lg-line) var(--ov-font-sans)',
-          color: 'var(--ov-on-surface)' }}>{body}</div>
-      ) : null}
-      {children ? <div style={{ marginTop: 16 }}>{children}</div> : null}
+      {children}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x460" name="Form controls" subtitle="Switch · checkbox · radio · slider · text field · select" -->
+<!-- @dsCard group="Components" viewport="700x760" name="Form controls" subtitle="Switch · segmented buttons · chips · checkbox · radio · slider · text field · select" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,12 +19,14 @@
 <script src="../../_ds_bundle.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script type="text/babel">
-  const { Switch, Checkbox, RadioGroup, Slider, TextField, Select } = window.OpenVitalsDesignSystem_626946;
+  const { Switch, SwitchRow, Checkbox, RadioGroup, SegmentedButtons, FilterChip, Slider, TextField, Select } = window.OpenVitalsDesignSystem_626946;
   function Demo() {
     const [on, setOn] = React.useState(true);
     const [on2, setOn2] = React.useState(false);
     const [chk, setChk] = React.useState(true);
     const [theme, setTheme] = React.useState('Dark');
+    const [period, setPeriod] = React.useState('Last 90 days');
+    const [bucket, setBucket] = React.useState('10 minutes');
     const [goal, setGoal] = React.useState(2);
     const [q, setQ] = React.useState('');
     const [units, setUnits] = React.useState('Imperial');
@@ -43,9 +45,22 @@
           <Checkbox label="Include manual entries" checked={false} onChange={() => {}} />
         </div>
         <div className="card">
-          <div className="lbl">Radio · theme</div>
-          <RadioGroup value={theme} onChange={setTheme} options={['System', 'Light', 'Dark', 'AMOLED']} />
+          <div className="lbl">Radio · period</div>
+          <RadioGroup value={period} onChange={setPeriod} options={['Last 30 days', 'Last 90 days', 'Everything']} />
         </div>
+        <div className="card" style={{ gridColumn: '1 / -1' }}>
+          <div className="lbl">Segmented buttons · theme</div>
+          <SegmentedButtons label="Theme" value={theme} onChange={setTheme} options={['System', 'Light', 'Dark', 'AMOLED']} />
+        </div>
+        <div className="card" style={{ gridColumn: '1 / -1' }}>
+          <div className="lbl">Filter chips · aggregate charts</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {['Off (raw data)', '5 minutes', '10 minutes', '30 minutes'].map((m) => (
+              <FilterChip key={m} selected={m === bucket} onClick={() => setBucket(m)}>{m}</FilterChip>
+            ))}
+          </div>
+        </div>
+        <SwitchRow title="Show on watch" body="Needs notification access" checked={on} onChange={setOn} style={{ gridColumn: '1 / -1' }} />
         <div className="card">
           <div className="lbl">Slider · hydration goal</div>
           <Slider value={goal} min={0.5} max={4} step={0.25} onChange={setGoal}

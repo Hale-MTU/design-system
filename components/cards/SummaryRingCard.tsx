@@ -43,7 +43,9 @@ export function SummaryRingCard({
   return (
     <div
       role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{
         background: 'var(--ov-surface-container)',
         borderRadius: 'var(--ov-radius-md)',

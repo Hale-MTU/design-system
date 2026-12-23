@@ -1,4 +1,4 @@
-**PeriodHeatmap** — the month calendar heatmap for period detail (Month range). Cells shade by value from a faint accent to full; zero-days stay grey. Pass `values` (one per day) and `startWeekday` (0 = Monday).
+**PeriodHeatmap** — the month calendar heatmap for period detail (Month range). Cells shade by value from a faint accent to full; days with no reading stay grey. Pass `values` (one per day, null for no reading), an optional `goal` (a ring on the days that met it) and `startWeekday` (0 = Monday).
 
 ```jsx
 <PeriodHeatmap title="Steps" summary="June · 402,180 total"

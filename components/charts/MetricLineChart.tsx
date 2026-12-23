@@ -2,29 +2,42 @@ import React from 'react';
 import type { MetricLineChartProps } from './MetricLineChart.d';
 
 /**
- * MetricLineChart — a smooth accent line over a soft area fill with a faint
- * baseline/gridline, matching the detail-screen trend charts (Body Energy
- * timeline, heart-rate over time). Renders an SVG with an accent stroke, an
- * accent gradient fill, and optional Y grid lines + labels.
+ * MetricLineChart — a smooth accent line over a gradient wash, the detail
+ * screens' trend chart (ui/charts/MetricLineChart.kt). Every number comes from
+ * tokens/charts.css: a 2px line, a wash from 26% to nothing, grid lines in the
+ * SERIES colour at 12%, and the plot inset by the 56 + 8 y-axis gutter.
  */
 export function MetricLineChart({
   data = [],
   accentColor = 'var(--ov-metric-workout)',
-  height = 180,
+  height = 150,
   min,
   max,
   yTicks = [0, 50, 100],
   showArea = true,
   showDots = false,
+  label,
   style,
   ...rest
 }: MetricLineChartProps) {
-  const W = 320;
+  // Drawn at its real width, so text and strokes keep their size at any width.
+  const host = React.useRef<HTMLDivElement>(null);
+  const [W, setW] = React.useState(320);
+  React.useEffect(() => {
+    const el = host.current;
+    if (!el) return undefined;
+    const measure = () => { if (el.clientWidth) setW(el.clientWidth); };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const H = height;
-  const padL = 34, padR = 8, padT = 10, padB = 8;
+  const padL = yTicks.length ? 64 : 4, padR = 4, padT = 8, padB = 8;
   const vals = data.length ? data : [0];
-  const lo = min != null ? min : Math.min(...vals, ...(yTicks.length ? yTicks : []));
-  const hi = max != null ? max : Math.max(...vals, ...(yTicks.length ? yTicks : []));
+  const lo = min != null ? min : Math.min(...vals, ...yTicks);
+  const hi = max != null ? max : Math.max(...vals, ...yTicks);
   const span = hi - lo || 1;
   const gid = React.useMemo(() => 'ovlg' + Math.random().toString(36).slice(2, 8), []);
 
@@ -51,29 +64,31 @@ export function MetricLineChart({
   const area = d ? `${d} L ${x(vals.length - 1)} ${H - padB} L ${x(0)} ${H - padB} Z` : '';
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="none"
-      style={{ display: 'block', ...style }} {...rest}>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={accentColor} stopOpacity="0.28" />
-          <stop offset="100%" stopColor={accentColor} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {yTicks.map((t, i) => (
-        <g key={i}>
-          <line x1={padL} y1={y(t)} x2={W - padR} y2={y(t)}
-            stroke="var(--ov-outline-variant)" strokeWidth="1" opacity="0.5" />
-          <text x={padL - 6} y={y(t) + 3} textAnchor="end"
-            fontFamily="var(--ov-font-sans)" fontSize="10" fontWeight="500"
-            fill="var(--ov-on-surface-variant)">{t}</text>
-        </g>
-      ))}
-      {showArea && area ? <path d={area} fill={`url(#${gid})`} /> : null}
-      {d ? <path d={d} fill="none" stroke={accentColor} strokeWidth="2.5"
-        strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {showDots ? pts.map(([px, py], i) => (
-        <circle key={i} cx={px} cy={py} r="3" fill={accentColor} />
-      )) : null}
-    </svg>
+    <div ref={host} style={{ width: '100%', ...style }} {...rest}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ display: 'block' }}
+        role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style={{ stopColor: accentColor, stopOpacity: 'var(--ov-chart-area-fill-alpha)' }} />
+            <stop offset="100%" style={{ stopColor: accentColor, stopOpacity: 0 }} />
+          </linearGradient>
+        </defs>
+        {yTicks.map((t, i) => (
+          <g key={i}>
+            <line x1={padL} y1={y(t)} x2={W - padR} y2={y(t)} strokeWidth="1"
+              style={{ stroke: accentColor, strokeOpacity: 'var(--ov-chart-grid-alpha)' }} />
+            <text x={padL - 8} y={y(t) + 4} textAnchor="end"
+              fontFamily="var(--ov-font-sans)" fontSize="11" fontWeight="500"
+              fill="var(--ov-on-surface-variant)">{t}</text>
+          </g>
+        ))}
+        {showArea && area ? <path d={area} fill={`url(#${gid})`} /> : null}
+        {d ? <path d={d} fill="none" strokeLinecap="round" strokeLinejoin="round"
+          style={{ stroke: accentColor, strokeWidth: 'var(--ov-chart-line-stroke)' }} /> : null}
+        {showDots ? pts.map(([px, py], i) => (
+          <circle key={i} cx={px} cy={py} r="3.5" fill={accentColor} />
+        )) : null}
+      </svg>
+    </div>
   );
 }

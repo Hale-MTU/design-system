@@ -35,7 +35,7 @@ export function Button({
     },
     outlined: {
       background: 'transparent',
-      color: 'var(--ov-primary)',
+      color: 'var(--ov-on-surface-variant)',
       border: '1px solid var(--ov-outline-variant)',
     },
     text: {

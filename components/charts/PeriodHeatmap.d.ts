@@ -3,8 +3,10 @@ import { CSSProperties } from 'react';
 export interface PeriodHeatmapProps {
   title?: string;
   summary?: string;
-  /** One value per day of the month (index 0 = day 1). */
-  values: number[];
+  /** One value per day of the month (index 0 = day 1). null = no reading that day. */
+  values: (number | null)[];
+  /** Daily goal; a day that met it gets a ring. */
+  goal?: number;
   /** Weekday the 1st falls on: 0 = Monday … 6 = Sunday. */
   startWeekday?: number;
   accentColor?: string;

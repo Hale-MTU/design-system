@@ -13,10 +13,8 @@ export interface TopBarProps {
   onBack?: () => void;
   /** Trailing action icons. */
   actions?: TopBarAction[];
-  /** Large home-style title (headlineLarge) vs detail title (titleLarge). */
-  large?: boolean;
   style?: CSSProperties;
 }
 
-/** Material 3 top app bar — home (large title) or detail (back + title). */
+/** Material 3 top app bar — home (title) or detail (back + title). */
 export function TopBar(props: TopBarProps): JSX.Element;

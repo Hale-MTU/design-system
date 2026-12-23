@@ -3,9 +3,11 @@ import type { CardProps } from './Card.d';
 
 /**
  * OpenVitalsCard — the base surface for every dashboard/detail card.
- * Flat (0 elevation), 16px (medium) radius, sits on a surface-container tone.
+ * Flat (0 elevation), 12px (medium) radius, sits on a surface-container tone.
  * Depth comes from tone steps, not shadow. Mirrors OpenVitalsCard in
- * ui/components/DetailCards.kt with its style variants.
+ * ui/components/DetailCards.kt with its style variants. `accent` tints the card on
+ * true black only (--ov-accent-tint-card); in every other theme it is `neutral`,
+ * and the accent stays on the glyph.
  */
 export function Card({
   children,
@@ -27,7 +29,7 @@ export function Card({
     case 'metric': background = 'var(--ov-surface-container-highest)'; break;
     case 'accent':
       background = accentColor
-        ? `color-mix(in srgb, ${accentColor} 9%, var(--ov-surface-container))`
+        ? `color-mix(in srgb, ${accentColor} var(--ov-accent-tint-card), var(--ov-surface-container))`
         : 'var(--ov-surface-container)';
       break;
     case 'error': background = 'var(--ov-error-container)'; break;
@@ -41,13 +43,14 @@ export function Card({
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{
         background,
         borderRadius: radii[radius] || radii.md,
         padding: padding != null ? padding : undefined,
         color: variant === 'error' ? 'var(--ov-on-error-container)' : 'var(--ov-on-surface)',
         cursor: interactive ? 'pointer' : 'default',
-        transition: 'filter 120ms ease',
+        transition: 'filter var(--ov-motion-press) ease',
         boxSizing: 'border-box',
         ...style,
       }}
