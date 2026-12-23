@@ -1,6 +1,7 @@
 # Iconography
 
-> Standard as of iteration 1. Audit context: [audit-1.md](audit-1.md) F2.
+> Standard as of iteration 1, re-measured 2026-12-23. Audit context:
+> [audit-1.md](audit-1.md) F2, [audit-3.md](audit-3.md) V7.
 
 ## The one rule
 
@@ -23,6 +24,19 @@ Material Symbols. It does not. If pixel parity between mocks and app ever
 matters enough, the migration path is a Material Symbols font asset — a backlog
 item, not a rule.
 
+**Some names lie.** Of the 188 outlined glyphs the apps use, a few are drawn
+solid, the same shape as the filled one, so the rule above cannot be kept by
+picking the `Icons.Outlined` package alone:
+
+| Compose name | Draws | Use instead | Webfont name for a mock |
+|---|---|---|---|
+| `Icons.Outlined.Favorite` | a solid heart | `Icons.Outlined.FavoriteBorder` | `favorite_border` |
+| `Icons.Outlined.Star` | a solid star | `Icons.Outlined.StarOutline` | `star` at FILL 0 |
+| `Icons.Outlined.BatteryChargingFull`, `BatterySaver` | a solid battery | nothing in the set; keep it | `battery_charging_full`, `battery_saver` |
+
+The webfont draws all three as outlines at FILL 0. A mock therefore looks right
+where the app does not, which is how this went unseen.
+
 ## Usage rules
 
 1. **Chrome and metric glyphs: outlined.** `Icons.Outlined.*`, or
@@ -30,7 +44,8 @@ item, not a rule.
    (`DirectionsWalk`, `DirectionsRun`, `ArrowBack`, list glyphs). Never
    `Icons.Filled.*` or its alias `Icons.Default.*`.
 2. **Selected states: filled.** A navigation item's unselected/selected pairing
-   is the pattern. A toggled favourite may fill. Nothing else fills.
+   is the pattern. A toggled favourite may fill, and so may the check of a dose
+   already taken: both are states. Nothing else fills.
 3. **Stroke-natured glyphs are exempt** — `add`, `check`, `close`,
    `chevron_*`, `arrow_*`, `play_arrow` have no meaningful filled/outlined
    distinction. Use the base name.
@@ -52,19 +67,30 @@ item, not a rule.
 | Steps | `Icons.AutoMirrored.Outlined.DirectionsWalk` | `directions_walk` |
 | Distance | `Icons.Outlined.Straighten` | `straighten` |
 | Workout / exercise | `Icons.AutoMirrored.Outlined.DirectionsRun` | `directions_run` |
-| Heart | `Icons.Outlined.Favorite` | `favorite_border` |
+| Heart rate | `Icons.Outlined.FavoriteBorder` | `favorite_border` |
 | Sleep | `Icons.Outlined.Bed` | `bed` |
-| Calories | `Icons.Outlined.LocalFireDepartment` | `local_fire_department` |
+| Calories, active and total | `Icons.Outlined.LocalFireDepartment` | `local_fire_department` |
+| Floors | `Icons.Outlined.Stairs` | `stairs` |
+| Elevation | `Icons.Outlined.Terrain` | `terrain` |
+| Wheelchair pushes | `Icons.AutoMirrored.Outlined.Accessible` | `accessible` |
+| Body energy | `Icons.Outlined.BatteryChargingFull` | `battery_charging_full` |
 | Hydration | `Icons.Outlined.LocalDrink` | `local_drink` |
 | Nutrition | `Icons.Outlined.Restaurant` | `restaurant` |
 | Mindfulness | `Icons.Outlined.SelfImprovement` | `self_improvement` |
 | Cycle | `Icons.Outlined.CalendarMonth` | `calendar_month` |
 | Body / weight | `Icons.Outlined.MonitorWeight` | `monitor_weight` |
-| Vitals | `Icons.Outlined.DeviceThermostat` | `device_thermostat` |
+| Body fat, fat-free mass | `Icons.Outlined.FitnessCenter` | `fitness_center` |
+| Skin and body temperature | `Icons.Outlined.DeviceThermostat` | `device_thermostat` |
+| Medical records | `Icons.Outlined.MedicalInformation` | `medical_information` |
+| Medications | `Icons.Outlined.Medication` | `medication` |
+| Watch | `Icons.Outlined.Watch` | `watch` |
 
-*(Measured against the shipping Compose app 2026-08-04 — every metric resolves
-to exactly one glyph, across 5 to 20 files each. Extend the table here first,
-then code.)*
+**Not settled.** Six metrics are drawn with more than one glyph today, or share a
+heart that says nothing about them: body fat (`MonitorWeight` on the dashboard,
+`FitnessCenter` on its own screen), VO₂ max (`Speed` and `DirectionsRun`), nutrition (`Restaurant`
+and `LunchDining`), and blood oxygen, respiratory rate and blood glucose (all
+three a heart). The table gives the glyph to keep where there is one; the rest
+is [audit-3](audit-3.md) V7. Extend the table here first, then the code.
 
 Two entries changed when this was re-measured against Compose, and both are the
 app's answer rather than this file's:
@@ -78,18 +104,22 @@ app's answer rather than this file's:
   correct name carries it. This is a localisation requirement, not a style
   choice.
 
-## Current state (re-measured 2026-08-04, Compose)
+## Current state (re-measured 2026-12-23)
 
-**Clean.** The Compose app carries **513** `Icons.Outlined.*` references and
-**zero** `Icons.Filled.*` / `Icons.Default.*`, plus 66 `Icons.AutoMirrored.*`
-for the directional glyphs. The outlined-only rule survived the migration back
-from Flutter intact — it did not have to be re-applied.
+| App | `Icons.Outlined` | `AutoMirrored.Outlined` | Filled or default |
+|---|---|---|---|
+| OpenVitals | 722 in 167 files | 66 in 35 files | 4 |
+| OpenWatch, phone | 65 | 9 | 3: the back arrow and a pair of expand chevrons, stroke glyphs all |
+| OpenWatch, watch | 80 | 8 | 2, in `PhoneCallActivity.kt` |
+| OpenBridge | none | none | none: it draws no icons |
 
-The compiler is the enforcement: an `Icons.Outlined.*` name that does not exist
-fails the build, so a typo cannot ship as a silently-filled glyph.
+OpenVitals' four are two `Filled.CheckCircle` on a taken dose, which is a state
+and allowed, and `Default.Add` and `Default.Remove` in `RecordingGoalChips.kt`,
+which are stroke glyphs and only want the other name.
 
-**One open violation, and it is not an icon.** `ActivityEntryState.kt` defines
-four emoji (😀 🙂 😓 😖) for the activity "feeling" rating and
-`ActivityEntryForm.kt` renders them. Rule 7 is absolute — icons carry all
-visual shorthand — so this needs four outlined glyphs. Tracked as backlog;
-picking the glyphs is a product call.
+The count is close to clean and the screens are not: 32 `Icons.Outlined.Favorite`
+and 18 `Icons.Outlined.Star` in OpenVitals, and 5 hearts in OpenWatch, draw solid
+shapes under an outlined name (see *The set*).
+
+The emoji of the activity "feeling" rating are gone since 2026-08-04; no string
+of the three apps has one.

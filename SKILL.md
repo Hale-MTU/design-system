@@ -4,7 +4,7 @@ description: Use this skill to generate well-branded interfaces and assets for H
 user-invocable: true
 ---
 
-Read the README.md file within this skill, and explore the other available files. The binding standards live in `docs/` — audit-2 (current findings and backlog; audit-1 is the retained Flutter-era record), iconography (outlined-only, glyph registry), accessibility (floors: 3:1/4.5:1 contrast, 48dp targets, 200% type), components-map (which widgets exist where).
+Read the `readme.md` file within this skill, and explore the other available files. The binding standards live in `docs/` — audit-3 (current findings and backlog, for the three apps; audit-1 and audit-2 are the record of the earlier ones), screen-rhythm (layout), iconography (outlined-only, glyph registry), accessibility (floors: 3:1/4.5:1 contrast, 48dp targets, 200% type), components-map (which components exist in which app).
 
 If creating visual artifacts (slides, mocks, throwaway prototypes, etc), copy assets out and create static HTML files for the user to view. If working on production code, you can copy assets and read the rules here to become an expert in designing with this brand.
 
@@ -18,9 +18,11 @@ Key things to know about the Hale brand (read "The Hale family" in the README):
 Key things to know about OpenVitals:
 - Material 3, restrained health-dashboard style: neutral surfaces, one accent per metric, flat cards (depth by surface tone, not shadow), 12px card corners.
 - Roboto type (Material default); Material Symbols Outlined icons; no emoji.
-- Two palettes: canonical blue/teal static scheme (`:root`) and a warm Material You sample (`[data-theme="warm"]`) matching the reference screenshots. Metric accents are fixed.
-- Metric accents are contrast-audited (3:1 minimum against both surfaces). Never brighten one to make it "pop" — that is the exact regression this palette was built to fix.
+- The product is the blue/teal static scheme: light (`:root`), `[data-theme="dark"]` and `[data-theme="amoled"]`. Dynamic colour is off by default; `[data-theme="warm"]` is one sample of it. `"outdoor"` is the workout recorder, `"wear"` is OpenWatch on a watch. Metric accents are fixed.
+- There is no bottom navigation bar and no Daily readiness screen: everything opens from the dashboard, and readiness is a card on Body energy.
+- Metric accents are contrast-audited. Never brighten one to make it "pop" — that is the exact regression this palette was built to fix. They are for icons and strokes; text under 24px is `on-surface` or `on-surface-variant`.
 - Copy is calm and factual, sentence case, addresses "you", numbers-first, honest about data confidence.
 - Link `styles.css` for tokens. Components live under `components/` (namespace `OpenVitalsDesignSystem_626946`); full screens under `ui_kits/openvitals-app/`.
 - **The app is Kotlin/Jetpack Compose**, in the sibling `OpenVitals` repository (https://github.com/Hale-MTU/OpenVitals). When working on production code the real theme is that repo's `app/src/main/kotlin/tech/mmarca/openvitals/ui/theme/` — `Color.kt`, `Type.kt`, `Theme.kt`, `DesignTokens.kt`, `ReducedMotion.kt` — plus `ui/charts/ChartTokens.kt`. Values there win over values here; scales and component contracts here win over bare numbers there.
-  - The app was Flutter/Dart between 2026-07-09 and 2026-08-02; that `mobile-app` checkout is retired and is history, not a reference. Where a rule below still reads as Flutter (`kMinInteractiveDimension`, `MediaQuery.disableAnimations`, `Icons.*_outlined`), the Compose equivalent is named beside it — the DESIGN is unchanged, only the surface it lands on.
+  - The app was Flutter/Dart between 2026-07-09 and 2026-08-02. Where a note in `docs/` still names a Dart file, it is history, not a reference.
+- **OpenWatch** (https://github.com/Hale-MTU/OpenWatch) copies this theme in `core/ui`; its watch app is Compose for Wear OS with default type and shapes. **OpenBridge** (https://github.com/Hale-MTU/OpenBridge) has no theme yet.
