@@ -1,21 +1,22 @@
 /* ============================================================================
    OpenVitals — Color tokens
    ----------------------------------------------------------------------------
-   Two palettes ship with OpenVitals:
+   1. CANONICAL (:root) and its DARK and AMOLED variants — the static Material 3
+      schemes of ui/theme/Theme.kt + Color.kt. This is what a new OpenVitals
+      install draws: dynamic color is a setting, off by default.
 
-   1. CANONICAL (:root)  — the app's own static Material 3 Light color scheme,
-      lifted verbatim from ui/theme/Theme.kt + Color.kt. This is what renders
-      when Material You dynamic color is unavailable/disabled. Blue primary,
-      teal tertiary, cool neutrals. Deterministic, brand-owned.
+   2. WARM  ([data-theme="warm"]) — one Material You dynamic-color INSTANCE
+      (terracotta seed), sampled from the screenshots of an early build. What a
+      user who turns dynamic color on may see. Values are sampled, not from
+      source: dynamic color comes from the wallpaper, per device.
 
-   2. WARM  ([data-theme="warm"]) — a Material You dynamic-color INSTANCE
-      sampled from the reference screenshots (warm terracotta seed). This is
-      what all 8 shipped screenshots show and what the app icon evokes. Use it
-      when a mock should match the photographed product. Values are sampled,
-      not from source (dynamic color is wallpaper-derived, per-device).
+   3. OUTDOOR ([data-theme="outdoor"], "outdoor-light") — the high-contrast
+      schemes of the activity recording screen (ActivityRecordingTheme.kt).
 
-   Metric accent colors and brand colors are FIXED (from Color.kt) and shared
-   by both palettes.
+   4. WEAR ([data-theme="wear"]) — OpenWatch's watch app: the dark scheme on
+      black.
+
+   Metric accents, data colors and brand colors are fixed and shared by all.
    ========================================================================= */
 
 :root {
@@ -72,9 +73,15 @@
      surfaces: floors (#FFC107) scored 1.59:1, elevation 2.05, weight 2.10,
      workout 2.24, hydration 2.57. A chart line a sighted user has to hunt for
      is one a low-vision user simply does not get.
-     Every value below clears 3:1 against BOTH surface tones — worst case
-     3.09:1 — while keeping each metric's established hue. Retuning one means
-     re-measuring it against light AND dark. */
+     Every value below clears 3:1 against both PAGE surfaces, worst case 3.09:1.
+     Most accents are drawn on a CARD (`surface-container`), and there eight of
+     them fall short: workout 2.80, nutrition 2.88, hydration 2.91, active
+     calories 2.94 and floors 2.99 in light; sleep 2.72, vitals 2.81 and body fat
+     2.81 in dark. Open in the app: docs/audit-3.md, V1, has a value for each
+     that clears all four surfaces. Retuning one means re-measuring it on the
+     page AND on a card, in light AND dark.
+     They are graphics colors. As text below 24px (or 19px bold) an accent
+     needs 4.5:1, which none of them has on every surface. */
   --ov-metric-steps:           #3F9A63;
   --ov-metric-distance:        #3B7DD8;
   --ov-metric-sleep:           #6C5CD6;
@@ -92,6 +99,53 @@
   --ov-metric-wheelchair:      #2E8C7F;
   --ov-metric-mindfulness:     #8A6E9C;
   --ov-metric-cycle:           #BE5C85;
+
+  /* Aliases: a metric that borrows an accent, by name, so it moves with it. */
+  --ov-metric-cycle-menstrual:  var(--ov-metric-cycle);
+  --ov-metric-cycle-follicular: var(--ov-metric-steps);
+  --ov-metric-cycle-ovulatory:  var(--ov-metric-floors);
+  --ov-metric-cycle-luteal:     var(--ov-metric-sleep);
+  --ov-metric-medical:          var(--ov-metric-distance);
+
+  /* ---- Secondary data colors ----
+     Series inside one metric. The app declares these beside the screens that
+     draw them, not in Color.kt, and nothing checks their contrast. Those marked
+     "fails" are under 3:1 on a card in the theme named (docs/audit-3.md, V2). */
+  --ov-vitals-oxygen:      #00897B;
+  --ov-vitals-respiratory: #5E97F6;   /* fails: light */
+  --ov-vitals-temperature: #FF7043;   /* fails: light */
+  --ov-vitals-vo2:         #7E57C2;   /* fails: dark */
+  --ov-vitals-glucose:     #8E5D42;   /* fails: dark */
+
+  --ov-nutrition-protein:  #7E57C2;   /* fails: dark */
+  --ov-nutrition-carbs:    #26A69A;   /* fails: light */
+  --ov-nutrition-fat:      #FFB300;   /* fails: light */
+
+  /* Sleep stages (SleepStageComponents.kt). Drawn as wide segments in labelled
+     lanes, so the lane carries the meaning; every one but `deep` fails 3:1 on
+     the light card, `rem` by the most (1.20). */
+  --ov-sleep-awake:        #F48FB1;
+  --ov-sleep-rem:          #B3E5FC;
+  --ov-sleep-light:        #8AB4F8;
+  --ov-sleep-deep:         #8E63CE;
+  --ov-sleep-awake-in-bed: #F8A6C6;
+  --ov-sleep-sleeping:     #7EA7F5;
+  --ov-sleep-out-of-bed:   #C98FA6;
+  --ov-sleep-unknown:      #90A4AE;
+
+  /* ---- Emphasis (DesignTokens.kt · Emphasis) ----
+     The alphas an accent or an on-color may take. Use with color-mix(). */
+  --ov-emphasis-wash:     12%;
+  --ov-emphasis-subtle:   22%;
+  --ov-emphasis-disabled: 38%;
+  --ov-emphasis-fill:     55%;
+  --ov-emphasis-strong:   80%;
+
+  /* How much accent a card or an icon chip's surface takes. The app tints them
+     ONLY on true black, where a plain container would vanish; everywhere else
+     they are the plain surface role (Theme.kt · accentSurfaceContainerColor). */
+  --ov-accent-tint-card: 0%;
+  --ov-accent-tint-chip: 0%;
 
   /* Activity-recording outdoor (high-contrast) accents */
   --ov-recording-accent:        #FFB300;
@@ -166,7 +220,7 @@
   --ov-error-container:         #93000A;
   --ov-on-error-container:      #FFDAD6;
 
-  --ov-background:              #101416;
+  --ov-background:              #1A1C1E;   /* = surface; #101416 never shipped */
   --ov-on-background:           #E0E3E6;
   --ov-surface:                 #1A1C1E;
   --ov-on-surface:              #E0E3E6;
@@ -220,4 +274,147 @@
   --ov-surface-container:         #080808;
   --ov-surface-container-high:    #101010;
   --ov-surface-container-highest: #181818;
+
+  --ov-accent-tint-card: 9%;
+  --ov-accent-tint-chip: 16%;
+}
+
+/* ============================================================================
+   OUTDOOR — activity recording in sunlight (ActivityRecordingTheme.kt).
+   One accent for the whole scheme. `outdoor` when the app is dark,
+   `outdoor-light` when it is light. White on the light accent is 3.79:1, under
+   the 4.5:1 text floor (docs/audit-3.md, V4).
+   ========================================================================= */
+[data-theme="outdoor"] {
+  --ov-primary:                     #FFB300;
+  --ov-on-primary:                  #1A1A1A;
+  --ov-primary-container:           #3D2E00;
+  --ov-on-primary-container:        #FFB300;
+
+  --ov-secondary:                   #FF8F00;
+  --ov-on-secondary:                #000000;
+  --ov-secondary-container:         #3D2E00;
+  --ov-on-secondary-container:      #FFB300;
+
+  --ov-tertiary:                    #FFB300;
+  --ov-on-tertiary:                 #1A1A1A;
+  --ov-tertiary-container:          #3D2E00;
+  --ov-on-tertiary-container:       #FFB300;
+
+  --ov-error:                       #FFB4AB;
+  --ov-on-error:                    #690005;
+  --ov-error-container:             #93000A;
+  --ov-on-error-container:          #FFDAD6;
+
+  --ov-background:                  #000000;
+  --ov-on-background:               #FFFFFF;
+  --ov-surface:                     #121212;
+  --ov-on-surface:                  #FFFFFF;
+  --ov-surface-variant:             #1A1A1A;
+  --ov-on-surface-variant:          #BDBDBD;
+
+  --ov-outline:                     #757575;
+  --ov-outline-variant:             #424242;
+
+  --ov-surface-container-lowest:    #000000;
+  --ov-surface-container-low:       #0A0A0A;
+  --ov-surface-container:           #121212;
+  --ov-surface-container-high:      #1A1A1A;
+  --ov-surface-container-highest:   #242424;
+}
+
+[data-theme="outdoor-light"] {
+  --ov-primary:                     #E65100;
+  --ov-on-primary:                  #FFFFFF;
+  --ov-primary-container:           #FFDBC8;
+  --ov-on-primary-container:        #341100;
+
+  --ov-secondary:                   #E65100;
+  --ov-on-secondary:                #FFFFFF;
+  --ov-secondary-container:         #FFDBC8;
+  --ov-on-secondary-container:      #341100;
+
+  --ov-tertiary:                    #E65100;
+  --ov-on-tertiary:                 #FFFFFF;
+  --ov-tertiary-container:          #FFDBC8;
+  --ov-on-tertiary-container:       #341100;
+
+  --ov-error:                       #BA1A1A;
+  --ov-on-error:                    #FFFFFF;
+  --ov-error-container:             #FFDAD6;
+  --ov-on-error-container:          #410002;
+
+  --ov-background:                  #FFFFFF;
+  --ov-on-background:               #000000;
+  --ov-surface:                     #FFFFFF;
+  --ov-on-surface:                  #000000;
+  --ov-surface-variant:             #FFFFFF;
+  --ov-on-surface-variant:          #424242;
+
+  --ov-outline:                     #757575;
+  --ov-outline-variant:             #BDBDBD;
+
+  --ov-surface-container-lowest:    #FFFFFF;
+  --ov-surface-container-low:       #FFFFFF;
+  --ov-surface-container:           #FFFFFF;
+  --ov-surface-container-high:      #FFFFFF;
+  --ov-surface-container-highest:   #F5F5F5;
+}
+
+/* ============================================================================
+   WEAR — OpenWatch on the watch (wear/ui/theme/Theme.kt). The dark scheme on
+   black, plus the `dim` roles only Wear Material has. Type and shapes stay on
+   the Wear defaults, by decision: they are sized for a small round screen.
+   ========================================================================= */
+[data-theme="wear"] {
+  --ov-primary:                     #82D2F2;
+  --ov-primary-dim:                 #66B6D5;
+  --ov-on-primary:                  #003547;
+  --ov-primary-container:           #004E66;
+  --ov-on-primary-container:        #BDEAFF;
+
+  --ov-secondary:                   #C6C7D0;
+  --ov-secondary-dim:               #AAABB4;
+  --ov-on-secondary:                #30313A;
+  --ov-secondary-container:         #474852;
+  --ov-on-secondary-container:      #E2E1EC;
+
+  --ov-tertiary:                    #80D7BE;
+  --ov-tertiary-dim:                #64BBA3;
+  --ov-on-tertiary:                 #00382B;
+  --ov-tertiary-container:          #00513F;
+  --ov-on-tertiary-container:       #9CF3D9;
+
+  --ov-error:                       #FFB4AB;
+  --ov-error-dim:                   #E39A91;
+  --ov-on-error:                    #690005;
+  --ov-error-container:             #93000A;
+  --ov-on-error-container:          #FFDAD6;
+
+  --ov-background:                  #000000;
+  --ov-on-background:               #E0E3E6;
+  --ov-surface:                     #000000;
+  --ov-on-surface:                  #E0E3E6;
+  --ov-on-surface-variant:          #C0C8CE;
+
+  --ov-outline:                     #8A9298;
+  --ov-outline-variant:             #40484D;
+
+  --ov-surface-container-low:       #1A1C1E;
+  --ov-surface-container:           #2B2D30;
+  --ov-surface-container-high:      #3B3F42;
+
+  /* Heart-rate zones 1 to 5, light to hard. The watch app only. */
+  --ov-zone-1: #7FA7C9;
+  --ov-zone-2: #3F9A63;
+  --ov-zone-3: #D9B23A;
+  --ov-zone-4: #DE6C39;
+  --ov-zone-5: #C4453E;
+
+  /* The watch draws its own sleep stages, not the phone's. `deep` is 2.00:1 on
+     black and 1.32:1 on a card (docs/audit-3.md, V3). */
+  --ov-sleep-awake: #E8A54B;
+  --ov-sleep-rem:   #8FB4F2;
+  --ov-sleep-light: #6C5CD6;
+  --ov-sleep-deep:  #3B2F91;
 }

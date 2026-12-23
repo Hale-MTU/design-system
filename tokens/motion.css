@@ -1,14 +1,20 @@
 /* ============================================================================
    OpenVitals — Motion tokens
    ----------------------------------------------------------------------------
-   The durations are MEASURED from the app, not invented: an audit of every
-   animation duration in `ui/` found exactly four values in use —
-   120, 300, 550 and 1200. Naming them is what stops the fifth from being
-   whatever someone types that day.
+   The durations are the app's (ui/theme/DesignTokens.kt · Motion), measured,
+   not invented. Naming them is what stops the next one from being whatever
+   someone types that day.
 
-   Policy (from the visual foundations): motion is minimal and functional.
-   Press feedback and swipes, chart reveals when data arrives — no decorative
-   or looping animation, no scale/bounce.
+   Policy: motion is minimal and functional. Press feedback and swipes, chart
+   reveals when data arrives; no decorative animation, no scale/bounce.
+
+   LOOPS. Three things repeat, each because it says something, and each stops
+   under reduced motion:
+     - the edit-mode wiggle: this tile can be dragged (dashboard, log screen,
+       recording screen, metric sections, saved drinks)
+     - the loading skeleton's pulse: the chart is on its way
+     - the mindfulness timer: the session is running
+   Anything else that loops needs a reason of the same kind.
    ========================================================================= */
 
 :root {
@@ -21,9 +27,14 @@
   /* A chart drawing itself in when its data lands. */
   --ov-motion-reveal:   550ms;
 
-  /* The one slow mover: an ambient, single-run progress sweep. Anything this
-     long must be interruptible and must never loop. */
+  /* The slow mover: an ambient progress sweep, run once and interruptible. */
   --ov-motion-ambient: 1200ms;
+
+  /* One breath of a loading skeleton, each way. A loop. */
+  --ov-motion-skeleton-pulse: 1200ms;
+
+  /* Half a cycle of the edit-mode wiggle. A loop, only while edit mode is on. */
+  --ov-motion-edit-wiggle: 140ms;
 
   /* Material 3 curves. Standard for in-place changes; decelerate for things
      entering the screen. */
@@ -43,5 +54,7 @@
     --ov-motion-standard: 0ms;
     --ov-motion-reveal:   0ms;
     --ov-motion-ambient:  0ms;
+    --ov-motion-skeleton-pulse: 0ms;
+    --ov-motion-edit-wiggle:    0ms;
   }
 }

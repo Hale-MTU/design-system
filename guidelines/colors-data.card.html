@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Secondary data colors" subtitle="Vitals, nutrients and sleep stages — as shipped, contrast still open (audit-3, V2)" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--ov-background); font-family: var(--ov-font-sans); }
+  .grid { padding: 24px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 12px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .dot { width: 40px; height: 40px; border-radius: var(--ov-radius-full); }
+  .name { font: 500 11px/14px var(--ov-font-sans); color: var(--ov-on-surface); }
+  .hex  { font: 500 10px/13px var(--ov-font-mono); color: var(--ov-on-surface-variant); }
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<script>
+  const metrics = [
+    ['Oxygen','vitals-oxygen'],['Respiratory','vitals-respiratory'],['Temperature','vitals-temperature'],
+    ['VO₂ max','vitals-vo2'],['Glucose','vitals-glucose'],['Protein','nutrition-protein'],
+    ['Carbs','nutrition-carbs'],['Fat','nutrition-fat'],['Awake','sleep-awake'],
+    ['REM','sleep-rem'],['Light','sleep-light'],['Deep','sleep-deep'],
+  ];
+  const css = getComputedStyle(document.documentElement);
+  document.getElementById('g').innerHTML = metrics.map(([n,k]) => [n, css.getPropertyValue(`--ov-${k}`).trim()]).map(([n,c]) =>
+    `<div class="cell"><div class="dot" style="background:${c}"></div><div class="name">${n}</div><div class="hex">${c}</div></div>`
+  ).join('');
+</script>
+</body>
+</html>
