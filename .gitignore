@@ -1,1 +1,8 @@
 node_modules/
+# design-sync: build output, machine state and the target's address. The rest of .design-sync/ is committed.
+.ds-sync/
+ds-bundle/
+.design-sync/artifact.json
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

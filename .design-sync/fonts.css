@@ -1,0 +1,2 @@
+/* The wordmark face, which tokens/fonts.css leaves out. Without it --hale-font-wordmark falls back to Roboto. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap');

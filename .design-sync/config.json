@@ -1,0 +1,26 @@
+{
+  "pkg": "@hale/design-system",
+  "shape": "package",
+  "srcDir": "components",
+  "entry": "./dist/index.js",
+  "tsconfig": "tsconfig.json",
+  "extraEntries": [
+    "./.design-sync/styles.ts"
+  ],
+  "guidelinesGlob": [
+    "docs/accessibility.md",
+    "docs/iconography.md",
+    "docs/screen-rhythm.md",
+    "docs/components-map.md"
+  ],
+  "libOverrides": {
+    "dts.mjs": "prop types sit beside the components, not in types/",
+    "docs.mjs": "usage notes are <Name>.prompt.md, which upstream does not look for"
+  },
+  "overrides": {
+    "MetricLineChart": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
