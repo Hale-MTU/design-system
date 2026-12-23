@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x430" name="Navigation" subtitle="Top bar · date navigator · range selector · section header · bottom nav" -->
+<!-- @dsCard group="Components" viewport="700x430" name="Navigation" subtitle="Top bar · date navigator · range selector · section header · step bar" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,33 +17,26 @@
 <script src="../../_ds_bundle.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script type="text/babel">
-  const { TopBar, DateNavigator, TimeRangeSelector, SectionHeader, BottomNavBar } = window.OpenVitalsDesignSystem_626946;
+  const { TopBar, DateNavigator, TimeRangeSelector, SectionHeader, StepBar } = window.OpenVitalsDesignSystem_626946;
   function Demo() {
     const [range, setRange] = React.useState('Day');
-    const [tab, setTab] = React.useState('summary');
     return (
       <>
         <div className="panel">
-          <TopBar large title="OpenVitals" actions={[
-            { icon: 'self_improvement', label: 'Mindfulness' },
+          <TopBar title="OpenVitals" actions={[
             { icon: 'workspace_premium', label: 'Achievements' },
             { icon: 'settings', label: 'Settings' },
           ]} />
         </div>
         <div className="panel">
-          <TopBar title="Daily Readiness" onBack={() => {}} />
+          <TopBar title="Body energy" onBack={() => {}} />
         </div>
         <DateNavigator title="Today" subtitle="4 Jul 2026" canGoForward={false}
           onPrevious={() => {}} onOpenCalendar={() => {}} />
         <TimeRangeSelector value={range} onChange={setRange} />
         <SectionHeader text="Activities" trailing="chevron_right" onTrailingClick={() => {}} />
-        <div style={{ borderRadius: 'var(--ov-radius-md)', overflow: 'hidden' }}>
-          <BottomNavBar value={tab} onChange={setTab} items={[
-            { value: 'summary', label: 'Summary', icon: 'dashboard' },
-            { value: 'activity', label: 'Activity', icon: 'directions_run' },
-            { value: 'sleep', label: 'Sleep', icon: 'bedtime' },
-            { value: 'body', label: 'Body', icon: 'monitor_weight' },
-          ]} />
+        <div className="panel">
+          <StepBar onBack={() => {}} onNext={() => {}} />
         </div>
       </>
     );

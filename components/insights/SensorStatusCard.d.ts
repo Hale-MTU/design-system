@@ -10,6 +10,8 @@ export interface SensorStatusCardProps {
 }
 
 /**
+ * @deprecated Gone from the app's dashboard. Do not use it in new mocks.
+ *
  * Dashboard sensor/battery status row; accent follows battery level.
  *
  * @startingPoint section="Insights" subtitle="Sensor battery status row" viewport="700x72"

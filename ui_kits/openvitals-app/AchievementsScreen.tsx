@@ -1,15 +1,15 @@
 // AchievementsScreen — badge progress list.
-const { TopBar, Card, AchievementBadge } = window.OpenVitalsDesignSystem_626946;
+const { TopBar, Card, AchievementBadge, FilterChip } = window.OpenVitalsDesignSystem_626946;
 
 function AchievementsScreen({ nav }: ScreenProps) {
   const [filter, setFilter] = React.useState('All');
   const filters = ['All', 'Steps', 'Distance', 'Floors'];
   const badges = [
-    { icon: 'directions_walk', name: 'High Tops', requirement: 'Walk 20,000 steps in a day', current: '19,576', target: '20,000', progress: 0.98, unlocked: false, status: 'Almost there', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
-    { icon: 'directions_walk', name: 'Sneakers', requirement: 'Walk 10,000 steps in a day', current: '19,576', target: '10,000', progress: 1, unlocked: true, status: 'Achieved 28 Jun', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
-    { icon: 'straighten', name: 'Marathon', requirement: 'Walk 26 mi in total', current: '41.2 mi', target: '26 mi', progress: 1, unlocked: true, status: 'Achieved 2 Jul', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
-    { icon: 'straighten', name: 'London Underground', requirement: 'Walk 250 mi in total', current: '41.2 mi', target: '250 mi', progress: 0.16, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
-    { icon: 'stairs', name: 'Skyscraper', requirement: 'Climb 100 floors in a day', current: '62', target: '100', progress: 0.62, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-floors)', cat: 'Floors' },
+    { icon: 'directions_walk', name: 'High Tops', requirement: 'Walk 20,000 steps in a day', current: '18,400', target: '20,000', progress: 0.92, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
+    { icon: 'directions_walk', name: 'Sneakers', requirement: 'Walk 10,000 steps in a day', current: '18,400', target: '10,000', progress: 1, unlocked: true, status: 'Unlocked 14 May', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
+    { icon: 'straighten', name: 'Marathon', requirement: 'Walk 26 mi in total', current: '34.5 mi', target: '26 mi', progress: 1, unlocked: true, status: 'Unlocked 8 Jun', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
+    { icon: 'straighten', name: 'London Underground', requirement: 'Walk 250 mi in total', current: '34.5 mi', target: '250 mi', progress: 0.14, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
+    { icon: 'stairs', name: 'Skyscraper', requirement: 'Climb 100 floors in a day', current: '48', target: '100', progress: 0.48, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-floors)', cat: 'Floors' },
   ];
   const shown = badges.filter((b) => filter === 'All' || b.cat === filter);
   const unlocked = badges.filter((b) => b.unlocked).length;
@@ -35,18 +35,8 @@ function AchievementsScreen({ nav }: ScreenProps) {
           </div>
         </Card>
 
-        <div style={{ display: 'flex', gap: 8, margin: '14px 0 6px', flexWrap: 'wrap' }}>
-          {filters.map((f) => {
-            const sel = f === filter;
-            return (
-              <button key={f} onClick={() => setFilter(f)}
-                style={{ padding: '7px 14px', borderRadius: 999, cursor: 'pointer',
-                  border: `1px solid ${sel ? 'transparent' : 'var(--ov-outline-variant)'}`,
-                  background: sel ? 'var(--ov-secondary-container)' : 'transparent',
-                  color: sel ? 'var(--ov-on-secondary-container)' : 'var(--ov-on-surface-variant)',
-                  font: 'var(--ov-weight-medium) var(--ov-label-lg-size)/1 var(--ov-font-sans)' }}>{f}</button>
-            );
-          })}
+        <div style={{ display: 'flex', gap: 8, margin: '8px 0 0', flexWrap: 'wrap' }}>
+          {filters.map((f) => <FilterChip key={f} selected={f === filter} onClick={() => setFilter(f)}>{f}</FilterChip>)}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8 }}>

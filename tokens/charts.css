@@ -30,12 +30,18 @@
   --ov-chart-track: var(--ov-surface-container-highest);
 
   /* A heatmap cell for a day with NO reading — which is not the same as a day
-     with a reading of zero, and must not look like one. */
-  --ov-chart-empty-track: color-mix(in srgb, var(--ov-surface-container-highest) 50%, transparent);
+     with a reading of zero, and must not look like one. 65% is what the heatmap
+     draws; the app's own `ChartTokens.emptyTrack` says 50% and nothing uses it. */
+  --ov-chart-empty-track: color-mix(in srgb, var(--ov-surface-container-highest) 65%, transparent);
+
+  /* A heatmap cell outside the period on show. */
+  --ov-chart-outside-track: color-mix(in srgb, var(--ov-surface-container-highest) 35%, transparent);
 
   --ov-chart-crosshair: color-mix(in srgb, var(--ov-on-surface-variant) 40%, transparent);
 
-  /* Tooltips invert against the surface (Material `inverseSurface`). */
+  /* Tooltips invert against the surface (Material `inverseSurface`). The app's
+     static schemes never set that role, so its tooltips and snackbars draw
+     Material's stock purple-grey instead of this (docs/audit-3.md, V5). */
   --ov-chart-tooltip-surface: var(--ov-on-surface);
   --ov-chart-on-tooltip-surface: var(--ov-surface);
 
@@ -49,9 +55,13 @@
                                       a coloured line reads as a separate object
                                       sitting BEHIND the chart; a tinted one
                                       reads as part of it. */
-  --ov-chart-area-fill-alpha: 12%; /* the flat wash under a line (legend swatch,
-                                      heatmap cell). Line charts themselves fade
-                                      this to nothing at the baseline. */
+  --ov-chart-area-fill-alpha: 26%; /* the wash under a line, at the top of the
+                                      plot; it fades to nothing at the baseline. */
+  --ov-chart-band-alpha:      16%; /* a min-max band behind a line, and the slot
+                                      of the selected bar. */
+  --ov-chart-bar-alpha:       85%; /* a bar. */
+  --ov-chart-heatmap-min-alpha: 40%; /* the faintest heatmap cell WITH a reading;
+                                      cells run from here to 100% by value. */
   --ov-chart-baseline-alpha:  22%; /* the line a chart sits ON — heavier than a
                                       grid line, lighter than the trace. */
 
@@ -85,8 +95,11 @@
   --ov-sleep-lane-label-height: 28px;
   --ov-sleep-lane-track-height: 26px;
 
-  /* Strokes and marks. */
-  --ov-chart-line-stroke:   3px;
+  /* Strokes and marks. A line chart draws at `trace`: the app names 3dp
+     `lineStroke` but no chart reads it. */
+  --ov-chart-line-stroke:   2px;
+  --ov-chart-sparkline-stroke: 4px;
+  --ov-chart-sparkline-point-radius: 3px;
   --ov-chart-trace-stroke:  2px;
   --ov-chart-point-radius:  3.5px;
 

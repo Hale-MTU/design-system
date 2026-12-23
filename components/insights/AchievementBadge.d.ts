@@ -11,7 +11,7 @@ export interface AchievementBadgeProps {
   /** 0..1 progress toward the badge. */
   progress?: number;
   unlocked?: boolean;
-  /** Status label, e.g. "Achieved 2 Jul" or "Locked". */
+  /** Status label, e.g. "Unlocked 8 Jun" or "Locked". */
   status?: string;
   /** Category accent — steps green, distance blue, floors amber, elevation. */
   accentColor?: string;

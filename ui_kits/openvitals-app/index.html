@@ -1,4 +1,4 @@
-<!-- @dsCard group="OpenVitals App" viewport="440x760" name="OpenVitals app" subtitle="Interactive click-through — dashboard, readiness, settings, beverage, activity" -->
+<!-- @dsCard group="OpenVitals App" viewport="440x760" name="OpenVitals app" subtitle="Interactive click-through — dashboard, metric detail, body energy, settings, logging, recording" -->
 <!-- @startingPoint section="Screens" subtitle="OpenVitals mobile app — dashboard + detail flows" viewport="440x900" -->
 <!DOCTYPE html>
 <html lang="en">
@@ -49,7 +49,8 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <!-- Babel's default presets (react, env) plus typescript, which strips the screens' types. -->
 <script type="text/babel" data-presets="react,env,typescript" src="DashboardScreen.tsx"></script>
-<script type="text/babel" data-presets="react,env,typescript" src="DailyReadinessScreen.tsx"></script>
+<script type="text/babel" data-presets="react,env,typescript" src="MetricDetailScreen.tsx"></script>
+<script type="text/babel" data-presets="react,env,typescript" src="LogScreen.tsx"></script>
 <script type="text/babel" data-presets="react,env,typescript" src="SettingsScreen.tsx"></script>
 <script type="text/babel" data-presets="react,env,typescript" src="BeverageScreen.tsx"></script>
 <script type="text/babel" data-presets="react,env,typescript" src="ActivityDetailScreen.tsx"></script>
@@ -59,7 +60,9 @@
 <script type="text/babel" data-presets="react,env,typescript" src="AchievementsScreen.tsx"></script>
 <script type="text/babel" data-presets="react,env,typescript" src="DeviceSyncScreen.tsx"></script>
 <script type="text/babel" data-presets="react">
-  const { BottomNavBar } = window.OpenVitalsDesignSystem_626946;
+  // ?theme=dark|amoled|warm|outdoor previews a theme; ?screen=steps opens on a screen.
+  const query = new URLSearchParams(location.search);
+  if (query.get('theme')) document.querySelector('.phone').dataset.theme = query.get('theme');
   class Boundary extends React.Component {
     constructor(p) { super(p); this.state = { err: null }; }
     static getDerivedStateFromError(err) { return { err }; }
@@ -73,15 +76,14 @@
       return this.props.children;
     }
   }
-  const TAB_ROUTE = { summary: 'dashboard', activity: 'activity', sleep: 'readiness', body: 'bodyenergy' };
-  const ROUTE_TAB = { dashboard: 'summary', activity: 'activity', recording: 'activity', readiness: 'sleep', bodyenergy: 'body' };
   function App() {
-    const [route, setRoute] = React.useState('dashboard');
+    const [route, setRoute] = React.useState(query.get('screen') || 'dashboard');
     const scrollRef = React.useRef(null);
     const nav = (r) => { setRoute(r); if (scrollRef.current) scrollRef.current.scrollTop = 0; };
     const map = {
       dashboard: window.DashboardScreen,
-      readiness: window.DailyReadinessScreen,
+      steps: window.MetricDetailScreen,
+      log: window.LogScreen,
       settings: window.SettingsScreen,
       beverage: window.BeverageScreen,
       activity: window.ActivityDetailScreen,
@@ -92,21 +94,10 @@
       devicesync: window.DeviceSyncScreen,
     };
     const Screen = map[route] || window.DashboardScreen;
-    const hideNav = route === 'recording';
     return (
-      <React.Fragment>
-        <div ref={scrollRef} className="screen" style={{ flex: 1, minHeight: 0 }}>
-          <Boundary routeKey={route}><Screen nav={nav} /></Boundary>
-        </div>
-        {hideNav || !BottomNavBar ? null : (
-          <BottomNavBar value={ROUTE_TAB[route] || ''} onChange={(t) => nav(TAB_ROUTE[t])} items={[
-            { value: 'summary', label: 'Summary', icon: 'dashboard' },
-            { value: 'activity', label: 'Activity', icon: 'directions_run' },
-            { value: 'sleep', label: 'Sleep', icon: 'bedtime' },
-            { value: 'body', label: 'Body', icon: 'monitor_weight' },
-          ]} />
-        )}
-      </React.Fragment>
+      <div ref={scrollRef} className="screen" style={{ flex: 1, minHeight: 0 }}>
+        <Boundary routeKey={route}><Screen nav={nav} /></Boundary>
+      </div>
     );
   }
   ReactDOM.createRoot(document.getElementById('app')).render(<App />);

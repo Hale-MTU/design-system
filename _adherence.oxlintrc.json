@@ -53,8 +53,8 @@
         "message": "<AchievementBadge> doesn't accept that prop. Declared props: icon, name, requirement, current, target, progress, unlocked, status, accentColor, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='BottomNavItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|icon|key|ref|className|style|children)$/]",
-        "message": "<BottomNavItem> doesn't accept that prop. Declared props: value, label, icon."
+        "selector": "JSXOpeningElement[name.name='BottomNavBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|value|onChange|style|key|ref|className|style|children)$/]",
+        "message": "<BottomNavBar> doesn't accept that prop. Declared props: items, value, onChange, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|icon|iconPosition|disabled|fullWidth|onClick|style|key|ref|className|style|children)$/]",
@@ -97,6 +97,10 @@
         "message": "<CrossMetricInsightCard> direction must be one of 'positive' | 'negative' | 'flat'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='DailyGoalCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:goal|unit|icon|accentColor|progress|balance|behind|onDecrease|onIncrease|style|key|ref|className|style|children)$/]",
+        "message": "<DailyGoalCard> doesn't accept that prop. Declared props: goal, unit, icon, accentColor, progress, balance, behind, onDecrease, onIncrease, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='DataConfidenceCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:level|coverage|samples|source|valueKind|warnings|accentColor|style|key|ref|className|style|children)$/]",
         "message": "<DataConfidenceCard> doesn't accept that prop. Declared props: level, coverage, samples, source, valueKind, warnings, accentColor, style."
       },
@@ -113,6 +117,18 @@
         "message": "<DetailRow> doesn't accept that prop. Declared props: label, value, style."
       },
       {
+        "selector": "JSXOpeningElement[name.name='Dialog'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|children|confirmLabel|onConfirm|dismissLabel|onDismiss|destructive|style|key|ref|className|style|children)$/]",
+        "message": "<Dialog> doesn't accept that prop. Declared props: title, children, confirmLabel, onConfirm, dismissLabel, onDismiss, destructive, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute > JSXIdentifier[name!=/^(?:message|icon|detail|style|key|ref|className|style|children)$/]",
+        "message": "<EmptyState> doesn't accept that prop. Declared props: message, icon, detail, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FilterChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|selected|onClick|icon|disabled|style|key|ref|className|style|children)$/]",
+        "message": "<FilterChip> doesn't accept that prop. Declared props: children, selected, onClick, icon, disabled, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|color|weight|fill|style|key|ref|className|style|children)$/]",
         "message": "<Icon> doesn't accept that prop. Declared props: name, size, color, weight, fill, style."
       },
@@ -125,36 +141,48 @@
         "message": "<IconButton> variant must be one of 'plain' | 'surface'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='MetricBarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|labels|accentColor|height|highlightIndex|max|style|key|ref|className|style|children)$/]",
-        "message": "<MetricBarChart> doesn't accept that prop. Declared props: data, labels, accentColor, height, highlightIndex, max, style."
+        "selector": "JSXOpeningElement[name.name='InsightStatCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|unit|icon|accentColor|caption|style|key|ref|className|style|children)$/]",
+        "message": "<InsightStatCard> doesn't accept that prop. Declared props: title, value, unit, icon, accentColor, caption, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MetricBarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|labels|valueLabels|accentColor|height|highlightIndex|max|label|style|key|ref|className|style|children)$/]",
+        "message": "<MetricBarChart> doesn't accept that prop. Declared props: data, labels, valueLabels, accentColor, height, highlightIndex, max, label, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='MetricCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|unit|icon|accentColor|subtitle|source|onClick|style|key|ref|className|style|children)$/]",
         "message": "<MetricCard> doesn't accept that prop. Declared props: title, value, unit, icon, accentColor, subtitle, source, onClick, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='MetricLineChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|accentColor|height|min|max|yTicks|showArea|showDots|style|key|ref|className|style|children)$/]",
-        "message": "<MetricLineChart> doesn't accept that prop. Declared props: data, accentColor, height, min, max, yTicks, showArea, showDots, style."
+        "selector": "JSXOpeningElement[name.name='MetricLineChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|accentColor|height|min|max|yTicks|showArea|showDots|label|style|key|ref|className|style|children)$/]",
+        "message": "<MetricLineChart> doesn't accept that prop. Declared props: data, accentColor, height, min, max, yTicks, showArea, showDots, label, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='MetricStatCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|unit|icon|accentColor|subtitle|progress|onClick|style|key|ref|className|style|children)$/]",
-        "message": "<MetricStatCard> doesn't accept that prop. Declared props: title, value, unit, icon, accentColor, subtitle, progress, onClick, style."
+        "selector": "JSXOpeningElement[name.name='MetricStatCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|unit|icon|accentColor|subtitle|message|showTitle|progress|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<MetricStatCard> doesn't accept that prop. Declared props: title, value, unit, icon, accentColor, subtitle, message, showTitle, progress, onClick, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='PeriodHeatmap'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|summary|values|startWeekday|accentColor|style|key|ref|className|style|children)$/]",
-        "message": "<PeriodHeatmap> doesn't accept that prop. Declared props: title, summary, values, startWeekday, accentColor, style."
+        "selector": "JSXOpeningElement[name.name='PeriodHeatmap'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|summary|values|goal|startWeekday|accentColor|style|key|ref|className|style|children)$/]",
+        "message": "<PeriodHeatmap> doesn't accept that prop. Declared props: title, summary, values, goal, startWeekday, accentColor, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PermissionCallout'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|body|actionLabel|onGrant|onDismiss|style|key|ref|className|style|children)$/]",
+        "message": "<PermissionCallout> doesn't accept that prop. Declared props: title, body, actionLabel, onGrant, onDismiss, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='RadioGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:options|value|onChange|disabled|style|key|ref|className|style|children)$/]",
         "message": "<RadioGroup> doesn't accept that prop. Declared props: options, value, onChange, disabled, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='ReadinessBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|confidence|score|scoreLabel|headline|body|accentColor|children|style|key|ref|className|style|children)$/]",
-        "message": "<ReadinessBanner> doesn't accept that prop. Declared props: icon, title, confidence, score, scoreLabel, headline, body, accentColor, children, style."
+        "selector": "JSXOpeningElement[name.name='ReadinessBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|confidence|score|scoreLabel|headline|body|explanation|accentColor|children|style|key|ref|className|style|children)$/]",
+        "message": "<ReadinessBanner> doesn't accept that prop. Declared props: icon, title, confidence, score, scoreLabel, headline, body, explanation, accentColor, children, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='SectionHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:text|trailing|onTrailingClick|style|key|ref|className|style|children)$/]",
         "message": "<SectionHeader> doesn't accept that prop. Declared props: text, trailing, onTrailingClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SegmentedButtons'] > JSXAttribute > JSXIdentifier[name!=/^(?:options|value|onChange|label|style|key|ref|className|style|children)$/]",
+        "message": "<SegmentedButtons> doesn't accept that prop. Declared props: options, value, onChange, label, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|options|label|disabled|style|key|ref|className|style|children)$/]",
@@ -173,8 +201,12 @@
         "message": "<Slider> doesn't accept that prop. Declared props: value, min, max, step, onChange, disabled, accentColor, valueLabel, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Sparkline'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|accentColor|width|height|strokeWidth|style|key|ref|className|style|children)$/]",
-        "message": "<Sparkline> doesn't accept that prop. Declared props: data, accentColor, width, height, strokeWidth, style."
+        "selector": "JSXOpeningElement[name.name='Sparkline'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|accentColor|width|height|strokeWidth|label|style|key|ref|className|style|children)$/]",
+        "message": "<Sparkline> doesn't accept that prop. Declared props: data, accentColor, width, height, strokeWidth, label, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StepBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:nextLabel|onNext|backLabel|onBack|style|key|ref|className|style|children)$/]",
+        "message": "<StepBar> doesn't accept that prop. Declared props: nextLabel, onNext, backLabel, onBack, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='SummaryRingCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|subtitle|progress|accentColor|size|onClick|style|key|ref|className|style|children)$/]",
@@ -185,6 +217,10 @@
         "message": "<Switch> doesn't accept that prop. Declared props: checked, onChange, disabled, label, style."
       },
       {
+        "selector": "JSXOpeningElement[name.name='SwitchRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|body|checked|onChange|disabled|style|key|ref|className|style|children)$/]",
+        "message": "<SwitchRow> doesn't accept that prop. Declared props: title, body, checked, onChange, disabled, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|label|placeholder|type|disabled|leadingIcon|suffix|style|key|ref|className|style|children)$/]",
         "message": "<TextField> doesn't accept that prop. Declared props: value, onChange, label, placeholder, type, disabled, leadingIcon, suffix, style."
       },
@@ -193,8 +229,8 @@
         "message": "<TimeRangeSelector> doesn't accept that prop. Declared props: options, value, onChange, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='TopBarAction'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|label|onClick|key|ref|className|style|children)$/]",
-        "message": "<TopBarAction> doesn't accept that prop. Declared props: icon, label, onClick."
+        "selector": "JSXOpeningElement[name.name='TopBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|onBack|actions|style|key|ref|className|style|children)$/]",
+        "message": "<TopBar> doesn't accept that prop. Declared props: title, onBack, actions, style."
       }
     ]
   },
@@ -216,7 +252,7 @@
       "AchievementBadge": {
         "replaces": []
       },
-      "BottomNavItem": {
+      "BottomNavBar": {
         "replaces": []
       },
       "Button": {
@@ -231,6 +267,9 @@
       "CrossMetricInsightCard": {
         "replaces": []
       },
+      "DailyGoalCard": {
+        "replaces": []
+      },
       "DataConfidenceCard": {
         "replaces": []
       },
@@ -240,10 +279,22 @@
       "DetailRow": {
         "replaces": []
       },
+      "Dialog": {
+        "replaces": []
+      },
+      "EmptyState": {
+        "replaces": []
+      },
+      "FilterChip": {
+        "replaces": []
+      },
       "Icon": {
         "replaces": []
       },
       "IconButton": {
+        "replaces": []
+      },
+      "InsightStatCard": {
         "replaces": []
       },
       "MetricBarChart": {
@@ -261,6 +312,9 @@
       "PeriodHeatmap": {
         "replaces": []
       },
+      "PermissionCallout": {
+        "replaces": []
+      },
       "RadioGroup": {
         "replaces": []
       },
@@ -268,6 +322,9 @@
         "replaces": []
       },
       "SectionHeader": {
+        "replaces": []
+      },
+      "SegmentedButtons": {
         "replaces": []
       },
       "Select": {
@@ -285,10 +342,16 @@
       "Sparkline": {
         "replaces": []
       },
+      "StepBar": {
+        "replaces": []
+      },
       "SummaryRingCard": {
         "replaces": []
       },
       "Switch": {
+        "replaces": []
+      },
+      "SwitchRow": {
         "replaces": []
       },
       "TextField": {
@@ -297,11 +360,13 @@
       "TimeRangeSelector": {
         "replaces": []
       },
-      "TopBarAction": {
+      "TopBar": {
         "replaces": []
       }
     },
     "tokens": [
+      "--ov-accent-tint-card",
+      "--ov-accent-tint-chip",
       "--ov-action-row-height",
       "--ov-background",
       "--ov-body-lg-line",
@@ -323,12 +388,15 @@
       "--ov-chart-area-fill-alpha",
       "--ov-chart-axis",
       "--ov-chart-axis-gap",
+      "--ov-chart-band-alpha",
+      "--ov-chart-bar-alpha",
       "--ov-chart-bar-radius-max",
       "--ov-chart-bar-row-height",
       "--ov-chart-baseline-alpha",
       "--ov-chart-crosshair",
       "--ov-chart-empty-track",
       "--ov-chart-grid-alpha",
+      "--ov-chart-heatmap-min-alpha",
       "--ov-chart-height-body-energy",
       "--ov-chart-height-day",
       "--ov-chart-height-influence-strip",
@@ -338,21 +406,36 @@
       "--ov-chart-height-session",
       "--ov-chart-line-stroke",
       "--ov-chart-on-tooltip-surface",
+      "--ov-chart-outside-track",
       "--ov-chart-plot-inset",
       "--ov-chart-point-radius",
       "--ov-chart-right-axis-width",
+      "--ov-chart-sparkline-point-radius",
+      "--ov-chart-sparkline-stroke",
       "--ov-chart-tooltip-surface",
       "--ov-chart-trace-stroke",
       "--ov-chart-track",
       "--ov-chart-y-axis-width",
+      "--ov-display-md-line",
+      "--ov-display-md-size",
+      "--ov-display-md-weight",
+      "--ov-display-sm-line",
+      "--ov-display-sm-size",
+      "--ov-display-sm-weight",
       "--ov-easing-decelerate",
       "--ov-easing-standard",
       "--ov-elevation-0",
       "--ov-elevation-1",
       "--ov-elevation-2",
       "--ov-elevation-3",
+      "--ov-emphasis-disabled",
+      "--ov-emphasis-fill",
+      "--ov-emphasis-strong",
+      "--ov-emphasis-subtle",
+      "--ov-emphasis-wash",
       "--ov-error",
       "--ov-error-container",
+      "--ov-error-dim",
       "--ov-font-mono",
       "--ov-font-sans",
       "--ov-headline-lg-line",
@@ -381,11 +464,16 @@
       "--ov-metric-body-fat",
       "--ov-metric-calories",
       "--ov-metric-cycle",
+      "--ov-metric-cycle-follicular",
+      "--ov-metric-cycle-luteal",
+      "--ov-metric-cycle-menstrual",
+      "--ov-metric-cycle-ovulatory",
       "--ov-metric-distance",
       "--ov-metric-elevation",
       "--ov-metric-floors",
       "--ov-metric-heart",
       "--ov-metric-hydration",
+      "--ov-metric-medical",
       "--ov-metric-mindfulness",
       "--ov-metric-nutrition",
       "--ov-metric-sleep",
@@ -398,10 +486,15 @@
       "--ov-metric-workout",
       "--ov-min-touch-target",
       "--ov-motion-ambient",
+      "--ov-motion-edit-wiggle",
       "--ov-motion-press",
       "--ov-motion-reveal",
+      "--ov-motion-skeleton-pulse",
       "--ov-motion-standard",
       "--ov-nav-bar-height",
+      "--ov-nutrition-carbs",
+      "--ov-nutrition-fat",
+      "--ov-nutrition-protein",
       "--ov-on-background",
       "--ov-on-error",
       "--ov-on-error-container",
@@ -417,6 +510,7 @@
       "--ov-outline-variant",
       "--ov-primary",
       "--ov-primary-container",
+      "--ov-primary-dim",
       "--ov-radius-full",
       "--ov-radius-lg",
       "--ov-radius-md",
@@ -429,10 +523,19 @@
       "--ov-screen-gutter",
       "--ov-secondary",
       "--ov-secondary-container",
+      "--ov-secondary-dim",
       "--ov-section-gap",
+      "--ov-sleep-awake",
+      "--ov-sleep-awake-in-bed",
+      "--ov-sleep-deep",
       "--ov-sleep-lane-height",
       "--ov-sleep-lane-label-height",
       "--ov-sleep-lane-track-height",
+      "--ov-sleep-light",
+      "--ov-sleep-out-of-bed",
+      "--ov-sleep-rem",
+      "--ov-sleep-sleeping",
+      "--ov-sleep-unknown",
       "--ov-space-1",
       "--ov-space-10",
       "--ov-space-12",
@@ -451,6 +554,7 @@
       "--ov-surface-variant",
       "--ov-tertiary",
       "--ov-tertiary-container",
+      "--ov-tertiary-dim",
       "--ov-title-lg-line",
       "--ov-title-lg-size",
       "--ov-title-lg-weight",
@@ -463,10 +567,20 @@
       "--ov-title-sm-tracking",
       "--ov-title-sm-weight",
       "--ov-top-bar-height",
+      "--ov-vitals-glucose",
+      "--ov-vitals-oxygen",
+      "--ov-vitals-respiratory",
+      "--ov-vitals-temperature",
+      "--ov-vitals-vo2",
       "--ov-weight-bold",
       "--ov-weight-medium",
       "--ov-weight-regular",
-      "--ov-weight-semibold"
+      "--ov-weight-semibold",
+      "--ov-zone-1",
+      "--ov-zone-2",
+      "--ov-zone-3",
+      "--ov-zone-4",
+      "--ov-zone-5"
     ],
     "tokenKinds": {
       "--ov-brand-blue": "color",
@@ -633,7 +747,58 @@
       "--ov-title-sm-tracking": "font",
       "--ov-body-lg-tracking": "font",
       "--ov-body-md-tracking": "font",
-      "--ov-body-sm-tracking": "font"
+      "--ov-body-sm-tracking": "font",
+      "--ov-metric-cycle-menstrual": "color",
+      "--ov-metric-cycle-follicular": "color",
+      "--ov-metric-cycle-ovulatory": "color",
+      "--ov-metric-cycle-luteal": "color",
+      "--ov-metric-medical": "color",
+      "--ov-vitals-oxygen": "color",
+      "--ov-vitals-respiratory": "color",
+      "--ov-vitals-temperature": "color",
+      "--ov-vitals-vo2": "color",
+      "--ov-vitals-glucose": "color",
+      "--ov-nutrition-protein": "color",
+      "--ov-nutrition-carbs": "color",
+      "--ov-nutrition-fat": "color",
+      "--ov-sleep-awake": "color",
+      "--ov-sleep-rem": "color",
+      "--ov-sleep-light": "color",
+      "--ov-sleep-deep": "color",
+      "--ov-sleep-awake-in-bed": "color",
+      "--ov-sleep-sleeping": "color",
+      "--ov-sleep-out-of-bed": "color",
+      "--ov-sleep-unknown": "color",
+      "--ov-emphasis-wash": "opacity",
+      "--ov-emphasis-subtle": "opacity",
+      "--ov-emphasis-disabled": "opacity",
+      "--ov-emphasis-fill": "opacity",
+      "--ov-emphasis-strong": "opacity",
+      "--ov-accent-tint-card": "opacity",
+      "--ov-accent-tint-chip": "opacity",
+      "--ov-primary-dim": "color",
+      "--ov-secondary-dim": "color",
+      "--ov-tertiary-dim": "color",
+      "--ov-error-dim": "color",
+      "--ov-zone-1": "color",
+      "--ov-zone-2": "color",
+      "--ov-zone-3": "color",
+      "--ov-zone-4": "color",
+      "--ov-zone-5": "color",
+      "--ov-chart-outside-track": "color",
+      "--ov-chart-band-alpha": "opacity",
+      "--ov-chart-bar-alpha": "opacity",
+      "--ov-chart-heatmap-min-alpha": "opacity",
+      "--ov-chart-sparkline-stroke": "spacing",
+      "--ov-chart-sparkline-point-radius": "radius",
+      "--ov-motion-skeleton-pulse": "duration",
+      "--ov-motion-edit-wiggle": "duration",
+      "--ov-display-md-size": "font",
+      "--ov-display-md-line": "font",
+      "--ov-display-md-weight": "font",
+      "--ov-display-sm-size": "font",
+      "--ov-display-sm-line": "font",
+      "--ov-display-sm-weight": "font"
     },
     "fontFamilies": [
       "Material Symbols Outlined",

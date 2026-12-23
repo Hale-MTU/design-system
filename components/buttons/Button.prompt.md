@@ -3,8 +3,8 @@
 ```jsx
 <Button variant="filled" icon="directions_run">Start</Button>
 <Button variant="tonal" icon="add">Log</Button>
-<Button variant="outlined">Manage data sources</Button>
-<Button variant="text">Cancel</Button>
+<Button variant="outlined">Choose another method</Button>
+<Button variant="text" icon="info">Manage data sources</Button>
 ```
 
-Variants: `filled` (primary, brand color), `tonal` (secondary-container), `outlined`, `text`. Sizes: `small` (36) · `medium` (40) · `large` (48, used for dashboard quick actions). Pass `icon` (Material Symbols Outlined name) for a leading glyph; `fullWidth` to fill its container.
+Variants: `filled` (primary, brand color), `tonal` (secondary-container), `outlined` (label in on-surface-variant, so it stays quieter than the filled one), `text` (label in primary). Sizes: `small` (36) · `medium` (40) · `large` (48, used for dashboard quick actions). Pass `icon` (Material Symbols Outlined name) for a leading glyph; `fullWidth` to fill its container.

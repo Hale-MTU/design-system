@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x400" name="Cards" subtitle="Summary ring · metric stat · metric · base surface" -->
+<!-- @dsCard group="Components" viewport="700x880" name="Cards" subtitle="Summary ring · metric stat · metric · statistic · daily goal" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,24 +16,33 @@
 <script src="../../_ds_bundle.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script type="text/babel">
-  const { SummaryRingCard, MetricStatCard, MetricCard } = window.OpenVitalsDesignSystem_626946;
+  const { SummaryRingCard, MetricStatCard, MetricCard, InsightStatCard, DailyGoalCard } = window.OpenVitalsDesignSystem_626946;
   function Demo() {
     return (
       <>
-        <SummaryRingCard title="Steps" value="19,576" subtitle="steps of 8,000"
+        <SummaryRingCard title="Steps" value="10,097" subtitle="steps of 8,000"
           progress={1} accentColor="var(--ov-metric-steps)" />
-        <SummaryRingCard title="Weekly cardio" value="100%" subtitle="802 of 25"
-          progress={1} accentColor="var(--ov-metric-workout)" />
-        <MetricStatCard title="Distance" value="18.6" unit="km"
+        <SummaryRingCard title="Weekly cardio" value="62%" subtitle="93 of 150"
+          progress={0.62} accentColor="var(--ov-metric-workout)" />
+        <MetricStatCard title="Distance" value="8.2" unit="km"
           icon="straighten" accentColor="var(--ov-metric-distance)" progress={0.9} />
-        <MetricStatCard title="Total calories" value="3,178" unit="kcal"
+        <MetricStatCard title="Total calories" value="2,140" unit="kcal"
           icon="local_fire_department" accentColor="var(--ov-metric-calories)" progress={0.8} />
-        <MetricStatCard title="Active calories" value="837" unit="kcal"
+        <MetricStatCard title="Active calories" value="352" unit="kcal"
           icon="local_fire_department" accentColor="var(--ov-metric-active-calories)" progress={0.7} />
-        <MetricStatCard title="Sleep" value="5h 15m" subtitle="74 · Fair"
-          icon="bedtime" accentColor="var(--ov-metric-sleep)" progress={0.5} />
-        <MetricCard title="Body Energy" value="83" icon="battery_charging_full"
-          accentColor="var(--ov-metric-workout)" subtitle="Estimated by OpenVitals"
+        <MetricStatCard title="Sleep" showTitle={false} value="6h 56m" subtitle="84 • Good"
+          icon="bed" accentColor="var(--ov-metric-sleep)" progress={0.5} />
+        <MetricStatCard title="Weight" message="No data"
+          icon="monitor_weight" accentColor="var(--ov-metric-weight)" />
+        <MetricStatCard title="Body energy" value="88"
+          icon="battery_charging_full" accentColor="var(--ov-metric-vitals)" />
+        <InsightStatCard title="Daily average" value="8,314" unit="steps" icon="show_chart" accentColor="var(--ov-metric-steps)" />
+        <InsightStatCard title="Goals met" value="4" unit="days" icon="check_circle" accentColor="var(--ov-metric-steps)" />
+        <DailyGoalCard goal="8,000" unit="steps" icon="directions_walk" accentColor="var(--ov-metric-steps)"
+          progress="4 of 7 tracked days met" balance="2,197 steps ahead" onDecrease={() => {}} onIncrease={() => {}}
+          style={{ gridColumn: '1 / -1' }} />
+        <MetricCard title="Body energy" value="88" icon="battery_charging_full"
+          accentColor="var(--ov-metric-vitals)" subtitle="Estimated by OpenVitals"
           style={{ gridColumn: '1 / -1' }} />
       </>
     );

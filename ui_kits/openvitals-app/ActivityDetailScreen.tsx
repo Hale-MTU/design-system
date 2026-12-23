@@ -3,11 +3,11 @@ const { TopBar, Card, DetailRow, AccentIconChip } = window.OpenVitalsDesignSyste
 
 function ActivityDetailScreen({ nav }: ScreenProps) {
   const metrics = [
-    ['Duration', '2h 46m'], ['Steps', '14,024'], ['Distance', '10.0 mi'],
-    ['Average pace', '16:43 min/mi'], ['Average speed', '3.6 mph'], ['Recorded speed', '4.5 mph'],
-    ['Average heart rate', '107 bpm'], ['Average power', 'Not available'], ['Step cadence', '79.3 rpm'],
-    ['Total calories burned', '833 kcal'], ['Active calories', '562 kcal'], ['Floors climbed', '0'],
-    ['Elevation gained', '276 ft'],
+    ['Duration', '1h 05m'], ['Steps', '7,350'], ['Distance', '3.4 mi'],
+    ['Average pace', '19:07 min/mi'], ['Average speed', '3.1 mph'], ['Recorded speed', '3.4 mph'],
+    ['Average heart rate', '98 bpm'], ['Average power', 'Not available'], ['Step cadence', '56.5 rpm'],
+    ['Total calories burned', '318 kcal'], ['Active calories', '240 kcal'], ['Floors climbed', '0'],
+    ['Elevation gained', '118 ft'],
   ];
   return (
     <div style={{ paddingBottom: 32 }}>
@@ -30,9 +30,9 @@ function ActivityDetailScreen({ nav }: ScreenProps) {
             </div>
           </div>
           <div style={{ marginTop: 14, font: 'var(--ov-weight-bold) var(--ov-headline-lg-size)/1 var(--ov-font-sans)',
-            color: 'var(--ov-metric-workout)', fontFeatureSettings: "'tnum'" }}>2h 46m</div>
+            color: 'var(--ov-metric-workout)', fontFeatureSettings: "'tnum'" }}>1h 05m</div>
           <div style={{ marginTop: 6, font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.4 var(--ov-font-sans)', color: 'var(--ov-on-surface-variant)' }}>
-            Jun 28, 2026, 10:33 AM – 1:20 PM</div>
+            Jun 28, 2026, 8:40 AM – 9:45 AM</div>
         </Card>
 
         <div style={{ marginTop: 12 }}>
@@ -48,7 +48,7 @@ function ActivityDetailScreen({ nav }: ScreenProps) {
           <Card variant="accent" accentColor="var(--ov-metric-heart)" padding={16}>
             <div style={{ font: 'var(--ov-weight-bold) var(--ov-title-md-size)/1.3 var(--ov-font-sans)', color: 'var(--ov-on-surface)', marginBottom: 12 }}>Heart rate</div>
             <div style={{ display: 'flex', gap: 12 }}>
-              {[['108 bpm', 'Avg'], ['68–140 bpm', 'Range'], ['1,566', 'Samples']].map(([v, l]) => (
+              {[['98 bpm', 'Avg'], ['74–121 bpm', 'Range'], ['780', 'Samples']].map(([v, l]) => (
                 <div key={l} style={{ flex: 1 }}>
                   <div style={{ font: 'var(--ov-weight-bold) var(--ov-title-lg-size)/1.1 var(--ov-font-sans)', color: 'var(--ov-metric-heart)' }}>{v}</div>
                   <div style={{ font: 'var(--ov-weight-medium) var(--ov-label-md-size)/1.3 var(--ov-font-sans)', color: 'var(--ov-on-surface-variant)' }}>{l}</div>

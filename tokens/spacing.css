@@ -1,7 +1,7 @@
 /* ============================================================================
    OpenVitals — Spacing (4dp Material grid) & component metrics
    Values used throughout the source: card padding 16, metric-tile padding 12,
-   dashboard action height ~48, icon-surface button 52, top-bar 64.
+   dashboard action height 48, icon-surface button 52, top bar 56.
    ========================================================================= */
 
 :root {
@@ -33,10 +33,8 @@
      40dp icon button, a 24dp glyph) as long as the hit area is padded out to
      this. App token: `LayoutMetrics.minTouchTarget`. */
   --ov-min-touch-target:    48px;
-  /* 56px, matching the shipped app. Flutter's AppBar keeps Material 2's
-     toolbar height even under M3; the 64px this token used to claim was the
-     M3 SPEC value, and the product has never drawn it. Compose sets
-     `expandedHeight = 56.dp` to match. */
+  /* 56px, matching the shipped app: the M3 spec says 64 and the product has never
+     drawn it. OpenVitals sets `expandedHeight = 56.dp`. */
   --ov-top-bar-height:      56px;
   --ov-nav-bar-height:      80px;
 }

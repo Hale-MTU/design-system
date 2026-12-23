@@ -16,7 +16,7 @@ export function RadioGroup({ options = [], value, onChange, disabled = false, st
         return (
           <label key={val} role="radio" aria-checked={selected}
             onClick={() => { if (!disabled && onChange) onChange(val); }}
-            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 0',
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 0', minHeight: 'var(--ov-min-touch-target)', boxSizing: 'border-box',
               cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.38 : 1 }}>
             <span aria-hidden="true" style={{
               width: 20, height: 20, flex: '0 0 auto', borderRadius: 999, boxSizing: 'border-box',

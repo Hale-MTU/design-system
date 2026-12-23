@@ -4,7 +4,8 @@ import type { MetricStatCardProps } from './MetricStatCard.d';
 /**
  * MetricStatCard — the small dashboard stat tile (Distance, Calories, Sleep…).
  * Layout from features/dashboard/components/MetricStatCard.kt:
- *  - 28px accent-tinted icon circle (16px glyph)
+ *  - 28px icon circle (16px accent glyph) on surface-container-highest; the circle
+ *    takes an accent tint in the AMOLED theme only
  *  - title (labelMedium, on-surface-variant) + value (titleMedium, semibold)
  *  - optional 3px accent progress underline pinned to the bottom edge.
  */
@@ -15,6 +16,8 @@ export function MetricStatCard({
   icon,
   accentColor = 'var(--ov-primary)',
   subtitle,
+  message,
+  showTitle = true,
   progress,
   onClick,
   style,
@@ -24,7 +27,9 @@ export function MetricStatCard({
   return (
     <div
       role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{
         position: 'relative',
         overflow: 'hidden',
@@ -46,7 +51,7 @@ export function MetricStatCard({
           width: 28,
           height: 28,
           borderRadius: 'var(--ov-radius-full)',
-          background: `color-mix(in srgb, ${accentColor} 16%, var(--ov-surface-container-highest))`,
+          background: `color-mix(in srgb, ${accentColor} var(--ov-accent-tint-chip), var(--ov-surface-container-highest))`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -57,21 +62,19 @@ export function MetricStatCard({
           aria-hidden="true">{icon}</span>
       </div>
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{
+        {showTitle ? <div style={{
           font: 'var(--ov-weight-medium) var(--ov-label-md-size)/var(--ov-label-md-line) var(--ov-font-sans)',
           color: 'var(--ov-on-surface-variant)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-        }}>{title}</div>
-        {/* title-md, measured off the SHIPPING app (16sp on a Pixel 6 Pro,
-            2026-08-04). assets/screens/01-dashboard.png shows 22px and is
-            STALE for this tile — when the screenshot and the running product
-            disagree, the product wins and the screenshot needs retaking. */}
+        }}>{title}</div> : null}
+        {/* title-md, measured on a Pixel 6 Pro. A message replaces the value and
+            is quieter: "Not set up", "No data". */}
         <div style={{
           font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/var(--ov-title-md-line) var(--ov-font-sans)',
-          color: 'var(--ov-on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          color: message ? 'var(--ov-on-surface-variant)' : 'var(--ov-on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
         }}>
-          {value}{unit ? <span style={{ fontWeight: 'var(--ov-weight-medium)' }}> {unit}</span> : null}
+          {message ?? value}{!message && unit ? <span style={{ fontWeight: 'var(--ov-weight-medium)' }}> {unit}</span> : null}
         </div>
-        {subtitle ? (
+        {subtitle && !message ? (
           <div style={{
             font: 'var(--ov-weight-medium) var(--ov-label-sm-size)/var(--ov-label-sm-line) var(--ov-font-sans)',
             color: 'var(--ov-on-surface-variant)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',

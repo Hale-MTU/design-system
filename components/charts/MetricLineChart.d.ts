@@ -5,6 +5,7 @@ export interface MetricLineChartProps {
   data: number[];
   /** Accent color — usually a --ov-metric-* token. */
   accentColor?: string;
+  /** Default 150, the app's line-chart height. */
   height?: number;
   min?: number;
   max?: number;
@@ -12,6 +13,8 @@ export interface MetricLineChartProps {
   yTicks?: number[];
   showArea?: boolean;
   showDots?: boolean;
+  /** What a screen reader says for the chart: "Steps, this week, 52,300". Always pass one. */
+  label?: string;
   style?: CSSProperties;
 }
 

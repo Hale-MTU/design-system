@@ -6,7 +6,8 @@ import type { AchievementBadgeProps } from './AchievementBadge.d';
  * AchievementsContent.kt · AchievementBadgeCard). A 48px accent icon badge
  * (accent at 20% when unlocked, 10% when locked), name + lock/check glyph,
  * requirement text, an 8px progress bar, and a current/target + status row.
- * Unlocked cards tint their whole surface with the accent at 12%.
+ * Unlocked cards tint their whole surface with the accent at 12%, in every theme:
+ * the one card that does.
  */
 export function AchievementBadge({
   icon = 'directions_walk',
@@ -16,7 +17,7 @@ export function AchievementBadge({
   target,
   progress = 0,
   unlocked = false,
-  status,                 // e.g. "Achieved 2 Jul" / "Locked"
+  status,                 // e.g. "Unlocked 8 Jun" / "Locked"
   accentColor = 'var(--ov-metric-steps)',
   style,
   ...rest
@@ -24,7 +25,7 @@ export function AchievementBadge({
   const frac = Math.max(0, Math.min(1, progress));
   return (
     <div style={{
-      background: unlocked ? `color-mix(in srgb, ${accentColor} 12%, var(--ov-surface-container))` : 'var(--ov-surface-container)',
+      background: unlocked ? `color-mix(in srgb, ${accentColor} 12%, var(--ov-surface))` : 'var(--ov-surface-container)',
       borderRadius: 'var(--ov-radius-md)',
       padding: 16,
       ...style,
@@ -57,7 +58,7 @@ export function AchievementBadge({
       <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         {current != null && target != null ? (
           <span style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) var(--ov-font-sans)',
-            color: 'var(--ov-on-surface-variant)' }}>{current} / {target}</span>
+            color: 'var(--ov-on-surface-variant)' }}>{current} of {target}</span>
         ) : <span />}
         {status ? (
           <span style={{ font: 'var(--ov-weight-medium) var(--ov-label-md-size)/var(--ov-label-md-line) var(--ov-font-sans)',

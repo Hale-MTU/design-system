@@ -27,6 +27,10 @@
   --ov-weight-bold:     700;
 
   /* Type scale — size / line-height / weight (px) */
+  /* Display: Material's own values, which the app does not override. For the one number a
+     screen is about while it counts: a timer, a live split, a pairing code. */
+  --ov-display-md-size: 45px;   --ov-display-md-line: 52px;   --ov-display-md-weight: 400;
+  --ov-display-sm-size: 36px;   --ov-display-sm-line: 44px;   --ov-display-sm-weight: 400;
   --ov-headline-lg-size: 32px;  --ov-headline-lg-line: 40px;  --ov-headline-lg-weight: 700;
   --ov-headline-md-size: 28px;  --ov-headline-md-line: 36px;  --ov-headline-md-weight: 600;
   --ov-headline-sm-size: 24px;  --ov-headline-sm-line: 32px;  --ov-headline-sm-weight: 600;
@@ -64,6 +68,8 @@
 }
 
 /* Convenience utility classes (optional; components use tokens directly). */
+.ov-display-md  { font: var(--ov-weight-regular) var(--ov-display-md-size)/var(--ov-display-md-line) var(--ov-font-sans); font-feature-settings: 'tnum'; }
+.ov-display-sm  { font: var(--ov-weight-regular) var(--ov-display-sm-size)/var(--ov-display-sm-line) var(--ov-font-sans); font-feature-settings: 'tnum'; }
 .ov-headline-lg { font: var(--ov-weight-bold) var(--ov-headline-lg-size)/var(--ov-headline-lg-line) var(--ov-font-sans); }
 .ov-headline-md { font: var(--ov-weight-semibold) var(--ov-headline-md-size)/var(--ov-headline-md-line) var(--ov-font-sans); font-feature-settings: 'tnum'; }
 .ov-headline-sm { font: var(--ov-weight-semibold) var(--ov-headline-sm-size)/var(--ov-headline-sm-line) var(--ov-font-sans); }

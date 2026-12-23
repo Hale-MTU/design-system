@@ -1,7 +1,7 @@
 // DeviceSyncScreen — "Sync with another phone" over Bluetooth. A single
 // state-driven wizard (one route, phased state — matching the app's BLE-pair /
 // onboarding pattern, not a multi-route flow). Steps: role choice → discoverable
-// (host) or discover+code (guest) → time range → data types → transfer → report.
+// (host) or scan (guest) → compare codes (both) → time range → data types → transfer → report.
 // Composes TopBar, Button, Card, SectionHeader, Checkbox, TimeRangeSelector,
 // AccentIconChip, DetailRow, Icon from the design system.
 const {
@@ -16,16 +16,15 @@ const ACCENT = 'var(--ov-primary)';
 
 // The negotiated intersection of both devices' supported types, grouped by the
 // importer's category taxonomy (AppleHealthImportCategories.kt).
-type Step = 'role' | 'host' | 'guest' | 'range' | 'types' | 'progress' | 'report';
-type GuestPhase = 'scan' | 'code';
+type Step = 'role' | 'host' | 'guest' | 'compare' | 'range' | 'types' | 'progress' | 'report';
 
 const CATEGORIES: [key: string, name: string, icon: string, color: string, description: string][] = [
   ['activity', 'Activity', 'directions_run', 'var(--ov-metric-steps)', 'Steps, distance, calories, floors'],
   ['workouts', 'Workouts', 'fitness_center', 'var(--ov-metric-workout)', 'Exercise sessions, routes, laps'],
   ['heart', 'Heart', 'favorite', 'var(--ov-metric-heart)', 'Heart rate, resting HR, HRV'],
-  ['sleep', 'Sleep', 'bedtime', 'var(--ov-metric-sleep)', 'Sleep sessions and stages'],
-  ['body', 'Body', 'monitor_weight', 'var(--ov-metric-body)', 'Weight, height, body fat, lean mass'],
-  ['vitals', 'Vitals', 'ecg_heart', 'var(--ov-metric-vitals)', 'Blood pressure, SpO2, temperature'],
+  ['sleep', 'Sleep', 'bed', 'var(--ov-metric-sleep)', 'Sleep sessions and stages'],
+  ['body', 'Body', 'monitor_weight', 'var(--ov-metric-weight)', 'Weight, height, body fat, lean mass'],
+  ['vitals', 'Vitals', 'device_thermostat', 'var(--ov-metric-vitals)', 'Blood pressure, SpO2, temperature'],
   ['nutrition', 'Nutrition', 'restaurant', 'var(--ov-metric-nutrition)', 'Meals and nutrients'],
   ['hydration', 'Hydration', 'local_drink', 'var(--ov-metric-hydration)', 'Water and drink intake'],
   ['mindfulness', 'Mindfulness', 'self_improvement', 'var(--ov-metric-mindfulness)', 'Mindfulness sessions'],
@@ -36,24 +35,10 @@ const RANGE_LABELS = ['30 days', '6 months', '1 year', 'All'];
 
 // ── Small shared pieces ──────────────────────────────────────────────────────
 
-function StepDots({ index, count }: { index: number; count: number }) {
-  return (
-    <div style={{ display: 'flex', gap: 6, justifyContent: 'center', padding: '2px 0 10px' }}>
-      {Array.from({ length: count }).map((_, i) => (
-        <span key={i} style={{
-          width: i === index ? 20 : 6, height: 6, borderRadius: 999,
-          background: i <= index ? ACCENT : 'var(--ov-outline-variant)',
-          transition: 'width 160ms ease, background 160ms ease',
-        }} />
-      ))}
-    </div>
-  );
-}
-
 function Hero({ icon, title, subtitle }: { icon: string; title: string; subtitle: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '4px 0 14px' }}>
-      <AccentIconChip icon={icon} color={ACCENT} size={48} />
+      <Icon name={icon} size={40} color={ACCENT} />
       <div>
         <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-lg-size)/1.15 ' + SANS, color: OV }}>{title}</div>
         <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV, marginTop: 2 }}>{subtitle}</div>
@@ -73,33 +58,31 @@ function RoleStep({ onHost, onGuest, onBack }: { onHost: () => void; onGuest: ()
     <div>
       <TopBar title="Sync with another phone" onBack={onBack} />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={0} count={6} />
         <Hero icon="devices" title="Move your data, no cloud"
           subtitle="Copy Health Connect records straight to another phone over Bluetooth. Nothing leaves your devices." />
 
         <Card variant="neutral" padding={16} onClick={onHost} style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 4 }}>
-          <AccentIconChip icon="wifi_tethering" color={ACCENT} size={44} />
+          <Icon name="wifi_tethering" size={24} color={OV} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1.25 ' + SANS, color: OV }}>Make this phone discoverable</div>
-            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV, marginTop: 2 }}>Show a code the other phone types in.</div>
+            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV, marginTop: 2 }}>Let the other phone find this one.</div>
           </div>
           <Icon name="chevron_right" size={24} color={OVV} />
         </Card>
 
         <Card variant="neutral" padding={16} onClick={onGuest} style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10 }}>
-          <AccentIconChip icon="phonelink_ring" color={ACCENT} size={44} />
+          <Icon name="smartphone" size={24} color={OV} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1.25 ' + SANS, color: OV }}>Find a phone to sync with</div>
-            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV, marginTop: 2 }}>Scan nearby and enter its code.</div>
+            <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV, marginTop: 2 }}>Scan nearby and pick it.</div>
           </div>
           <Icon name="chevron_right" size={24} color={OVV} />
         </Card>
 
-        <div style={{ display: 'flex', gap: 10, marginTop: 16, padding: '12px 14px', borderRadius: 'var(--ov-radius-sm)',
-          background: 'var(--ov-surface-container)' }}>
+        <div style={{ display: 'flex', gap: 10, marginTop: 16, padding: '0 4px' }}>
           <Icon name="lock" size={20} color={OVV} />
           <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/1.4 ' + SANS, color: OVV }}>
-            Transfer runs on a paired, encrypted Bluetooth link. OpenVitals has no internet permission — this never touches a network.
+            Transfer runs on a paired, encrypted Bluetooth link. OpenVitals has no internet permission, so this never touches a network.
           </div>
         </div>
       </div>
@@ -107,43 +90,18 @@ function RoleStep({ onHost, onGuest, onBack }: { onHost: () => void; onGuest: ()
   );
 }
 
-// ── Step 2 (host): discoverable + code ───────────────────────────────────────
+// ── Step 2 (host): discoverable ──────────────────────────────────────────────
 
-function HostStep({ code, seconds, connecting, onCancel, onSimulateConnect }: {
-  code: string;
-  seconds: number;
-  connecting: boolean;
-  onCancel: () => void;
-  onSimulateConnect: () => void;
-}) {
+function HostStep({ onCancel, onSimulateConnect }: { onCancel: () => void; onSimulateConnect: () => void }) {
   return (
     <div>
-      <TopBar title="Discoverable" onBack={onCancel} />
+      <TopBar title="Sync with another phone" onBack={onCancel} />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={1} count={6} />
         <Hero icon="wifi_tethering" title="Waiting for the other phone"
-          subtitle="On the other phone, choose “Find a phone”, tap this device, and type the code below." />
-
-        <Card variant="accent" accentColor={ACCENT} padding={22} style={{ textAlign: 'center', marginTop: 4 }}>
-          <div style={{ font: 'var(--ov-weight-medium) var(--ov-label-lg-size)/1 ' + SANS, color: OVV, letterSpacing: '.06em', textTransform: 'uppercase' }}>Pairing code</div>
-          <div style={{ marginTop: 12, display: 'flex', justifyContent: 'center', gap: 10 }}>
-            {code.split('').map((d, i) => (
-              <span key={i} style={{ width: 40, height: 56, borderRadius: 12, background: 'var(--ov-surface-container-highest)',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                font: 'var(--ov-weight-bold) var(--ov-headline-sm-size)/1 ' + SANS, color: OV, fontFeatureSettings: "'tnum'" }}>{d}</span>
-            ))}
-          </div>
-          <div style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 8, color: OVV,
-            font: 'var(--ov-weight-medium) var(--ov-body-md-size)/1 ' + SANS }}>
-            {connecting
-              ? (<><Icon name="sync" size={18} color={ACCENT} /> A phone is connecting…</>)
-              : (<><Icon name="schedule" size={18} color={OVV} /> Visible for {seconds}s</>)}
-          </div>
-        </Card>
-
-        <div style={{ marginTop: 14 }}>
-          <DetailRow label="This phone" value="Pixel 8 · Manuel" />
-          <DetailRow label="Bluetooth" value="On · paired link" />
+          subtitle="On the other phone, choose Find a phone and tap this device." />
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', color: OVV,
+          font: 'var(--ov-weight-medium) var(--ov-body-md-size)/var(--ov-body-md-line) ' + SANS }}>
+          <Icon name="schedule" size={18} color={OVV} /> Visible to nearby phones
         </div>
       </div>
       <Footer>
@@ -155,95 +113,59 @@ function HostStep({ code, seconds, connecting, onCancel, onSimulateConnect }: {
   );
 }
 
-// ── Step 2 (guest): scan → code entry ────────────────────────────────────────
+// ── Step 2 (guest): scan ─────────────────────────────────────────────────────
 
 const NEARBY: [name: string, icon: string, runsOpenVitals: boolean][] = [
-  ['Pixel 8 · Manuel', 'heart_check', true],
+  ['Pixel 8', 'smartphone', true],
   ['Galaxy S23', 'smartphone', false],
   ['Tab S9', 'tablet', false],
 ];
 
-function GuestStep({ phase, selected, codeEntry, onPick, onDigit, onBack, onConnect, error }: {
-  phase: GuestPhase;
-  selected: string;
-  codeEntry: string;
-  onPick: (name: string) => void;
-  onDigit: (key: string) => void;
-  onBack: () => void;
-  onConnect: () => void;
-  error: boolean;
-}) {
-  if (phase === 'code') {
-    const full = codeEntry.length === 6;
-    return (
-      <div>
-        <TopBar title="Enter code" onBack={onBack} />
-        <div style={{ padding: '0 16px' }}>
-          <StepDots index={1} count={6} />
-          <Hero icon="password" title={'Code from ' + selected}
-            subtitle="Type the six digits shown on the other phone to confirm it's really that device." />
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 6 }}>
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} style={{ width: 40, height: 56, borderRadius: 12,
-                background: 'var(--ov-surface-container-highest)',
-                border: i === codeEntry.length ? '2px solid ' + ACCENT : '2px solid transparent',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                font: 'var(--ov-weight-bold) var(--ov-headline-sm-size)/1 ' + SANS, color: OV, fontFeatureSettings: "'tnum'" }}>{codeEntry[i] || ''}</span>
-            ))}
-          </div>
-
-          {error ? (
-            <div style={{ marginTop: 14, display: 'flex', gap: 10, alignItems: 'center', padding: '12px 14px',
-              borderRadius: 'var(--ov-radius-sm)', background: 'var(--ov-error-container)', color: 'var(--ov-on-error-container)' }}>
-              <Icon name="error" size={20} /> <span style={{ font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS }}>That code didn't match. Check the other phone and try again.</span>
-            </div>
-          ) : null}
-
-          <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-            {['1','2','3','4','5','6','7','8','9','','0','del'].map((k, i) => k === '' ? <span key={i} /> : (
-              <button key={i} type="button" onClick={() => onDigit(k)}
-                style={{ height: 56, borderRadius: 'var(--ov-radius-md)', border: 'none', cursor: 'pointer',
-                  background: 'var(--ov-surface-container)', color: OV,
-                  font: 'var(--ov-weight-medium) var(--ov-title-lg-size)/1 ' + SANS }}>
-                {k === 'del' ? <Icon name="backspace" size={22} color={OVV} /> : k}
-              </button>
-            ))}
-          </div>
-        </div>
-        <Footer>
-          <Button variant="filled" fullWidth size="large" disabled={!full} onClick={onConnect}>Connect</Button>
-        </Footer>
-      </div>
-    );
-  }
-
+function GuestStep({ onPick, onBack }: { onPick: () => void; onBack: () => void }) {
   return (
     <div>
-      <TopBar title="Find a phone" onBack={onBack} />
+      <TopBar title="Sync with another phone" onBack={onBack} />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={1} count={6} />
-        <Hero icon="bluetooth_searching" title="Scanning nearby"
-          subtitle="Pick the phone showing a pairing code. Make sure it's discoverable." />
-        <SectionHeader text="NEARBY DEVICES" trailing="refresh" />
+        <Hero icon="bluetooth_searching" title="Find a phone"
+          subtitle="Pick the other phone. It has to be discoverable." />
+        <SectionHeader text="Nearby devices" trailing="refresh" />
         {NEARBY.map(([name, icon, isOv]) => (
-          <Card key={name} variant="neutral" padding={16} onClick={() => onPick(name)}
-            style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 10 }}>
+          <Card key={name} variant="neutral" padding={16} onClick={onPick}
+            style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 8 }}>
             <AccentIconChip icon={icon} color={isOv ? ACCENT : OVV} size={40} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1.2 ' + SANS, color: OV }}>{name}</div>
-              <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/1.3 ' + SANS, color: OVV, marginTop: 1 }}>
+              <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/var(--ov-title-md-line) ' + SANS, color: OV }}>{name}</div>
+              <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) ' + SANS, color: OVV }}>
                 {isOv ? 'Running OpenVitals' : 'Bluetooth device'}
               </div>
             </div>
             <Icon name="chevron_right" size={24} color={OVV} />
           </Card>
         ))}
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', padding: '8px 0', color: OVV,
-          font: 'var(--ov-weight-medium) var(--ov-body-md-size)/1 ' + SANS }}>
-          <Icon name="progress_activity" size={18} color={OVV} /> Still scanning…
-        </div>
       </div>
+    </div>
+  );
+}
+
+// ── Step 3 (both): the same code on both phones ──────────────────────────────
+
+function CompareStep({ code, onMatch, onDiffer }: { code: string; onMatch: () => void; onDiffer: () => void }) {
+  return (
+    <div>
+      <TopBar title="Sync with another phone" onBack={onDiffer} />
+      <div style={{ padding: '0 16px' }}>
+        <Hero icon="phonelink_lock" title="Compare the codes"
+          subtitle="Both phones now show a code. Check that they are the same. If they differ, someone else may be on the connection." />
+        <Card padding={24} style={{ textAlign: 'center' }}>
+          <div style={{ font: 'var(--ov-weight-medium) var(--ov-label-lg-size)/var(--ov-label-lg-line) ' + SANS, color: OVV }}>Pairing code</div>
+          <div aria-label={code.split('').join(' ')} style={{ marginTop: 8, letterSpacing: '.18em',
+            font: 'var(--ov-weight-bold) var(--ov-headline-lg-size)/var(--ov-headline-lg-line) ' + SANS, color: OV, fontFeatureSettings: "'tnum'" }}>{code.slice(0, 3)} {code.slice(3)}</div>
+        </Card>
+      </div>
+      <Footer>
+        <Button variant="filled" fullWidth size="large" onClick={onMatch}>They match</Button>
+        <Button variant="outlined" fullWidth size="large" onClick={onDiffer}>They do not match</Button>
+      </Footer>
     </div>
   );
 }
@@ -260,7 +182,6 @@ function RangeStep({ range, onRange, onBack, onNext }: {
     <div>
       <TopBar title="How far back" onBack={onBack} />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={2} count={6} />
         <Hero icon="history" title="How far back to sync"
           subtitle="Older data takes longer to read and send. You can always run it again for more." />
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
@@ -317,7 +238,6 @@ function TypesStep({ selected, onToggle, onAll, onBack, onSync }: {
           onClick: onAll,
         }]} />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={3} count={6} />
         <Hero icon="checklist" title="What to accept"
           subtitle="Both phones agreed on the types below. Uncheck anything you'd rather not sync." />
         {CATEGORIES.map(([key, name, icon, color, desc]) => {
@@ -358,12 +278,11 @@ function ProgressStep({ pct, sent, received, written, phaseLabel, onCancel }: {
     <div>
       <TopBar title="Syncing" />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={4} count={6} />
         <Hero icon="sync" title="Syncing with Galaxy S23"
           subtitle="Keep both phones nearby and awake. This screen can go to the background." />
 
         <Card variant="metric" padding={20} style={{ textAlign: 'center' }}>
-          <div style={{ font: 'var(--ov-weight-bold) var(--ov-display-sm-size, 40px)/1 ' + SANS, color: OV, fontFeatureSettings: "'tnum'" }}>{pct}%</div>
+          <div style={{ font: 'var(--ov-weight-bold) var(--ov-display-sm-size)/var(--ov-display-sm-line) ' + SANS, color: OV, fontFeatureSettings: "'tnum'" }}>{pct}%</div>
           <div style={{ marginTop: 6, font: 'var(--ov-weight-medium) var(--ov-body-md-size)/1 ' + SANS, color: OVV }}>{phaseLabel}</div>
           <div style={{ marginTop: 16, height: 8, borderRadius: 999, background: 'var(--ov-outline-variant)', position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', inset: 0, right: 'auto', width: pct + '%', borderRadius: 999, background: ACCENT, transition: 'width 300ms ease' }} />
@@ -405,9 +324,8 @@ function ReportStep({ onDone }: { onDone: () => void }) {
     <div>
       <TopBar title="Sync complete" />
       <div style={{ padding: '0 16px' }}>
-        <StepDots index={5} count={6} />
         <div style={{ textAlign: 'center', padding: '8px 0 14px' }}>
-          <AccentIconChip icon="task_alt" color="var(--ov-metric-active)" size={56} iconSize={30} />
+          <AccentIconChip icon="task_alt" color="var(--ov-tertiary)" size={56} iconSize={30} />
           <div style={{ marginTop: 10, font: 'var(--ov-weight-semibold) var(--ov-headline-sm-size)/1.15 ' + SANS, color: OV }}>Merged {imported.toLocaleString()} records</div>
           <div style={{ marginTop: 4, font: 'var(--ov-weight-regular) var(--ov-body-md-size)/1.35 ' + SANS, color: OVV }}>
             from Galaxy S23 into Health Connect
@@ -451,10 +369,6 @@ function ReportStep({ onDone }: { onDone: () => void }) {
 
 function DeviceSyncScreen({ nav }: ScreenProps) {
   const [step, setStep] = React.useState<Step>('role');
-  const [guestPhase, setGuestPhase] = React.useState<GuestPhase>('scan');
-  const [picked, setPicked] = React.useState('');
-  const [codeEntry, setCodeEntry] = React.useState('');
-  const [codeError, setCodeError] = React.useState(false);
   const [range, setRange] = React.useState('1 year');
   const [types, setTypes] = React.useState(() => new Set(CATEGORIES.map((c) => c[0])));
 
@@ -480,17 +394,6 @@ function DeviceSyncScreen({ nav }: ScreenProps) {
   const toggleAll = () => setTypes((prev) =>
     prev.size === CATEGORIES.length ? new Set<string>() : new Set(CATEGORIES.map((c) => c[0])));
 
-  const onDigit = (k: string) => {
-    setCodeError(false);
-    if (k === 'del') { setCodeEntry((c) => c.slice(0, -1)); return; }
-    setCodeEntry((c) => (c.length >= 6 ? c : c + k));
-  };
-  const onConnect = () => {
-    // Prototype: "999999" demonstrates the wrong-code error state; anything else proceeds.
-    if (codeEntry === '999999') { setCodeError(true); setCodeEntry(''); return; }
-    setStep('range');
-  };
-
   const phaseLabel =
     pct < 20 ? 'Handshake and dedup check' :
     pct < 85 ? 'Exchanging records' :
@@ -502,14 +405,11 @@ function DeviceSyncScreen({ nav }: ScreenProps) {
 
   switch (step) {
     case 'host':
-      return <HostStep code="428913" seconds={112} connecting={false}
-        onCancel={() => setStep('role')} onSimulateConnect={() => setStep('range')} />;
+      return <HostStep onCancel={() => setStep('role')} onSimulateConnect={() => setStep('compare')} />;
     case 'guest':
-      return <GuestStep phase={guestPhase} selected={picked} codeEntry={codeEntry} error={codeError}
-        onPick={(name) => { setPicked(name); setGuestPhase('code'); }}
-        onDigit={onDigit}
-        onConnect={onConnect}
-        onBack={() => { if (guestPhase === 'code') { setGuestPhase('scan'); setCodeEntry(''); setCodeError(false); } else setStep('role'); }} />;
+      return <GuestStep onPick={() => setStep('compare')} onBack={() => setStep('role')} />;
+    case 'compare':
+      return <CompareStep code="428913" onMatch={() => setStep('range')} onDiffer={() => setStep('role')} />;
     case 'range':
       return <RangeStep range={range} onRange={setRange} onBack={() => setStep('role')} onNext={() => setStep('types')} />;
     case 'types':
@@ -520,7 +420,7 @@ function DeviceSyncScreen({ nav }: ScreenProps) {
       return <ReportStep onDone={() => nav('settings')} />;
     case 'role':
     default:
-      return <RoleStep onHost={() => setStep('host')} onGuest={() => { setGuestPhase('scan'); setStep('guest'); }} onBack={() => nav('settings')} />;
+      return <RoleStep onHost={() => setStep('host')} onGuest={() => setStep('guest')} onBack={() => nav('settings')} />;
   }
 }
 

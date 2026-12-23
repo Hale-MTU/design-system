@@ -2,8 +2,11 @@ import React from 'react';
 import type { SensorStatusCardProps } from './SensorStatusCard.d';
 
 /**
- * SensorStatusCard — the dashboard sensor/battery status row (features/
- * dashboard/DashboardSensorStatusCard.kt). A tappable card with a 40px
+ * @deprecated The app's dashboard has no sensor card any more: sensors moved to
+ * OpenWatch, and only the recording screen still shows theirs. Kept for mocks that
+ * already use it; do not add it to a new one.
+ *
+ * SensorStatusCard — the dashboard sensor/battery status row. A tappable card with a 40px
  * battery-tinted icon circle, a "Sensors" label + lowest-battery headline, and
  * an "active · connected" supporting line. Accent follows battery: >40 primary,
  * <=40 tertiary, <=20 error, unknown primary.
@@ -24,7 +27,8 @@ export function SensorStatusCard({
   const interactive = typeof onClick === 'function';
 
   return (
-    <div role={interactive ? 'button' : undefined} onClick={onClick}
+    <div role={interactive ? 'button' : undefined} tabIndex={interactive ? 0 : undefined} onClick={onClick}
+      onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : undefined}
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
         background: 'var(--ov-surface-container)', borderRadius: 'var(--ov-radius-md)',
         padding: '12px 14px', cursor: interactive ? 'pointer' : 'default', boxSizing: 'border-box', ...style }} {...rest}>

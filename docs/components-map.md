@@ -1,78 +1,108 @@
-# Component inventory — this system ↔ the Compose app
+# Component inventory — this system ↔ the apps
 
-> The two inventories drifted (audit F8). This table is the reconciliation and
-> the registry: **a new shared composable lands here in the same change that
-> creates it.** Feature-local composables don't register; anything in the app's
-> `ui/components/` or `ui/charts/` does.
+> The registry of shared interface code. **A new shared composable lands here in
+> the same change that creates it.** Feature-local composables don't register;
+> anything in OpenVitals' `ui/components/` or `ui/charts/`, or in OpenWatch's
+> `core/ui`, does.
 >
-> Re-measured 2026-08-04 against the Kotlin/Compose app, after the migration
-> back from Flutter. Paths are relative to
+> Re-measured 2026-12-23 against OpenVitals 2.23.0 (`055ec3e0b`), OpenWatch
+> (`12197ae7`) and OpenBridge (`f9b6e46`). OpenVitals paths are relative to
 > `app/src/main/kotlin/tech/mmarca/openvitals/`.
 
 Status legend — **match**: exists both sides · **stock**: the app uses plain
-Material 3, correctly, and this system's version exists only for web mocks ·
-**app-only**: shipped in the app, missing here · **mock-only**: exists here with
-no app counterpart · **pattern**: not a composable in the app, an inline
-convention.
+Material 3, correctly, and this system's version exists so web mocks look like
+the product · **app-only**: shipped in the app, missing here · **mock-only**:
+exists here with no app counterpart.
 
 ## Foundations & containers
 
-| This system | Compose app | Status | Notes |
+| This system | OpenVitals | Status | Notes |
 |---|---|---|---|
-| `Card` | `OpenVitalsCard` (`ui/components/DetailCards.kt`) | match | Variant gap: web has `neutral\|metric\|accent\|error`; the app's `OpenVitalsCardStyle` carries all four. Corner is `MaterialTheme.shapes.medium` = 12dp. |
-| — | `OpenVitalsSurface` (`ui/components/DetailCards.kt`) | app-only | The inset tinted sub-section container. |
-| `Icon` | Compose `Icon` | stock | See [iconography.md](iconography.md) — different font families, same glyphs. |
-| `Button` (filled/tonal/outlined/text) | `Button` / `FilledTonalButton` / `OutlinedButton` / `TextButton` | stock | Pill shape is M3 default. |
-| `IconButton` (plain/surface) | `IconButton` | stock | 48dp target floor applies; the `Icon` inside needs a `contentDescription` unless the button is labelled another way. |
+| `Card` | `OpenVitalsCard` (`ui/components/DetailCards.kt`) | match | `neutral`, `metric`, `accent`, `error`, as `OpenVitalsCardStyle`. 12dp corner. The metric tint is **0%** in the standard themes and 9% in AMOLED. |
+| — | `OpenVitalsSurface`, `DetailSectionCard`, `CollapsibleSectionCard` (same file) | app-only | An inset tinted section; a card with a heading; one that folds. |
+| `Icon` | Compose `Icon` | stock | See [iconography.md](iconography.md). |
+| `Button` | `OpenVitalsFilledButton`, `…TonalButton`, `…OutlinedButton`, `…TextButton` (`DetailCards.kt`) | match | Features call these, not Material's. 19 raw calls remain in features: 1 `Button`, 2 `OutlinedButton`, 16 `TextButton`, nearly all in dialogs. |
+| `IconButton` (plain/surface) | `OpenVitalsIconButton`, `OpenVitalsIconSurfaceButton` (`DetailCards.kt`) | match | This system asks for 48dp both ways. The app's plain one is `size(44.dp)`: [audit-3](audit-3.md) V8. |
+| `Dialog` | Material 3 `AlertDialog` | stock | 37 uses in OpenVitals, 21 in OpenWatch. |
 
 ## Navigation & flow
 
-| This system | Compose app | Status | Notes |
+| This system | OpenVitals | Status | Notes |
 |---|---|---|---|
-| `TopBar` | adaptive scaffold app bar (`ui/components/OpenVitalsAdaptiveScaffold.kt`) | match | 64dp = M3 small top app bar. |
-| `BottomNavBar` | navigation suite in `OpenVitalsAdaptiveScaffold.kt` | match | 80dp = M3; outlined→filled selected pairing. |
-| `DateNavigator` | `DayNavigator` (`ui/components/DateNavigation.kt`) / `PeriodNavigator` (`ui/components/PeriodNavigator.kt`) | match | Naming drift only. |
-| `TimeRangeSelector` | period-mode segmented control | match | |
-| `SectionHeader` | `SectionHeader` (`ui/components/SectionHeader.kt`) | match | A `titleSmall` heading with section padding, marked as a heading for screen readers. |
-| — | `StepBar`, `InstructionSteps` (`ui/components/StepBar.kt`) | app-only | The wizard chrome (onboarding, CSV import, device sync). `InstructionSteps` generates its own numbering, so translators get one string per step and screen readers get list structure. |
+| `TopBar` | `DeclareAppBar` (`ScreenAppBar.kt`), drawn by `OpenVitalsAdaptiveScaffold.kt` | match | **56dp**, one title style on every screen. A screen declares its bar; the scaffold draws it. |
+| `BottomNavBar` | navigation suite in `OpenVitalsAdaptiveScaffold.kt` | mock-only | The scaffold can draw one, and **no app shows one**. OpenVitals has a single home and everything opens from it. Do not add a bottom bar to a mock of today's app. |
+| `DateNavigator` | `DayNavigator` (`DateNavigation.kt`), `PeriodNavigator` (`PeriodNavigator.kt`) | match | |
+| `TimeRangeSelector` | `TimeRangeSelector` (`TimeRangeSelector.kt`) | match | Day, week, month, year. For a setting use `SegmentedButtons`. |
+| `SectionHeader` | `SectionHeader` (`SectionHeader.kt`) | match | Marked as a heading for screen readers. |
+| `StepBar` | `StepBar` (`StepBar.kt`) | match | Back and Next of a step-by-step flow. `StepHero`, `InstructionSteps` and `StepInlineActionButton` in the same file are app-only. |
+| — | `PullToRefreshBox`, `ConfirmLeaveWhileImporting`, `DateNavigationGestures` | app-only | |
 
 ## Data display & insights
 
-| This system | Compose app | Status |
-|---|---|---|
-| `MetricCard` | `ui/components/MetricCard.kt` | match |
-| `MetricStatCard` | `features/dashboard/components/MetricStatCard.kt` | match (feature-local) |
-| `SummaryRingCard` | `features/dashboard/components/` ring composables | match (feature-local) |
-| — | `CountdownRing` (`ui/components/CountdownRing.kt`) | app-only | A full-circle ring that empties clockwise as a timed plan step or rest runs out, digits in the middle. Frame-driven against the end instant so it sweeps smoothly; steps once a second under reduced motion. Decorative: the digits carry the value. |
-| `AccentIconChip` | `ui/components/DetailCards.kt` | match |
-| `DataConfidenceCard` | `ui/components/DataConfidenceCard.kt` | match |
-| `CrossMetricInsightCard` | `ui/components/CrossMetricInsightCard.kt` | match |
-| `ReadinessBanner` | feature-side (daily readiness) | match (feature-local) |
-| `SensorStatusCard` | feature-side; dashboard body deliberately omits it | match (feature-local) |
-| `AchievementBadge` | feature-side (`features/achievements/`) | match (feature-local) |
-| `SettingsListItem` | `OpenVitalsListRow` (`ui/components/OpenVitalsListRow.kt`) | match | A card row: glyph, title, supporting line, optional note, chevron when it opens something. First used by medical records. The settings section rows (`SettingsCategoryCard`) are still their own, feature-local. |
-| — | `EmptyState` (`ui/components/EmptyState.kt`) | app-only | A screen or section with nothing to show: glyph, one line, an optional detail. Charts keep `ChartEmptyState`. |
-| `DetailRow` | `ui/components/DetailCards.kt` | match |
-| — | `PermissionCallout` (`ui/components/PermissionCallout.kt`) | app-only — the point-of-use permission ask. Dashboard prompts were removed by policy: **asking happens at point of use, never on the home screen.** |
-| — | `HealthConnectAccessGate` (`ui/components/HealthConnectAccessGate.kt`) | app-only — full-screen availability/permission gate, wrapped by `HealthConnectScreenShell`. |
-| — | `MetricDetailScaffold` (`ui/components/MetricDetailScaffold.kt`) | app-only — the shared shell every metric detail screen is built from. |
+| This system | OpenVitals | Status | Notes |
+|---|---|---|---|
+| `MetricCard` | `MetricCard.kt` | match | |
+| `MetricStatCard` | `features/dashboard/components/MetricStatCard.kt` | match (feature-local) | `message` stands in for the value ("No data", "Not set up"). |
+| `SummaryRingCard` | `features/dashboard/components/` | match (feature-local) | |
+| `InsightStatCard` | `InsightStatGrid` (`InsightCards.kt`) | match | One tile of the statistics grid; `PeriodComparisonStat` and `PersonalBaselineStat` fill it. |
+| `DailyGoalCard` | `DailyGoalCard`, `DailyGoalStatistics` (`DailyGoalComponents.kt`) | match | |
+| `AccentIconChip` | `DetailCards.kt` | match | |
+| `DetailRow` | `DetailCards.kt` | match | |
+| `DataConfidenceCard` | `DataConfidenceCard.kt` | match | |
+| `CrossMetricInsightCard` | `CrossMetricInsightCard.kt` | match | |
+| `ReadinessBanner` | `features/readiness/DailyReadinessPanel.kt` | match (feature-local) | A plain card on the Body energy screen. Daily readiness is no longer a screen. |
+| `AchievementBadge` | `features/achievements/` | match (feature-local) | |
+| `SettingsListItem` | `OpenVitalsListRow` (`OpenVitalsListRow.kt`) | match | `SettingsCategoryCard` in settings is still its own copy. |
+| `EmptyState` | `EmptyState` (`EmptyState.kt`) | match | Charts keep `ChartEmptyState`. |
+| `PermissionCallout` | `PermissionCallout` (`PermissionCallout.kt`) | match | Asked at the point of use, never on the home screen. `InlineGrantPrompt` is the one-line form. |
+| `SensorStatusCard` | — | **deprecated** | Sensors moved to OpenWatch; no app draws it. |
+| — | `MetricDetailScaffold`, `MetricDetailSections` | app-only | The shell and the sections of every metric screen; `ui_kits/openvitals-app/MetricDetailScreen.tsx` shows the result. |
+| — | `SharedMetricTile`, `MetricValueRow`, `SoftProgressBand`, `MetricInterpretationCard`, `CountdownRing`, `AutoResizeText` | app-only | |
+| — | `ExtendedFloatingActionButton` in `OpenVitalsAdaptiveScaffold.kt`; `CompactMetricActionButton` in the list | stock, app-only | One "Log …" action for a metric. Floating on Mindfulness, in the list on Cycle. A list under a floating button needs 88dp of bottom padding. |
+| — | `PaginatedEntryList`, `SwipeToDeleteEntryRow`, `ReminderLinkRow`, `ReferenceLinkButton` | app-only | |
+| — | `DataSourceAttribution`, `DataSourceEducationLink`, `SourceChip` | app-only | Names the app a value came from. |
+| — | `HealthConnectAccessGate`, `HealthConnectScreenShell`, `HealthConnectSyncStatusBanner`, `AppLockGate`, `ScreenErrorContent`, `FullScreenLoading` | app-only | Whole-screen states. |
 
 ## Charts
 
-| This system | Compose app | Status |
+| This system | OpenVitals (`ui/charts/`) | Status |
 |---|---|---|
-| `MetricLineChart` | `ui/charts/MetricLineChart.kt` | match |
-| `MetricBarChart` | `ui/charts/MetricBarChart.kt` | match |
-| `Sparkline` | `ui/charts/MetricSparklineChart.kt` | match |
-| `PeriodHeatmap` | `ui/charts/PeriodHeatmap.kt` | match |
-| — | `PeriodChart`, `ChartAxis`, `ChartScrubber`, `ChartZoom`, `ChartViewport`, `ChartReveal`, `ChartSkeleton`, `ChartEmptyState`, `ChartCurve`, `ChartDecimation`, `ChartAggregation`, `ChartTimeAxes`, `BucketedSeries` | app-only — the chart apparatus is far richer in the app; this system carries only the four presentational faces. Chart *tokens* are mirrored (`tokens/charts.css` ↔ `ui/charts/ChartTokens.kt`), which is the part that must not drift. |
+| `MetricLineChart` | `MetricLineChart.kt` | match |
+| `MetricBarChart` | `MetricBarChart.kt`, `PeriodChart.kt` | match |
+| `Sparkline` | `MetricSparklineChart.kt` | match |
+| `PeriodHeatmap` | `PeriodMonthHeatmap` (`PeriodHeatmap.kt`) | match |
+| — | `PeriodYearHeatmap`, `PeriodHistoryChart`, `ChartAxis`, `ChartScrubber`, `ChartZoom`, `ChartViewport`, `ChartReveal`, `ChartSkeleton`, `ChartEmptyState`, `ChartCurve`, `ChartDecimation`, `ChartAggregation`, `ChartTimeAxes`, `BucketedSeries`, `ChartBucketNodes`, `ChartSemantics`, `MetricLineAxis`, `MetricLineGaps` | app-only |
 
-**Known gap (accessibility backlog 5):** 17 of the app's 18 chart files carry no
-semantics at all. Every chart needs a one-line summary label — "Steps, 8,000
-goal, 6,432 today" — or it is invisible to a screen reader.
+The app's chart apparatus is far richer; this system carries the four faces and
+mirrors the *tokens* (`tokens/charts.css` ↔ `ChartTokens.kt`), which is the part
+that must not drift.
+
+Charts are no longer silent to a screen reader. `ChartSemantics.kt` gives a
+chart its one-line summary and `ChartBucketNodes.kt` one node per day, week or
+month. The web components take the same line as `label`.
 
 ## Forms
 
-`Switch`, `Checkbox`, `RadioGroup`, `Slider`, `TextField`, `Select` — all
-**stock** Material 3 in the app, which is correct. This system's copies exist so
-web mocks look like the product; they define no contract the app must follow.
+| This system | The apps | Status | Notes |
+|---|---|---|---|
+| `SegmentedButtons` | `SingleChoiceSegmentedButtonRow` | stock | Two to four short labels on one line. 17 uses in OpenVitals. |
+| `FilterChip` | `FilterChip` | stock | Longer or more labels, wrapping. 31 uses in OpenVitals. Corner 12dp, from the app's `shapes.small`. |
+| `SwitchRow` | OpenWatch `SwitchRow`, `SwitchCard` (`core/ui`, `SettingRows.kt`) | match in OpenWatch | The whole row is the control. OpenVitals' `SettingsSwitchRow` should take this shape. |
+| `Select` | `OptionDropdown` (`OptionDropdown.kt`) | match | `AppLanguageDropdown` and the unit pickers are not selects: each is an outlined `Button` with a trailing chevron that opens a menu. |
+| `Switch`, `Checkbox`, `RadioGroup`, `Slider`, `TextField` | Material 3 | stock | No contract the app must follow. |
+
+## OpenWatch and OpenBridge
+
+**OpenWatch, phone.** `core/ui` holds its own copies: `OpenVitalsCard`, the
+button family, `ScreenAppBar`, `SectionHeader`, `EmptyState` and the theme.
+`ScreenAppBar.kt` is identical to OpenVitals'; the rest are near copies. What
+only OpenWatch has, and this system adopts or should: `SwitchRow` and
+`SwitchCard`, `InfoButton`, a section header with a rule, and `ScreenColumn`,
+which caps a page at 640dp.
+
+**OpenWatch, watch.** Compose for Wear OS with its default type and shapes, on
+the scheme in `[data-theme="wear"]`. The watch is not a small phone: components
+from this file do not go on it.
+
+**OpenBridge.** Plain Material 3 with no theme of its own yet:
+[audit-3](audit-3.md) V15.

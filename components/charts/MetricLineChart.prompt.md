@@ -1,6 +1,6 @@
-**MetricLineChart** — the detail-screen trend chart (Body Energy timeline, heart-rate over time). Smooth accent line over a soft area fill with Y gridlines.
+**MetricLineChart** — the detail-screen trend chart (Body Energy timeline, heart-rate over time). Smooth 2px accent line over a wash that fades to nothing, with accent-tinted gridlines. Always pass `label`, the one line a screen reader says for it.
 
 ```jsx
-<MetricLineChart data={[81,82,83,83,84]} yTicks={[0,50,100]}
-  accentColor="var(--ov-metric-workout)" height={180} />
+<MetricLineChart data={[64,77,90,95,88]} yTicks={[0,50,100]}
+  accentColor="var(--ov-metric-workout)" label="Body energy today, 64 to 88" />
 ```

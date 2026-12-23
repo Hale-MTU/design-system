@@ -5,7 +5,8 @@
 > closing every difference. Values come from the Flutter source where it names
 > them and from on-device measurement where it does not. Per
 > [audit-2 G14](audit-2.md): the running product is the authority; nothing here
-> is guessed.
+> is guessed. Checked again on a Pixel 6 Pro on 2026-12-23, against OpenVitals
+> 2.23.0.
 
 ## Global rules — every screen
 
@@ -13,9 +14,10 @@
 |---|---|---|
 | Scaffold background | `surface` — dark `#1A1C1E`. `background == surface`; the deeper `#101416` never shipped | `Theme.kt` dark scheme |
 | Top app bar | **56dp**, title `title-lg` SemiBold. Flutter's `AppBar` keeps M2's toolbar height under M3; the 64dp M3 spec value was never drawn | `OpenVitalsAdaptiveScaffold.kt` |
-| Bottom nav bar | 80dp (M3 default), outlined→filled selection | stock `NavigationBar` |
+| Bottom nav bar | **None.** The scaffold can draw one (80dp) and no app shows it: OpenVitals has one home and everything opens from it | `OpenVitalsAdaptiveScaffold.kt` |
 | Screen gutter | 16 | `DashboardScreenPadding` / per-screen |
 | Card gap in lists | 8 (as two 4s, or one 8 spacer) | `SettingsCardSpacer`, card `vertical: 4` wrappers |
+| Section heading | On the gutter, 16. Some screens add the gutter twice and start at 32 ([audit-3](audit-3.md) V10) | `SectionHeader.kt` |
 | Card padding | 16 | `OpenVitalsCard` content |
 | Card corner | 12 (`radius-md`) | `shapes.medium` |
 | Scroll bodies | vertical 8 content padding; the system-nav inset is reserved at the bottom | see "Insets" below |
@@ -57,13 +59,13 @@ Top to bottom, all measured equal on both builds:
 | Scroll padding | top 4, bottom 24 |
 | Day navigator | h16 v4 |
 | Hero rings | top 16, **square** (half the content width each, 12 gap) — not stacked tile rows |
-| Quick actions | top 14, buttons 48 tall |
+| Quick actions | top 14: Log (tonal), Start workout (filled), a 48dp edit button; buttons 48 tall |
 | Divider | 16 above, 1dp rule, 8 below |
 | Carousel | top 8; tiles **82** tall, 12 gaps both axes; pages h16 |
 | Page dots | top 12, bottom 4; 8dp dots, 4dp apart |
 
 Metric tile internals: 28dp accent chip (16dp glyph), `10×12` padding, content
-**vertically centred**, label `label-md` (12), value `title-md` (16), 3dp
+**vertically centred**, no tint on the card, label `label-md` (12), value `title-md` (16), 3dp
 progress underline at 55% accent.
 
 ## Insets (edge-to-edge)

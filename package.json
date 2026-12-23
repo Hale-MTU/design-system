@@ -9,6 +9,7 @@
     "url": "https://github.com/Hale-MTU/design-system.git"
   },
   "scripts": {
+    "bundle": "node scripts/bundle.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

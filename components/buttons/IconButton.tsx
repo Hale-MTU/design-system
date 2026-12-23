@@ -3,7 +3,7 @@ import type { IconButtonProps } from './IconButton.d';
 
 /**
  * Icon-only button. Two treatments from source:
- *  - "plain"   → bare IconButton (44px touch target), for top-bar actions.
+ *  - "plain"   → bare 48px IconButton (the touch floor), for top-bar actions and steppers.
  *  - "surface" → OpenVitalsIconSurfaceButton: 52px filled circle on a
  *    surface-container tone, used for the date-nav chevrons / calendar.
  */
@@ -18,8 +18,8 @@ export function IconButton({
   ...rest
 }: IconButtonProps) {
   const isSurface = variant === 'surface';
-  const dim = size || (isSurface ? 52 : 44);
-  const glyphSize = isSurface ? 24 : 22;
+  const dim = size || (isSurface ? 52 : 48);
+  const glyphSize = 24;
 
   return (
     <button
@@ -40,7 +40,7 @@ export function IconButton({
         color: isSurface ? 'var(--ov-on-surface)' : 'var(--ov-on-surface-variant)',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.38 : 1,
-        transition: 'filter 120ms ease, background 120ms ease',
+        transition: 'filter var(--ov-motion-press) ease, background var(--ov-motion-press) ease',
         WebkitTapHighlightColor: 'transparent',
         ...style,
       }}
