@@ -20,7 +20,7 @@ Key things to know about OpenVitals:
 - Roboto type (Material default); Material Symbols Outlined icons; no emoji.
 - The product is the blue/teal static scheme: light (`:root`), `[data-theme="dark"]` and `[data-theme="amoled"]`. Dynamic colour is off by default; `[data-theme="warm"]` is one sample of it. `"outdoor"` is the workout recorder, `"wear"` is OpenWatch on a watch. Metric accents are fixed.
 - There is no bottom navigation bar and no Daily readiness screen: everything opens from the dashboard, and readiness is a card on Body energy.
-- Metric accents are contrast-audited. Never brighten one to make it "pop" — that is the exact regression this palette was built to fix. They are for icons and strokes; text under 24px is `on-surface` or `on-surface-variant`.
+- Metric accents are contrast-audited. Never brighten one to make it "pop" — that is the exact regression this palette was built to fix. They are for icons and strokes; text under 24px is `on-surface` or `on-surface-variant`. Draw them at full strength where the shape carries the value.
 - Copy is calm and factual, sentence case, addresses "you", numbers-first, honest about data confidence.
 - Link `styles.css` for tokens. Components live under `components/` (namespace `OpenVitalsDesignSystem_626946`); full screens under `ui_kits/openvitals-app/`.
 - **The app is Kotlin/Jetpack Compose**, in the sibling `OpenVitals` repository (https://github.com/Hale-MTU/OpenVitals). When working on production code the real theme is that repo's `app/src/main/kotlin/tech/mmarca/openvitals/ui/theme/` — `Color.kt`, `Type.kt`, `Theme.kt`, `DesignTokens.kt`, `ReducedMotion.kt` — plus `ui/charts/ChartTokens.kt`. Values there win over values here; scales and component contracts here win over bare numbers there.

@@ -17,7 +17,7 @@
 | Bottom nav bar | **None.** The scaffold can draw one (80dp) and no app shows it: OpenVitals has one home and everything opens from it | `OpenVitalsAdaptiveScaffold.kt` |
 | Screen gutter | 16 | `DashboardScreenPadding` / per-screen |
 | Card gap in lists | 8 (as two 4s, or one 8 spacer) | `SettingsCardSpacer`, card `vertical: 4` wrappers |
-| Section heading | On the gutter, 16. Some screens add the gutter twice and start at 32 ([audit-3](audit-3.md) V10) | `SectionHeader.kt` |
+| Section heading | On the gutter, 16, also inside a card column: the heading takes the gutter once | `SectionHeader.kt` |
 | Card padding | 16 | `OpenVitalsCard` content |
 | Card corner | 12 (`radius-md`) | `shapes.medium` |
 | Scroll bodies | vertical 8 content padding; the system-nav inset is reserved at the bottom | see "Insets" below |

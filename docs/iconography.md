@@ -34,8 +34,8 @@ picking the `Icons.Outlined` package alone:
 | `Icons.Outlined.Star` | a solid star | `Icons.Outlined.StarOutline` | `star` at FILL 0 |
 | `Icons.Outlined.BatteryChargingFull`, `BatterySaver` | a solid battery | nothing in the set; keep it | `battery_charging_full`, `battery_saver` |
 
-The webfont draws all three as outlines at FILL 0. A mock therefore looks right
-where the app does not, which is how this went unseen.
+The webfont draws all three as outlines at FILL 0, so a mock never shows the
+difference. `SolidGlyphTest` in OpenVitals keeps the first two out.
 
 ## Usage rules
 
@@ -80,17 +80,19 @@ where the app does not, which is how this went unseen.
 | Cycle | `Icons.Outlined.CalendarMonth` | `calendar_month` |
 | Body / weight | `Icons.Outlined.MonitorWeight` | `monitor_weight` |
 | Body fat, fat-free mass | `Icons.Outlined.FitnessCenter` | `fitness_center` |
+| Blood pressure, heart rate variability, blood oxygen | `Icons.Outlined.FavoriteBorder` | `favorite_border` |
+| Respiratory rate | `Icons.Outlined.Air` | `air` |
+| Blood glucose | `Icons.Outlined.Bloodtype` | `bloodtype` |
+| VO₂ max | `Icons.Outlined.Speed` | `speed` |
 | Skin and body temperature | `Icons.Outlined.DeviceThermostat` | `device_thermostat` |
 | Medical records | `Icons.Outlined.MedicalInformation` | `medical_information` |
 | Medications | `Icons.Outlined.Medication` | `medication` |
 | Watch | `Icons.Outlined.Watch` | `watch` |
 
-**Not settled.** Six metrics are drawn with more than one glyph today, or share a
-heart that says nothing about them: body fat (`MonitorWeight` on the dashboard,
-`FitnessCenter` on its own screen), VO₂ max (`Speed` and `DirectionsRun`), nutrition (`Restaurant`
-and `LunchDining`), and blood oxygen, respiratory rate and blood glucose (all
-three a heart). The table gives the glyph to keep where there is one; the rest
-is [audit-3](audit-3.md) V7. Extend the table here first, then the code.
+**Not settled.** Blood pressure, heart rate variability and blood oxygen share the
+heart of heart rate, because the icon set has nothing closer. Logging a food has
+`LunchDining` beside nutrition's `Restaurant`: one is the item, the other the
+metric. Extend the table here first, then the code.
 
 Two entries changed when this was re-measured against Compose, and both are the
 app's answer rather than this file's:
@@ -108,18 +110,13 @@ app's answer rather than this file's:
 
 | App | `Icons.Outlined` | `AutoMirrored.Outlined` | Filled or default |
 |---|---|---|---|
-| OpenVitals | 722 in 167 files | 66 in 35 files | 4 |
+| OpenVitals | 727 in 169 files | 65 in 35 files | 2 |
 | OpenWatch, phone | 65 | 9 | 3: the back arrow and a pair of expand chevrons, stroke glyphs all |
 | OpenWatch, watch | 80 | 8 | 2, in `PhoneCallActivity.kt` |
-| OpenBridge | none | none | none: it draws no icons |
+| OpenBridge | none | none | none: its back arrow and chevron are drawables |
 
-OpenVitals' four are two `Filled.CheckCircle` on a taken dose, which is a state
-and allowed, and `Default.Add` and `Default.Remove` in `RecordingGoalChips.kt`,
-which are stroke glyphs and only want the other name.
-
-The count is close to clean and the screens are not: 32 `Icons.Outlined.Favorite`
-and 18 `Icons.Outlined.Star` in OpenVitals, and 5 hearts in OpenWatch, draw solid
-shapes under an outlined name (see *The set*).
+OpenVitals' two are the `Filled.CheckCircle` of a taken dose, which is a state and
+allowed. No app draws `Icons.Outlined.Favorite` or `Star` any more.
 
 The emoji of the activity "feeling" rating are gone since 2026-08-04; no string
 of the three apps has one.

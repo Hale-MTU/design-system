@@ -64,7 +64,8 @@ app** checkout ([`Hale-MTU/OpenVitals`](https://github.com/Hale-MTU/OpenVitals),
   https://github.com/Hale-MTU/OpenBridge
 - **Reference screenshots:** `assets/screens/`, thirteen screens of OpenVitals 2.23.0 taken on
   2026-12-23, light and dark, on invented data. Right for layout, colour and type at
-  1.0 font scale; retake them when a screen changes
+  1.0 font scale; retake them when a screen changes. They predate the colours of
+  [OpenVitals #517](https://github.com/Hale-MTU/OpenVitals/pull/517), so for a colour the tokens are right and the pictures are not
 - **App icon:** `assets/openvitals-icon.png`, the 512 px store icon from the app's
   `fastlane/metadata/android/en-US/images/icon.png` (single copy)
 
@@ -113,14 +114,14 @@ How OpenVitals writes copy:
   device", "Your signals suggest…"). First person is never used.
 - **Casing:** **Sentence case** everywhere — titles, buttons, list items
   ("Start workout", "Import & export", "Grant Health Connect access").
-  A few title-case strings are left in the apps (docs/audit-3.md, V11). **Exception:** third-party
+  **Exception:** third-party
   product terms keep their trademark casing (Garmin's *Body Battery*, *Sleep
   Coach*, *Training Readiness*). ALL-CAPS is reserved for small section labels
   ("HEALTH CONNECT PERMISSIONS") via label-style tracking.
 - **Numbers first:** metric values are the loudest element; units and context are
   secondary ("**10,097** steps of 8,000", "**72**/100", "**1h 05m**").
 - **Honesty about data:** copy openly hedges confidence — "Medium confidence ·
-  sleep data missing", "low confidence estimate", "Some timeline buckets have
+  sleep data missing", "Some timeline buckets have
   sparse Health Connect data." This candor is a brand trait; keep it.
 - **Privacy framing:** leads with what does *not* happen ("No account required.
   Data stays on your device. No cloud upload, no analytics, no ads.").
@@ -139,12 +140,10 @@ How OpenVitals writes copy:
   green, distance blue, sleep purple, heart pink, calories red, hydration light
   blue, workout cyan…). Accents appear on **icons, chart strokes, small progress
   indicators** — never as full saturated card backgrounds. Card weight comes from
-  surface tone, not color. Every accent clears **3:1 contrast against both light
-  and dark surfaces**; they are deeper and less saturated than the stock Material
+  surface tone, not color. Every accent clears **3:1 contrast on the page and on a
+  card, light and dark**; they are deeper and less saturated than the stock Material
   swatches on purpose, because a health chart's line should read as a measurement
-  and not as a highlighter. Do not brighten one without re-measuring it. On a
-  *card* eight of them fall just short of 3:1; docs/audit-3.md, V1 has the values
-  that do not.
+  and not as a highlighter. Do not brighten one without re-measuring it on all four.
 - **Surfaces & depth:** cards are **flat (0 elevation)**. Depth is expressed by a
   tonal ladder of `surfaceContainer` steps (lowest → highest), not shadows.
   Shadows appear only on truly lifted surfaces (dialogs, FAB, the phone frame).
