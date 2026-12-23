@@ -1042,7 +1042,7 @@ const react_1 = __importDefault(require("react"));
  */
 function Slider({ value = 0, min = 0, max = 100, step = 1, onChange, disabled = false, accentColor = 'var(--ov-primary)', valueLabel, style, ...rest }) {
     const frac = Math.max(0, Math.min(1, (value - min) / (max - min || 1)));
-    return (react_1.default.createElement("div", { style: { ...style }, ...rest },
+    return (react_1.default.createElement("div", { style: { opacity: disabled ? 0.38 : 1, ...style }, ...rest },
         valueLabel != null ? (react_1.default.createElement("div", { style: { textAlign: 'right', marginBottom: 6,
                 font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1 var(--ov-font-sans)',
                 color: 'var(--ov-on-surface)' } }, valueLabel)) : null,
