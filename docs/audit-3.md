@@ -336,8 +336,9 @@ buttons stack, axes leave out labels, and segments that do not fit become radio
 rows. The rules are in [accessibility.md](accessibility.md). **Open:** "Active
 calories" in the large dashboard chart tile ends in an ellipsis at normal size; six
 unit pickers beside a number field (body, glucose, medical, workout plans) are still
-hand-built, most at a fixed or shared width, and were not checked at 200%; and the
-reference images have to be recorded again on a Pixel 6 Pro.
+hand-built, most at a fixed or shared width, and were not checked at 200%. The 72
+reference images were recorded again on a Pixel 6 Pro, held upright: the dashboard's
+ring tiles take their height from the screen's width.
 
 ### V17 — Body fat averages nothing · **high · fixed in OpenVitals (a bug, not a style)**
 
@@ -368,8 +369,8 @@ drawn. BMI has the mild form: "Readings 0" beside a latest value.
   now part of Body energy, settings has fourteen sections, and metric detail and Add
   entry are new.
 - **The reference screenshots** were all eight from the warm app. There are thirteen
-  new ones, on invented data, which closes audit-2's G14. Activity detail and an
-  active recording are not among them yet.
+  new ones, on invented data, which closes audit-2's G14. **Now:** taken again with the
+  new colours. Activity detail and an active recording are not among them yet.
 
 ## What the app already gets right
 
@@ -386,8 +387,8 @@ drawn. BMI has the mild form: "Readings 0" beside a latest value.
 
 What the three pull requests leave, in priority order:
 
-1. **V16** record the reference images again on a Pixel 6 Pro, so a failing device
-   test means something. Six tests are faulty in themselves and need a look.
+1. **V16** six device tests are faulty in themselves and need a look. The reference
+   images are up to date.
 2. **V6** a heatmap that tells no reading from zero. It starts in the readers.
 3. **V11** one date format, times that match their axis, the thousands separator, and
    the remaining counts.
@@ -397,4 +398,3 @@ What the three pull requests leave, in priority order:
    steps into OpenWatch.
 6. **V10, V14** row starts in Activities settings and the remaining literals, when a
    screen is being touched anyway.
-7. **Here:** take the reference screenshots again once the new colours are released.

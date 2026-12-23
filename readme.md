@@ -62,10 +62,10 @@ app** checkout ([`Hale-MTU/OpenVitals`](https://github.com/Hale-MTU/OpenVitals),
 - **Android app repository:** https://github.com/Hale-MTU/OpenVitals
 - **OpenWatch and OpenBridge:** https://github.com/Hale-MTU/OpenWatch and
   https://github.com/Hale-MTU/OpenBridge
-- **Reference screenshots:** `assets/screens/`, thirteen screens of OpenVitals 2.23.0 taken on
-  2026-12-23, light and dark, on invented data. Right for layout, colour and type at
-  1.0 font scale; retake them when a screen changes. They predate the colours of
-  [OpenVitals #517](https://github.com/Hale-MTU/OpenVitals/pull/517), so for a colour the tokens are right and the pictures are not
+- **Reference screenshots:** `assets/screens/`, thirteen screens of OpenVitals, light and
+  dark, on invented data, taken on 2026-12-23 from `main` after 2.23.0 (`f0c7d22c8`),
+  with the colours of [OpenVitals #517](https://github.com/Hale-MTU/OpenVitals/pull/517).
+  Right for layout, colour and type at 1.0 font scale; retake them when a screen changes
 - **App icon:** `assets/openvitals-icon.png`, the 512 px store icon from the app's
   `fastlane/metadata/android/en-US/images/icon.png` (single copy)
 
@@ -307,7 +307,7 @@ load `_ds_bundle.js`, not the sources: `npm run bundle` rebuilds it.
 - `assets/openvitals-icon.png` — OpenVitals app icon
 - `assets/brand/` — the Hale mark, wordmark and lockups, and the OpenVitals,
   OpenWatch and OpenBridge marks (see [The Hale family](#the-hale-family))
-- `assets/screens/` — thirteen reference screens of OpenVitals 2.23.0 (1080×2400, density
+- `assets/screens/` — thirteen reference screens of OpenVitals after 2.23.0 (1080×2400, density
   420, 1.0 font scale), all on invented data: never put a real person's readings here
 
 **Intentional additions.** The source's icons are Compose `ImageVector`s, not a
