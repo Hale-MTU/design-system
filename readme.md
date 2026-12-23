@@ -118,7 +118,7 @@ How OpenVitals writes copy:
   Coach*, *Training Readiness*). ALL-CAPS is reserved for small section labels
   ("HEALTH CONNECT PERMISSIONS") via label-style tracking.
 - **Numbers first:** metric values are the loudest element; units and context are
-  secondary ("**19,576** steps of 8,000", "**65**/100", "**2h 46m**").
+  secondary ("**10,097** steps of 8,000", "**72**/100", "**1h 05m**").
 - **Honesty about data:** copy openly hedges confidence — "Medium confidence ·
   sleep data missing", "low confidence estimate", "Some timeline buckets have
   sparse Health Connect data." This candor is a brand trait; keep it.

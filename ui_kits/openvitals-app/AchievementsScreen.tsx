@@ -5,11 +5,11 @@ function AchievementsScreen({ nav }: ScreenProps) {
   const [filter, setFilter] = React.useState('All');
   const filters = ['All', 'Steps', 'Distance', 'Floors'];
   const badges = [
-    { icon: 'directions_walk', name: 'High Tops', requirement: 'Walk 20,000 steps in a day', current: '19,576', target: '20,000', progress: 0.98, unlocked: false, status: 'Almost there', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
-    { icon: 'directions_walk', name: 'Sneakers', requirement: 'Walk 10,000 steps in a day', current: '19,576', target: '10,000', progress: 1, unlocked: true, status: 'Achieved 28 Jun', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
-    { icon: 'straighten', name: 'Marathon', requirement: 'Walk 26 mi in total', current: '41.2 mi', target: '26 mi', progress: 1, unlocked: true, status: 'Achieved 2 Jul', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
-    { icon: 'straighten', name: 'London Underground', requirement: 'Walk 250 mi in total', current: '41.2 mi', target: '250 mi', progress: 0.16, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
-    { icon: 'stairs', name: 'Skyscraper', requirement: 'Climb 100 floors in a day', current: '62', target: '100', progress: 0.62, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-floors)', cat: 'Floors' },
+    { icon: 'directions_walk', name: 'High Tops', requirement: 'Walk 20,000 steps in a day', current: '18,400', target: '20,000', progress: 0.92, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
+    { icon: 'directions_walk', name: 'Sneakers', requirement: 'Walk 10,000 steps in a day', current: '18,400', target: '10,000', progress: 1, unlocked: true, status: 'Unlocked 14 May', accentColor: 'var(--ov-metric-steps)', cat: 'Steps' },
+    { icon: 'straighten', name: 'Marathon', requirement: 'Walk 26 mi in total', current: '34.5 mi', target: '26 mi', progress: 1, unlocked: true, status: 'Unlocked 8 Jun', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
+    { icon: 'straighten', name: 'London Underground', requirement: 'Walk 250 mi in total', current: '34.5 mi', target: '250 mi', progress: 0.14, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-distance)', cat: 'Distance' },
+    { icon: 'stairs', name: 'Skyscraper', requirement: 'Climb 100 floors in a day', current: '48', target: '100', progress: 0.48, unlocked: false, status: 'Locked', accentColor: 'var(--ov-metric-floors)', cat: 'Floors' },
   ];
   const shown = badges.filter((b) => filter === 'All' || b.cat === filter);
   const unlocked = badges.filter((b) => b.unlocked).length;

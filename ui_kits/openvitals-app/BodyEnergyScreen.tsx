@@ -67,25 +67,25 @@ function BodyEnergyScreen({ nav }: ScreenProps) {
               <div style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/var(--ov-title-md-line) var(--ov-font-sans)' }}>Body energy</div>
               <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) var(--ov-font-sans)', color: 'var(--ov-on-surface-variant)' }}>Estimated by OpenVitals</div>
             </div>
-            <div style={{ font: 'var(--ov-weight-bold) var(--ov-headline-lg-size)/1 var(--ov-font-sans)', color: accent }}>83</div>
+            <div style={{ font: 'var(--ov-weight-bold) var(--ov-headline-lg-size)/1 var(--ov-font-sans)', color: accent }}>88</div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', margin: '16px 0' }}>
-            <Stat label="Start" value="81" />
-            <Stat label="Charged" value="+2" />
-            <Stat label="Drained" value="−0" />
+            <Stat label="Start" value="64" />
+            <Stat label="Charged" value="+31" />
+            <Stat label="Drained" value="−7" />
           </div>
-          <MetricLineChart data={[81, 81, 82, 82, 83, 83, 83, 84]} yTicks={[0, 50, 100]}
-            accentColor={accent} height={172} label="Body energy today, from 81 to 84" />
+          <MetricLineChart data={[64, 70, 77, 84, 90, 95, 92, 88]} yTicks={[0, 50, 100]}
+            accentColor={accent} height={172} label="Body energy today, from 64 to 88" />
         </Card>
 
-        <ReadinessBanner score="65/100" confidence="Medium confidence · sleep data missing"
+        <ReadinessBanner score="72/100" confidence="Medium confidence · sleep data missing"
           headline="Train, but keep it controlled"
           body="Do moderate training today, but avoid maximal effort."
-          explanation="Your signals suggest this mainly because hydration is 0% of today's goal and resting heart rate is 2 bpm below your usual baseline.">
-          <ReadinessTile icon="fitness_center" color="var(--ov-metric-workout)" label="Training readiness" value="75/100" />
+          explanation="Your signals suggest this mainly because hydration is 35% of today's goal and resting heart rate is 3 bpm below your usual baseline.">
+          <ReadinessTile icon="fitness_center" color="var(--ov-metric-workout)" label="Training readiness" value="70/100" />
           <Info label="HRV status" value="Needs more HRV · HRV was not available for this day." />
-          <Info label="Intensity minutes" value="Goal met · 244/150 moderate-equivalent min this week." />
-          <Info label="Stress level" value="Low · 32/100 · Signals suggest low physiological stress." />
+          <Info label="Intensity minutes" value="93/150 moderate-equivalent min this week." />
+          <Info label="Stress level" value="Low · 24/100 · Signals suggest low physiological stress." />
           <div style={{ height: 1, background: 'var(--ov-outline-variant)', opacity: 0.55 }} />
           <Guidance icon="directions_run" color="var(--ov-metric-heart)" label="Recommended" value="Zone 2 cardio, moderate strength, technique work, or an easy bike ride." />
           <Guidance icon="close" color="var(--ov-error)" label="Avoid" value="Max effort, HIIT, and very long sessions." />

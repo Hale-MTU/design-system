@@ -42,7 +42,7 @@ function DashboardScreen({ nav }: ScreenProps) {
           accentColor="var(--ov-metric-active-calories)" progress={0.88} />
         <MetricStatCard title="Sleep" showTitle={false} value="6h 56m" subtitle="84 • Good" icon="bed" style={tile}
           accentColor="var(--ov-metric-sleep)" progress={0.87} />
-        <MetricStatCard title="Body energy" value="83" icon="battery_charging_full" style={tile}
+        <MetricStatCard title="Body energy" value="88" icon="battery_charging_full" style={tile}
           accentColor="var(--ov-metric-vitals)" onClick={() => nav('bodyenergy')} />
         <MetricStatCard title="Weight" message="No data" icon="monitor_weight" style={tile}
           accentColor="var(--ov-metric-weight)" />
@@ -69,7 +69,7 @@ function DashboardScreen({ nav }: ScreenProps) {
           <div style={{ marginTop: 12, font: 'var(--ov-weight-bold) var(--ov-headline-lg-size)/var(--ov-headline-lg-line) var(--ov-font-sans)',
             color: 'var(--ov-on-surface)' }}>1h 05m</div>
           <div style={{ font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) var(--ov-font-sans)',
-            color: 'var(--ov-on-surface-variant)' }}>10:33</div>
+            color: 'var(--ov-on-surface-variant)' }}>8:40</div>
         </button>
       </div>
     </div>

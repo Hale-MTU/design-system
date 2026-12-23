@@ -1184,7 +1184,7 @@ const react_1 = __importDefault(require("react"));
  * Unlocked cards tint their whole surface with the accent at 12%, in every theme:
  * the one card that does.
  */
-function AchievementBadge({ icon = 'directions_walk', name, requirement, current, target, progress = 0, unlocked = false, status, // e.g. "Achieved 2 Jul" / "Locked"
+function AchievementBadge({ icon = 'directions_walk', name, requirement, current, target, progress = 0, unlocked = false, status, // e.g. "Unlocked 8 Jun" / "Locked"
 accentColor = 'var(--ov-metric-steps)', style, ...rest }) {
     const frac = Math.max(0, Math.min(1, progress));
     return (react_1.default.createElement("div", { style: {

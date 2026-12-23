@@ -17,7 +17,7 @@ export function AchievementBadge({
   target,
   progress = 0,
   unlocked = false,
-  status,                 // e.g. "Achieved 2 Jul" / "Locked"
+  status,                 // e.g. "Unlocked 8 Jun" / "Locked"
   accentColor = 'var(--ov-metric-steps)',
   style,
   ...rest
