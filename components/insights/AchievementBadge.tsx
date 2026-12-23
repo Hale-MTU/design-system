@@ -62,7 +62,7 @@ export function AchievementBadge({
         ) : <span />}
         {status ? (
           <span style={{ font: 'var(--ov-weight-medium) var(--ov-label-md-size)/var(--ov-label-md-line) var(--ov-font-sans)',
-            color: unlocked ? accentColor : 'var(--ov-on-surface-variant)' }}>{status}</span>
+            color: unlocked ? 'var(--ov-on-surface)' : 'var(--ov-on-surface-variant)' }}>{status}</span>
         ) : null}
       </div>
     </div>

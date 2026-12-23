@@ -3,7 +3,7 @@ import { CSSProperties } from 'react';
 export interface IconButtonProps {
   /** Material Symbols Outlined glyph name, e.g. "chevron_left", "settings". */
   icon: string;
-  /** plain = bare 44px target (top bar); surface = 52px filled circle (date nav). */
+  /** plain = bare 48px target (top bar); surface = 52px filled circle (date nav). */
   variant?: 'plain' | 'surface';
   size?: number;
   disabled?: boolean;

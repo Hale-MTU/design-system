@@ -2,8 +2,8 @@ import React from 'react';
 import type { SwitchRowProps } from './SwitchRow.d';
 
 /**
- * SwitchRow — a setting that is a switch, as ONE control (OpenWatch's
- * SwitchRow, core/ui SettingRows.kt). The whole row toggles and a screen reader
+ * SwitchRow — a setting that is a switch, as ONE control (SwitchRow in
+ * OpenVitals and in OpenWatch). The whole row toggles and a screen reader
  * hears the title with the state; a bare switch beside a text is announced as
  * "switch, off" with no name.
  */

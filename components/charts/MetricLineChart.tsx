@@ -84,7 +84,7 @@ export function MetricLineChart({
         ))}
         {showArea && area ? <path d={area} fill={`url(#${gid})`} /> : null}
         {d ? <path d={d} fill="none" strokeLinecap="round" strokeLinejoin="round"
-          style={{ stroke: accentColor, strokeWidth: 'var(--ov-chart-line-stroke)' }} /> : null}
+          style={{ stroke: accentColor, strokeWidth: 'var(--ov-chart-trace-stroke)' }} /> : null}
         {showDots ? pts.map(([px, py], i) => (
           <circle key={i} cx={px} cy={py} r="3.5" fill={accentColor} />
         )) : null}
