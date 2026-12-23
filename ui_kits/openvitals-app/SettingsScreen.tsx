@@ -1,36 +1,53 @@
-// SettingsScreen — settings list. Composes TopBar, SettingsListItem, SectionHeader.
-const { TopBar, SettingsListItem, SectionHeader } = window.OpenVitalsDesignSystem_626946;
+// SettingsScreen — settings list. Composes TopBar, SettingsListItem, SectionHeader, Card, Button.
+// Sections, order, wording and glyphs are the app's (features/settings/SettingsSection.kt).
+const { TopBar, SettingsListItem, SectionHeader, Card, Button } = window.OpenVitalsDesignSystem_626946;
+
+const SETTINGS: [icon: string, title: string, summary: string, route?: string][] = [
+  ['settings', 'Display', 'Language, units, theme, and charts', 'display'],
+  ['notifications', 'Reminders', 'Medications, drinks, mindfulness, cycle and visits'],
+  ['directions_run', 'Activities', 'Favorite activity, recording, and offline maps'],
+  ['restaurant', 'Nutrition', 'Calories data and caffeine personalization'],
+  ['person', 'Body profile', 'Age, body size, and metabolism'],
+  ['monitor_heart', 'Vitals', 'Blood pressure categories'],
+  ['favorite_border', 'Recovery', 'Sleep night window and Body energy calibration'],
+  ['calendar_month', 'Cycle', 'Tracking focus, age range and reminders'],
+  ['folder_open', 'Import & export', 'Import Apple Health exports, route, FIT, and CSV files, or export a PDF health report'],
+  ['watch', 'OpenWatch', 'Your watches and scale, through the OpenWatch app'],
+  ['devices', 'Sync with another phone', 'Copy Health Connect records to a nearby phone over Bluetooth', 'devicesync'],
+  ['lock', 'Backup', 'Save everything to one password-protected file, or restore from one'],
+  ['share', 'Share with other apps', 'Let apps you choose read your data'],
+  ['health_and_safety', 'Health Connect', 'Sync, permissions, access, and app lock'],
+];
+
+const PRIVACY = ['No account required', 'No cloud sync of health data', 'No analytics SDK',
+  'No ads or third-party tracking', 'Data stays on your device', 'Read-only except entries you explicitly log'];
 
 function SettingsScreen({ nav }: ScreenProps) {
-  const items = [
-    ['tune', 'Display', 'Language, units, and theme'],
-    ['directions_run', 'Activities', 'Activity week, favorite activity, recording, and offline maps'],
-    ['bluetooth', 'Sensors & devices', 'Heart rate, cadence, and power sensors'],
-    ['restaurant', 'Nutrition', 'Calories data and caffeine personalization'],
-    ['favorite', 'Recovery', 'Sleep range and Body Energy calibration'],
-    ['folder_open', 'Data Import', 'Import Apple Health export records with Health Connect equivalents'],
-    ['devices', 'Sync with another phone', 'Copy Health Connect records to a nearby phone over Bluetooth'],
-    ['health_and_safety', 'Health Connect', 'Sync, permissions, access, and app lock'],
-    ['bug_report', 'Debug diagnostics', 'Save sanitized diagnostics logs for troubleshooting'],
-  ];
+  const title = { font: 'var(--ov-weight-medium) var(--ov-title-sm-size)/var(--ov-title-sm-line) var(--ov-font-sans)' };
+  const small = { font: 'var(--ov-weight-regular) var(--ov-body-sm-size)/var(--ov-body-sm-line) var(--ov-font-sans)',
+    color: 'var(--ov-on-surface-variant)' };
   return (
     <div style={{ paddingBottom: 32 }}>
       <TopBar title="Settings" onBack={() => nav('dashboard')} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '8px 16px 0' }}>
-        {items.map(([icon, title, sub], i) => (
-          <SettingsListItem key={i} icon={icon} title={title} supportingText={sub}
-            onClick={() => { if (title === 'Display') nav('display'); if (title === 'Recovery') nav('readiness'); if (title === 'Nutrition') nav('beverage'); if (title === 'Sync with another phone') nav('devicesync'); }} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '4px 16px 0' }}>
+        {SETTINGS.map(([icon, name, summary, route]) => (
+          <SettingsListItem key={name} icon={icon} title={name} supportingText={summary}
+            onClick={() => { if (route) nav(route); }} />
         ))}
-        <div style={{ marginTop: 8 }}>
-          <SectionHeader text="Support" />
-        </div>
-        <SettingsListItem icon="volunteer_activism" title="Support OpenVitals"
-          supportingText="Report bugs, join community support discussions, or help fund ongoing development." />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 0 4px' }}>
-          <span className="material-symbols-outlined" style={{ fontSize: 20, color: 'var(--ov-on-surface)' }}>open_in_new</span>
-          <span style={{ font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1 var(--ov-font-sans)',
-            color: 'var(--ov-on-surface)', textDecoration: 'underline' }}>Report an issue</span>
-        </div>
+
+        <SectionHeader text="Support" />
+        <Card padding={16}>
+          <div style={title}>Support OpenVitals</div>
+          <div style={{ ...small, margin: '4px 0 12px' }}>Report bugs, join community support discussions, or help fund ongoing development.</div>
+          <Button variant="tonal" icon="open_in_new" fullWidth>Report an issue</Button>
+        </Card>
+
+        <SectionHeader text="Privacy" />
+        <Card padding={16}>
+          <ul style={{ ...small, margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {PRIVACY.map((line) => <li key={line}>{line}</li>)}
+          </ul>
+        </Card>
       </div>
     </div>
   );

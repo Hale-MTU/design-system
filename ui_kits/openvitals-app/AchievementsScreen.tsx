@@ -1,5 +1,5 @@
 // AchievementsScreen — badge progress list.
-const { TopBar, Card, AchievementBadge } = window.OpenVitalsDesignSystem_626946;
+const { TopBar, Card, AchievementBadge, FilterChip } = window.OpenVitalsDesignSystem_626946;
 
 function AchievementsScreen({ nav }: ScreenProps) {
   const [filter, setFilter] = React.useState('All');
@@ -35,18 +35,8 @@ function AchievementsScreen({ nav }: ScreenProps) {
           </div>
         </Card>
 
-        <div style={{ display: 'flex', gap: 8, margin: '14px 0 6px', flexWrap: 'wrap' }}>
-          {filters.map((f) => {
-            const sel = f === filter;
-            return (
-              <button key={f} onClick={() => setFilter(f)}
-                style={{ padding: '7px 14px', borderRadius: 999, cursor: 'pointer',
-                  border: `1px solid ${sel ? 'transparent' : 'var(--ov-outline-variant)'}`,
-                  background: sel ? 'var(--ov-secondary-container)' : 'transparent',
-                  color: sel ? 'var(--ov-on-secondary-container)' : 'var(--ov-on-surface-variant)',
-                  font: 'var(--ov-weight-medium) var(--ov-label-lg-size)/1 var(--ov-font-sans)' }}>{f}</button>
-            );
-          })}
+        <div style={{ display: 'flex', gap: 8, margin: '8px 0 0', flexWrap: 'wrap' }}>
+          {filters.map((f) => <FilterChip key={f} selected={f === filter} onClick={() => setFilter(f)}>{f}</FilterChip>)}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8 }}>
