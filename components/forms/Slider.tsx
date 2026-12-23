@@ -12,7 +12,7 @@ export function Slider({
 }: SliderProps) {
   const frac = Math.max(0, Math.min(1, (value - min) / (max - min || 1)));
   return (
-    <div style={{ ...style }} {...rest}>
+    <div style={{ opacity: disabled ? 0.38 : 1, ...style }} {...rest}>
       {valueLabel != null ? (
         <div style={{ textAlign: 'right', marginBottom: 6,
           font: 'var(--ov-weight-semibold) var(--ov-title-md-size)/1 var(--ov-font-sans)',

@@ -327,7 +327,7 @@ webfont so components and mocks have a consistent glyph API. Everything else map
   after changing a component and commit the result, or the cards and the UI kit keep
   showing the old one. Tokens need no build: the pages load the CSS directly.
   `_ds_manifest.json` was written by a design tool that has since closed. Nothing here
-  loads it, and it stops at the thirty components of iteration 2.
+  loads it. Its component list is kept by hand; its cards and tokens predate iteration 3.
 
 ## License
 
