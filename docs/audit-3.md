@@ -387,14 +387,12 @@ drawn. BMI has the mild form: "Readings 0" beside a latest value.
 
 What the three pull requests leave, in priority order:
 
-1. **V16** six device tests are faulty in themselves and need a look. The reference
-   images are up to date.
-2. **V6** a heatmap that tells no reading from zero. It starts in the readers.
-3. **V11** one date format, times that match their axis, the thousands separator, and
+1. **V6** a heatmap that tells no reading from zero. It starts in the readers.
+2. **V11** one date format, times that match their axis, the thousands separator, and
    the remaining counts.
-4. **V16** "Active calories" in the large dashboard chart tile, and the six unit
+3. **V16** "Active calories" in the large dashboard chart tile, and the six unit
    pickers at 200%.
-5. **V13** `ScreenColumn`, `SwitchCard` and `InfoButton` into OpenVitals; the emphasis
+4. **V13** `ScreenColumn`, `SwitchCard` and `InfoButton` into OpenVitals; the emphasis
    steps into OpenWatch.
-6. **V10, V14** row starts in Activities settings and the remaining literals, when a
+5. **V10, V14** row starts in Activities settings and the remaining literals, when a
    screen is being touched anyway.
