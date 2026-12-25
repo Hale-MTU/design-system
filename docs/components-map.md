@@ -6,7 +6,7 @@
 > `core/ui`, does.
 >
 > Re-measured 2026-12-23 against OpenVitals 2.23.0 (`055ec3e0b`), OpenWatch
-> (`12197ae7`) and OpenBridge (`f9b6e46`). OpenVitals paths are relative to
+> (`12197ae7`) and OpenBridge (`d9f09f3`). OpenVitals paths are relative to
 > `app/src/main/kotlin/tech/mmarca/openvitals/`.
 
 Status legend — **match**: exists both sides · **stock**: the app uses plain
@@ -103,5 +103,9 @@ which caps a page at 640dp.
 the scheme in `[data-theme="wear"]`. The watch is not a small phone: components
 from this file do not go on it.
 
-**OpenBridge.** Stock Material 3 components on a copy of the scheme, light or dark as
-the phone is. `BridgeScaffold` (top bar) and `BridgeCard` are its only shared pieces.
+**OpenBridge.** Stock Material 3 components on a copy of the scheme, the type scale and
+the 4/8/12/16 spacing, light or dark as the phone is. `BridgeScaffold` (top bar and
+snackbar) and `BridgeCard` hold every screen. `ui/Components.kt` has the rest:
+`LinkCard` (icon, title, one line of state, chevron), `SectionHeader` with a rule,
+`SwitchRow`, `Details` (a part that opens with a tap) and `screenContent`, which caps a
+page at 640dp.
